@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bx7xe4afkl5fp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a82t3"]
+radius = 0.01
+
+[sub_resource type="SphereMesh" id="SphereMesh_haowo"]
+radius = 0.1
+height = 0.2
+
+[node name="Spell" type="RigidBody3D" unique_id=1930297281]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=151345367]
+shape = SubResource("SphereShape3D_a82t3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1240599992]
+mesh = SubResource("SphereMesh_haowo")
