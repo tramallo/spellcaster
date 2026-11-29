@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bfaoypkeo50jj"]
+
+[sub_resource type="GDScript" id="GDScript_u50l3"]
+script/source = "extends Button
+
+signal clicked(index: int)
+
+@onready var icon_rect: TextureRect = %Icon
+@onready var key_label: Label = %KeyLabel
+@onready var selected: Panel = %Selected
+
+## Position of this slot in InventoryData.slots
+var index: int = -1
+
+
+func _ready() -> void:
+	pressed.connect(func(): clicked.emit(index))
+
+
+func show_source(source: Item) -> void:
+	icon_rect.texture = source.icon if source else null
+	tooltip_text = source.display_name if source else \"\"
+
+
+func set_selected(on: bool) -> void:
+	selected.visible = on
+
+
+func set_key_text(text: String) -> void:
+	key_label.text = text
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_selected"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.85, 0.2, 1)
+
+[node name="SlotButton" type="Button" unique_id=1685538896]
+custom_minimum_size = Vector2(64, 64)
+focus_mode = 0
+script = SubResource("GDScript_u50l3")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=627808234]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLabel" type="Label" parent="." unique_id=628850916]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -24.0
+offset_right = 26.0
+offset_bottom = -2.0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
+
+[node name="Selected" type="Panel" parent="." unique_id=752030548]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_selected")

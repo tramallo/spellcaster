@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b07fr6j5fyh1j"]
+
+[ext_resource type="Script" uid="uid://bjn35shimht4w" path="res://Runes/Mana/Mana.gd" id="1_xghp3"]
+
+[node name="Mana" type="Node" unique_id=1097113441]
+script = ExtResource("1_xghp3")

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bx7xe4afkl5fp"]
+
+[ext_resource type="Script" uid="uid://cl82msln8wehb" path="res://Spell/Spellcaster.gd" id="1_i43pw"]
+[ext_resource type="PackedScene" uid="uid://cb81d0vktxgs6" path="res://Spell/Spell.tscn" id="2_i43pw"]
+
+[node name="Spellcaster" type="Node3D" unique_id=134022655]
+script = ExtResource("1_i43pw")
+
+[node name="Spell" parent="." unique_id=628921231 instance=ExtResource("2_i43pw")]

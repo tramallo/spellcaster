@@ -1,16 +1,16 @@
-[gd_scene format=3 uid="uid://bx7xe4afkl5fp"]
+[gd_scene format=3 uid="uid://cb81d0vktxgs6"]
+
+[ext_resource type="Script" uid="uid://bfq18ib6fjr4i" path="res://Spell/Spell.gd" id="1_05yr4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_a82t3"]
 radius = 0.01
 
-[sub_resource type="SphereMesh" id="SphereMesh_haowo"]
-radius = 0.1
-height = 0.2
+[node name="Spell" type="RigidBody3D" unique_id=628921231]
+gravity_scale = 0.0
+script = ExtResource("1_05yr4")
 
-[node name="Spell" type="RigidBody3D" unique_id=1930297281]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=151345367]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1940735006]
 shape = SubResource("SphereShape3D_a82t3")
+disabled = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1240599992]
-mesh = SubResource("SphereMesh_haowo")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2136178325]
