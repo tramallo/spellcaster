@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://Shaders/mana_orb.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/mana_color = Color(0.42, 0.78, 1, 0.5)
+shader_parameter/glow_color = Color(0.55, 0.88, 1, 1)
+shader_parameter/wave_strength = 0.045
+shader_parameter/wave_speed = 1.6
+shader_parameter/wave_frequency = 6.0
+shader_parameter/fresnel_power = 2.4
+shader_parameter/emission_strength = 2.0
+shader_parameter/interior_darken = 0.55
+shader_parameter/density_factor = 1.0
+shader_parameter/morph_enabled = false
+shader_parameter/shape_morph = 0.0
+shader_parameter/shape_scale = 1.0
+shader_parameter/face_fill = 0.3
+shader_parameter/edge_width = 0.03
+shader_parameter/edge_glow = 1.4
