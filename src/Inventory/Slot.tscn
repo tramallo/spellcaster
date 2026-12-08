@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bfaoypkeo50jj"]
+
+[ext_resource type="Script" uid="uid://qbdbbbs3gw1e" path="res://src/Inventory/Slot.gd" id="1_wpaf4"]
+
+[node name="Slot" type="Button" unique_id=1685538896]
+custom_minimum_size = Vector2(64, 64)
+focus_mode = 0
+script = ExtResource("1_wpaf4")
+
+[node name="Container" type="Control" parent="." unique_id=518680638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

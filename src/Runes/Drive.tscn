@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://du3uoq2kotmad"]
+
+[ext_resource type="Script" uid="uid://kpejh7v46mo" path="res://src/Runes/Scripts/Drive.gd" id="1_c3y06"]
+[ext_resource type="Texture2D" uid="uid://bs4683f75xqpx" path="res://src/Runes/Assets/Icons/isa.png" id="2_q140h"]
+
+[node name="Drive" type="Control" unique_id=1866888454]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_c3y06")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1830200085]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_q140h")
+expand_mode = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=518770362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1000.0
+fill_mode = 3
+show_percentage = false

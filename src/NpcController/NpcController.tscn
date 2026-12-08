@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://blotnfhx6ekak"]
+
+[ext_resource type="Script" uid="uid://oecrirsq24fs" path="res://src/NpcController/NpcController.gd" id="1_txba2"]
+
+[node name="NpcController" type="Node3D" unique_id=805995721]
+script = ExtResource("1_txba2")

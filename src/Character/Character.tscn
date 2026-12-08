@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://dpnqmefosee1i"]
+
+[ext_resource type="Script" uid="uid://dryh81ykq2eh7" path="res://src/Character/Character.gd" id="1_28yvf"]
+[ext_resource type="PackedScene" uid="uid://bx7xe4afkl5fp" path="res://src/Spell/Spellcaster.tscn" id="2_litpo"]
+[ext_resource type="AnimationLibrary" uid="uid://bllta2b1bbfox" path="res://src/Character/Assets/Animations/crouch.fbx" id="3_kfvmx"]
+[ext_resource type="PackedScene" uid="uid://bfaoypkeo50jj" path="res://src/Inventory/Slot.tscn" id="3_pg8xy"]
+[ext_resource type="PackedScene" uid="uid://b07fr6j5fyh1j" path="res://src/Runes/Mana.tscn" id="4_dam5r"]
+[ext_resource type="AnimationLibrary" uid="uid://vbfjcd2m75gi" path="res://src/Character/Assets/Animations/crouch_idling.fbx" id="4_y7xi2"]
+[ext_resource type="PackedScene" uid="uid://v6gj5mkqks1f" path="res://src/Runes/SpellRelease.tscn" id="5_66bx8"]
+[ext_resource type="AnimationLibrary" uid="uid://cp4or3p7vbpov" path="res://src/Character/Assets/Animations/crouch_walking.fbx" id="5_jvlkm"]
+[ext_resource type="AnimationLibrary" uid="uid://bkgvc3gkcmbif" path="res://src/Character/Assets/Animations/jump_flying.fbx" id="6_7hv2i"]
+[ext_resource type="AnimationLibrary" uid="uid://c8vnwqd4ernqs" path="res://src/Character/Assets/Animations/stand.fbx" id="6_hfpxt"]
+[ext_resource type="PackedScene" uid="uid://du3uoq2kotmad" path="res://src/Runes/Drive.tscn" id="6_n3p50"]
+[ext_resource type="PackedScene" uid="uid://c70mqhkdk07q1" path="res://src/Runes/Sword.tscn" id="7_2wvwa"]
+[ext_resource type="AnimationLibrary" uid="uid://26hg1rlsek7a" path="res://src/Character/Assets/Animations/stand_idling.fbx" id="7_7hv2i"]
+[ext_resource type="AnimationLibrary" uid="uid://bwok4yys3bj0f" path="res://src/Character/Assets/Animations/jump_jump.fbx" id="7_ctbis"]
+[ext_resource type="AnimationLibrary" uid="uid://cec7f46ud465l" path="res://src/Character/Assets/Animations/stand_running.fbx" id="8_ctbis"]
+[ext_resource type="PackedScene" uid="uid://b1j3lvn0pap18" path="res://src/Runes/Spike.tscn" id="8_ucah3"]
+[ext_resource type="AnimationLibrary" uid="uid://b1urfwnu7uwk6" path="res://src/Character/Assets/Animations/jump_land.fbx" id="8_uqse4"]
+[ext_resource type="PackedScene" uid="uid://c2mckx78sutfq" path="res://src/Character/Assets/y_bot.fbx" id="9_tofhs"]
+[ext_resource type="AnimationLibrary" uid="uid://bvi50xv8oho8f" path="res://src/Character/Assets/Animations/stand_walking.fbx" id="9_uqse4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a82t3"]
+radius = 0.2
+height = 1.8
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kfvmx"]
+animation = &"stand_idling/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y7xi2"]
+animation = &"stand_walking/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jvlkm"]
+animation = &"stand_running/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hfpxt"]
+animation = &"crouch_idling/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7hv2i"]
+animation = &"crouch_walking/mixamo_com"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ctbis"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_kfvmx")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_0/name = &"stand_idling_mixamo_com"
+blend_point_1/node = SubResource("AnimationNodeAnimation_y7xi2")
+blend_point_1/pos = Vector2(0.5, 0)
+blend_point_1/name = &"stand_walking_mixamo_com"
+blend_point_2/node = SubResource("AnimationNodeAnimation_jvlkm")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_2/name = &"stand_running_mixamo_com"
+blend_point_3/node = SubResource("AnimationNodeAnimation_hfpxt")
+blend_point_3/pos = Vector2(0, -1)
+blend_point_3/name = &"crouch_idling_mixamo_com"
+blend_point_4/node = SubResource("AnimationNodeAnimation_7hv2i")
+blend_point_4/pos = Vector2(0.5, -1)
+blend_point_4/name = &"crouch_walking_mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ctbis"]
+animation = &"jump_flying/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bl66y"]
+animation = &"jump_jump/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uqse4"]
+animation = &"jump_land/mixamo_com"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kfvmx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ctbis"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aasqs"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7hv2i"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uqse4"]
+switch_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hfpxt"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_pekln"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_haowo"]
+states/End/position = Vector2(668, 135.39401)
+states/Movement/node = SubResource("AnimationNodeBlendSpace2D_ctbis")
+states/Movement/position = Vector2(472.8939, 135.39401)
+states/Start/position = Vector2(268, 135.39401)
+states/jump_flying/node = SubResource("AnimationNodeAnimation_ctbis")
+states/jump_flying/position = Vector2(477.89392, 276)
+states/jump_jump/node = SubResource("AnimationNodeAnimation_bl66y")
+states/jump_jump/position = Vector2(308.8939, 276)
+states/jump_land/node = SubResource("AnimationNodeAnimation_uqse4")
+states/jump_land/position = Vector2(647.8939, 276)
+transitions = ["Start", "Movement", SubResource("AnimationNodeStateMachineTransition_kfvmx"), "Movement", "End", SubResource("AnimationNodeStateMachineTransition_ctbis"), "Movement", "jump_jump", SubResource("AnimationNodeStateMachineTransition_aasqs"), "jump_jump", "jump_flying", SubResource("AnimationNodeStateMachineTransition_7hv2i"), "jump_flying", "jump_land", SubResource("AnimationNodeStateMachineTransition_uqse4"), "Movement", "jump_flying", SubResource("AnimationNodeStateMachineTransition_hfpxt"), "jump_land", "Movement", SubResource("AnimationNodeStateMachineTransition_pekln")]
+graph_offset = Vector2(57.893906, 92.39401)
+
+[node name="Character" type="CharacterBody3D" unique_id=1996434560]
+script = ExtResource("1_28yvf")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=2108867398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_a82t3")
+
+[node name="y_bot" parent="." unique_id=1806633855 instance=ExtResource("9_tofhs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="y_bot" index="0" unique_id=645410292]
+bones/0/position = Vector3(0.00229252, 0.9286819, -0.010218649)
+bones/0/rotation = Quaternion(-0.036679577, -0.36717924, -0.013348144, 0.92933095)
+bones/1/rotation = Quaternion(-0.010326494, 0.040711667, -0.006007974, 0.99909955)
+bones/2/rotation = Quaternion(0.100700274, 0.08264959, -0.008478715, 0.9914417)
+bones/3/rotation = Quaternion(0.15759932, 0.08204688, -0.013230888, 0.9839999)
+bones/4/rotation = Quaternion(-0.0342421, -0.010992531, 0.0020214978, 0.99935114)
+bones/5/rotation = Quaternion(-0.05508153, 0.1767651, -0.012851417, 0.98262656)
+bones/7/rotation = Quaternion(-0.49808493, -0.51733804, 0.5710259, -0.39774638)
+bones/8/rotation = Quaternion(0.523193, -0.06323068, 0.13397513, 0.83923876)
+bones/9/rotation = Quaternion(-0.012528527, 0.057898562, 0.4053411, 0.9122442)
+bones/10/rotation = Quaternion(-0.16047731, 0.13995036, 0.015130817, 0.97695047)
+bones/11/rotation = Quaternion(0.30667502, -0.0074852137, 0.15576759, 0.938952)
+bones/12/rotation = Quaternion(-0.00733719, 0.0005996274, 0.0011933859, 0.9999723)
+bones/13/rotation = Quaternion(-5.2467338e-17, 5.4659248e-17, 2.7755576e-17, 1)
+bones/15/rotation = Quaternion(0.032620195, -0.00574545, 0.061072804, 0.9975837)
+bones/16/rotation = Quaternion(0.14294957, -0.0007739959, -0.0069398535, 0.98970544)
+bones/17/rotation = Quaternion(-1.577722e-30, -2.0679515e-25, 1.0587912e-22, 1)
+bones/19/rotation = Quaternion(0.124631785, 0.006035335, -0.08552631, 0.98849165)
+bones/20/rotation = Quaternion(0.19002834, -0.0013941153, 0.014264311, 0.98167396)
+bones/21/rotation = Quaternion(-3.3881318e-21, -8.077936e-28, 1.323489e-23, 1)
+bones/23/rotation = Quaternion(0.265003, -0.013487161, -0.13057274, 0.9552709)
+bones/24/rotation = Quaternion(0.2757826, 0.0017589612, 0.024089212, 0.9609165)
+bones/25/rotation = Quaternion(6.7762636e-21, -2.0679515e-25, -2.1175824e-22, 1)
+bones/27/rotation = Quaternion(0.291128, -0.014224473, -0.16367288, 0.942472)
+bones/28/rotation = Quaternion(0.33636814, 0.011280818, 0.049593877, 0.94035614)
+bones/29/rotation = Quaternion(1.6505265e-07, -3.0832876e-08, 3.350432e-07, 1)
+bones/31/rotation = Quaternion(0.55024385, -0.47723237, 0.53799474, 0.42431438)
+bones/32/rotation = Quaternion(0.48955223, 0.049314268, 0.09883763, 0.8649497)
+bones/33/rotation = Quaternion(0.044919986, 0.02846089, -0.35969695, 0.93155265)
+bones/34/rotation = Quaternion(0.107268, -0.064612634, -0.102248505, 0.98684555)
+bones/35/rotation = Quaternion(0.23085974, 0.14318009, -0.20041005, 0.9412965)
+bones/36/rotation = Quaternion(-0.041046485, 0.0016590302, 0.17833398, 0.9831121)
+bones/37/rotation = Quaternion(-1.1119245e-16, -5.5170644e-17, 0, 1)
+bones/39/rotation = Quaternion(0.03975125, 0.009844032, 0.010129583, 0.99910986)
+bones/40/rotation = Quaternion(0.14763843, 0.00025922025, 0.009768076, 0.9889931)
+bones/41/rotation = Quaternion(-1.2323695e-32, 6.4623485e-27, 5.293956e-23, 1)
+bones/43/rotation = Quaternion(0.1109872, 0.008618639, 0.024631534, 0.99347925)
+bones/44/rotation = Quaternion(0.26452452, 0.0014455736, -0.016904509, 0.96422976)
+bones/45/rotation = Quaternion(3.3881318e-21, -2.87e-42, 5.293956e-23, 1)
+bones/47/rotation = Quaternion(0.18759704, -0.008547642, 0.06734089, 0.97989774)
+bones/48/rotation = Quaternion(0.32097298, -0.0024258874, -0.033859152, 0.9464798)
+bones/49/rotation = Quaternion(-3.1554434e-30, -4.135903e-25, -1.880791e-37, 1)
+bones/51/rotation = Quaternion(0.2071682, -0.011139405, 0.09207858, 0.97389877)
+bones/52/rotation = Quaternion(0.3509526, -0.012275512, -0.068833105, 0.9337793)
+bones/53/rotation = Quaternion(-7.6814504e-23, -6.938894e-18, 4.3510227e-08, 1)
+bones/55/rotation = Quaternion(0.07848345, 0.21846613, 0.96675915, -0.10718999)
+bones/56/rotation = Quaternion(-0.31423932, 0.11922251, -0.04073126, 0.9409467)
+bones/57/rotation = Quaternion(0.57893944, -0.02311824, -0.031122383, 0.8144484)
+bones/58/rotation = Quaternion(0.24787776, -0.018262368, -0.040186815, 0.9677852)
+bones/60/rotation = Quaternion(-0.12458757, 0.02473267, 0.98355395, 0.12840542)
+bones/61/rotation = Quaternion(-0.31011337, 0.07508651, -0.018541062, 0.9475484)
+bones/62/rotation = Quaternion(0.6827914, 0.07026994, 0.09780837, 0.7206189)
+bones/63/rotation = Quaternion(0.24282923, 0.03567951, 0.012656274, 0.96933013)
+
+[node name="AnimationPlayer" parent="y_bot" index="1" unique_id=761495306]
+libraries/crouch = ExtResource("3_kfvmx")
+libraries/crouch_idling = ExtResource("4_y7xi2")
+libraries/crouch_walking = ExtResource("5_jvlkm")
+libraries/jump_flying = ExtResource("6_7hv2i")
+libraries/jump_jump = ExtResource("7_ctbis")
+libraries/jump_land = ExtResource("8_uqse4")
+libraries/stand = ExtResource("6_hfpxt")
+libraries/stand_idling = ExtResource("7_7hv2i")
+libraries/stand_running = ExtResource("8_ctbis")
+libraries/stand_walking = ExtResource("9_uqse4")
+
+[node name="AnimationTree" type="AnimationTree" parent="y_bot" unique_id=460605977]
+tree_root = SubResource("AnimationNodeStateMachine_haowo")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Movement/blend_position = Vector2(0, 0)
+
+[node name="Spellcaster" parent="." unique_id=61681982 instance=ExtResource("2_litpo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.5, -1)
+
+[node name="Control" type="Control" parent="." unique_id=54822816]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Inventory" type="HBoxContainer" parent="Control" unique_id=1004992959]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -168.0
+offset_right = 168.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="Slot1" parent="Control/Inventory" unique_id=1685538896 instance=ExtResource("3_pg8xy")]
+layout_mode = 2
+
+[node name="SpellRelease" parent="Control/Inventory/Slot1" unique_id=22011544 instance=ExtResource("5_66bx8")]
+layout_mode = 1
+
+[node name="Slot2" parent="Control/Inventory" unique_id=83966944 instance=ExtResource("3_pg8xy")]
+layout_mode = 2
+
+[node name="Mana" parent="Control/Inventory/Slot2" unique_id=1097113441 instance=ExtResource("4_dam5r")]
+layout_mode = 1
+
+[node name="Slot3" parent="Control/Inventory" unique_id=1850707967 instance=ExtResource("3_pg8xy")]
+layout_mode = 2
+
+[node name="Drive" parent="Control/Inventory/Slot3" unique_id=1208930045 instance=ExtResource("6_n3p50")]
+layout_mode = 1
+
+[node name="Slot4" parent="Control/Inventory" unique_id=641416249 instance=ExtResource("3_pg8xy")]
+layout_mode = 2
+
+[node name="Sword" parent="Control/Inventory/Slot4" unique_id=940952366 instance=ExtResource("7_2wvwa")]
+layout_mode = 1
+
+[node name="Slot5" parent="Control/Inventory" unique_id=1517817127 instance=ExtResource("3_pg8xy")]
+layout_mode = 2
+
+[node name="Spike" parent="Control/Inventory/Slot5" unique_id=1826757330 instance=ExtResource("8_ucah3")]
+layout_mode = 1
+
+[editable path="y_bot"]

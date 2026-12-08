@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c8f1ur3lvighy"]
+
+[ext_resource type="PackedScene" uid="uid://658ssfubov2r" path="res://src/PlayerController/PlayerController.tscn" id="1_qf6be"]
+[ext_resource type="PackedScene" uid="uid://dpnqmefosee1i" path="res://src/Character/Character.tscn" id="2_cwkwy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a82t3"]
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0xm2m"]
+noise_type = 0
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ig7tw"]
+noise = SubResource("FastNoiseLite_0xm2m")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4flbx"]
+albedo_color = Color(0.31764707, 0.5019608, 0.03529412, 1)
+albedo_texture = SubResource("NoiseTexture2D_ig7tw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_a82t3"]
+material = SubResource("StandardMaterial3D_4flbx")
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="BoxMesh" id="BoxMesh_haowo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_haowo"]
+size = Vector3(1000, 100, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_cwkwy"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qf6be"]
+noise = SubResource("FastNoiseLite_cwkwy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycagd"]
+albedo_color = Color(0.7772606, 0.4565437, 0.106126174, 1)
+roughness_texture = SubResource("NoiseTexture2D_qf6be")
+
+[sub_resource type="BoxMesh" id="BoxMesh_bb5cb"]
+material = SubResource("StandardMaterial3D_ycagd")
+size = Vector3(1000, 100, 1)
+
+[node name="World" type="Node3D" unique_id=1266622317]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1518765347]
+transform = Transform3D(1, 0, 0, 0, -0.7968806, 0.6041368, 0, -0.6041368, -0.7968806, 0, 1000, 0)
+
+[node name="Terrain" type="StaticBody3D" parent="." unique_id=746048152]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain" unique_id=531642882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_a82t3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain" unique_id=725098326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0081140995, -0.49094057, 0.0009997487)
+mesh = SubResource("BoxMesh_a82t3")
+
+[node name="PlayerController" parent="." unique_id=1891500049 node_paths=PackedStringArray("character") instance=ExtResource("1_qf6be")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 348.49194)
+character = NodePath("../Character")
+
+[node name="Character" parent="." unique_id=1996434560 instance=ExtResource("2_cwkwy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 348.49194)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=599796365]
+transform = Transform3D(1, 0, 0, 0, 3, 0, 0, 0, 1, -5.063016, 1.7353668, -2.29187)
+mesh = SubResource("BoxMesh_haowo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1112743619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 500)
+
+[node name="Muro" type="CollisionShape3D" parent="StaticBody3D" unique_id=1134217818]
+shape = SubResource("BoxShape3D_haowo")
+
+[node name="MuroMesh" type="MeshInstance3D" parent="StaticBody3D" unique_id=1576449184]
+mesh = SubResource("BoxMesh_bb5cb")

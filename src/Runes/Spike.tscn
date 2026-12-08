@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b1j3lvn0pap18"]
+
+[ext_resource type="Script" uid="uid://bfouns5xc84r3" path="res://src/Runes/Spike.gd" id="1_3tsbx"]
+[ext_resource type="Texture2D" uid="uid://bfkk2y12e4a2f" path="res://src/Runes/Assets/Icons/uruz.png" id="2_3tsbx"]
+
+[node name="Spike" type="Control" unique_id=940952366]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3tsbx")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=634585481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_3tsbx")
+expand_mode = 1

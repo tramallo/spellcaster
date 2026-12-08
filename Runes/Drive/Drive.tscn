@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://du3uoq2kotmad"]
-
-[ext_resource type="Script" uid="uid://kpejh7v46mo" path="res://Runes/Drive/Drive.gd" id="1_ov8go"]
-
-[node name="Drive" type="Node" unique_id=1208930045]
-script = ExtResource("1_ov8go")

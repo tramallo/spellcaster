@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bx7xe4afkl5fp"]
+
+[ext_resource type="Script" uid="uid://cl82msln8wehb" path="res://src/Spell/Spellcaster.gd" id="1_i43pw"]
+
+[node name="Spellcaster" type="Node3D" unique_id=134022655]
+script = ExtResource("1_i43pw")
+
+[node name="AimRay" type="RayCast3D" parent="." unique_id=1785082918]
+target_position = Vector3(0, 0, -1)
