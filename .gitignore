@@ -9,3 +9,4 @@ export/
 *.tmp
 .DS_Store
 Thumbs.db
+build/
