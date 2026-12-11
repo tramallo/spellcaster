@@ -32,7 +32,7 @@ Each system has its own folder holding its scene (`.tscn`), its script (`.gd`) a
 
 ### Character (`src/Character/`)
 
-`Character` (a `CharacterBody3D`) is the body that exists in the world. It moves, jumps, crouches, turns and animates itself, and it owns a `Spellcaster` and an inventory of slots. It does not read input. Instead, it exposes methods that a controller calls: `move_towards`, `stop_movement`, `jump`, `turn_towards`, `set_action` and `clear_actions`.
+`Character` (a `CharacterBody3D`) is the body that exists in the world. It moves, jumps, crouches, turns and animates itself, and it owns a `Spellcaster` and an inventory of slots. It does not read input. Instead, it exposes methods that a controller calls: `move_towards`, `turn_towards`, `set_state`, `set_action` and `clear_actions`. The controller also sets the `crouching`, `running` and `jumping` state flags directly.
 
 Animations use the Y Bot model with an `AnimationTree` state machine. Its looping states are `StandIdling`, `StandWalking`, `StandRunning`, `CrouchIdling`, `CrouchWalking` and `JumpFlying`, and one-shot change states connect them: `StandIdling_CrouchIdling`, `CrouchIdling_StandIdling`, `StandWalking_CrouchWalking`, `CrouchWalking_StandWalking`, `CrouchIdling_CrouchWalking`, `CrouchWalking_CrouchIdling`, `StandIdling_StandWalking`, `StandWalking_StandIdling`, `StandWalking_StandRunning`, `StandRunning_StandWalking`, `StandIdling_StandRunning`, `StandRunning_StandIdling`, `StandIdling_JumpFlying`, `StandWalking_JumpFlying`, `StandRunning_JumpFlying`, `JumpFlying_StandIdling`, `JumpFlying_StandWalking` and `JumpFlying_StandRunning`. All clips play in place: the character's physics moves the body, so jumps carry no root motion.
 
