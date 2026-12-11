@@ -45,4 +45,4 @@ None yet.
 
 ## Unused assets
 
-- Models in `src/Miscelaneous/`: ball, spell, spike and sword (glTF sources for the spell and rune meshes).
+- Models in `src/SourceContent/`: ball, spell, spike and sword (glTF sources for the spell and rune meshes).

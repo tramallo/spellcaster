@@ -61,26 +61,20 @@ func _turn_character_to_camera_direction(delta):
 	
 	character.turn_towards(ray_aim_point, delta)
 
-func _move_character(_delta: float):
+func _move_character(delta: float):
 	character.crouching = Keyboard.actions["crouch"]
 	character.running = Keyboard.actions["run"]
+	character.jumping = Keyboard.actions["jump"]
 	
-	var input_dir := Vector3(
+	var input_direction := Vector3(
 		float(Keyboard.actions["move_right"]) - float(Keyboard.actions["move_left"]),
 		0,
 		float(Keyboard.actions["move_backward"]) - float(Keyboard.actions["move_forward"])
 	)
 	
-	var direction = character.global_transform.basis * input_dir
-	direction.y = 0
-	direction = direction.normalized()
-	if direction:
-		character.move_towards(direction)
-	else:
-		character.stop_movement()
-	
-	if Keyboard.actions["jump"]:
-		character.jump()
+	var target_direction = character.global_transform.basis * input_direction
+	target_direction.y = 0
+	character.move_towards(target_direction.normalized())
 
 func _camera_follow_player():
 	if character:

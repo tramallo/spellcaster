@@ -1,12 +1,11 @@
 class_name Character extends CharacterBody3D
 
 ## Parameters
-@export var walking_speed: float = 6.0
-@export var running_speed: float = 10.0
-@export var crouching_speed: float = 5.0
 @export var jump_velocity: float = 8.0
 @export var rotation_speed: float = 10.0
-@export var _animation_change_speed: float = 8.0
+@export var acceleration := 40.0
+@export var deceleration := 10.0
+@export var air_control := 0.2
 
 ## Auxiliars
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -14,36 +13,40 @@ var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var inventory := $Control/Inventory
 @onready var _animations := $y_bot/AnimationTree
 @onready var _playback: AnimationNodeStateMachinePlayback = _animations.get("parameters/playback")
+@onready var _collider := $Collider
 
 ## State
 var _actions: Dictionary = {}
-var crouching: bool = false
-var running: bool = false
-var _move_blend := Vector2.ZERO
+@export var crouching: bool = false
+@export var running: bool = false
+@export var jumping: bool = false
+@export var move_direction := Vector2.ZERO
+@export var move_speed: float = 0.0
+@export var can_move: bool = true
+@export var can_jump: bool = true
+@export var can_turn: bool = true
 
-func jump():
-	if is_on_floor():
-		velocity.y = jump_velocity
-		_playback.travel("jump_jump")
+func set_state(move_direction: Variant, move_speed: Variant, can_move: Variant, can_jump: Variant, can_turn: Variant):
+	if move_direction is Vector3:
+		self.move_direction = Vector2(move_direction.x, move_direction.z)
+	if move_speed is float:
+		self.move_speed = move_speed
+	if can_move is bool:
+		self.can_move = can_move
+	if can_jump is bool:
+		self.can_jump = can_jump
+	if can_turn is bool:
+		self.can_turn = can_turn
 
 func move_towards(direction: Vector3):
-	if not is_on_floor():
+	if not can_move:
 		return
-	direction = direction.normalized()
-	
-	var speed_x := crouching_speed if crouching else (running_speed if running else walking_speed)
-	var speed_z := crouching_speed if crouching else (running_speed if running else walking_speed)
-	
-	velocity.x = direction.x * speed_x
-	velocity.z = direction.z * speed_z
-
-func stop_movement():
-	if not is_on_floor():
-		return
-	velocity.x = move_toward(velocity.x, 0, walking_speed)
-	velocity.z = move_toward(velocity.z, 0, walking_speed)
+	move_direction = Vector2(direction.x, direction.z).normalized()
 
 func turn_towards(target: Vector3, delta: float):
+	if not can_turn:
+		return
+	
 	var look_direction = target - global_position
 	look_direction.y = 0
 	
@@ -54,35 +57,6 @@ func turn_towards(target: Vector3, delta: float):
 			target_angle,
 			rotation_speed * delta
 		)
-
-func _update_animations(delta: float):
-	var current_animation = _playback.get_current_node()
-	
-	if is_on_floor():
-		if current_animation == "jump_flying" or current_animation == "jump_jump":
-			_playback.travel("jump_land")
-		elif current_animation == "Movement":
-			var speed := Vector2(velocity.x, velocity.z).length()
-			if speed > 0:
-				_move_blend = _move_blend.lerp(
-					Vector2(1.0 if running else 0.5, -1 if crouching else 0),
-					_animation_change_speed * delta
-				)
-			else:
-				_move_blend = _move_blend.lerp(
-					Vector2(0, -1 if crouching else 0),
-					_animation_change_speed * delta
-				)
-			_animations.set("parameters/Movement/blend_position", _move_blend)
-	else:
-		if current_animation == "jump_jump" and velocity.y < 0.1:
-			_playback.travel("jump_flying")
-		elif current_animation == "Movement":
-			_playback.travel("jump_flying")
-
-func _apply_gravity(delta):
-	if not is_on_floor():
-		velocity.y -= _gravity * delta
 
 func set_action(action_index: int, is_pressed: bool, delta: float):
 	var slot = inventory.get_child(action_index) as Slot
@@ -119,13 +93,50 @@ func clear_actions():
 		item.on_release(spellcaster)
 	_actions.clear()
 
-func _process(delta):
-	_update_animations(delta)
+func _apply_jump_force():
+	velocity.y = jump_velocity
+
+func _apply_movement(delta: float):
+	var target_movement := Vector2(move_direction.x, move_direction.y) * move_speed
+	var current_movement := Vector2(velocity.x, velocity.z)
+	var rate := acceleration if target_movement.length() > current_movement.length() else deceleration
+	if not is_on_floor():
+		rate *= air_control
+	var new_movement = current_movement.move_toward(target_movement, rate * delta)
+	velocity.x = new_movement.x
+	velocity.z = new_movement.y
+
+func _apply_gravity(delta):
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
 
 func _physics_process(delta):
 	_apply_gravity(delta)
+	_apply_movement(delta)
 	move_and_slide()
 
 func _notification(event):
 	if event == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		clear_actions()
+
+func _predict_land_time(v: Vector3 = velocity, step := 1.0 / 30.0, max_time := 3.0) -> float:
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsShapeQueryParameters3D.new()
+	q.shape = _collider.shape
+	q.collision_mask = collision_mask
+	q.exclude = [get_rid()]
+	q.margin = safe_margin
+	var xf = _collider.global_transform
+	var t := 0.0
+	while t < max_time:
+		var nv := v + get_gravity() * step
+		var motion := (v + nv) * 0.5 * step
+		q.transform = xf
+		q.motion = motion
+		var hit := space.cast_motion(q)  # [safe, unsafe]
+		if hit[1] < 1.0:
+			return t + step * hit[0]
+		xf.origin += motion
+		v = nv
+		t += step
+	return INF

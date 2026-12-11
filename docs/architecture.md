@@ -16,12 +16,12 @@ AGENTS.md              Documentation index
 project.godot          Godot project settings
 docs/                  Documentation
 src/
-  Character/           Character body, animations and model
+  Character/           Character body, animations (.tres in Assets/Animations/) and model
   Inventory/           Slot and Item base classes
-  Miscelaneous/        Source glTF models
   NpcController/       AI controller (placeholder)
   PlayerController/    Player camera, input and inventory UI
   Runes/               Rune items (scenes, Scripts/, Assets/)
+  SourceContent/       Original editable source files (FBX, glTF)
   Spell/               Spell and Spellcaster
   World/               Main scene and global autoloads
 ```
@@ -34,7 +34,9 @@ Each system has its own folder holding its scene (`.tscn`), its script (`.gd`) a
 
 `Character` (a `CharacterBody3D`) is the body that exists in the world. It moves, jumps, crouches, turns and animates itself, and it owns a `Spellcaster` and an inventory of slots. It does not read input. Instead, it exposes methods that a controller calls: `move_towards`, `stop_movement`, `jump`, `turn_towards`, `set_action` and `clear_actions`.
 
-Animations use the Y Bot model with an `AnimationTree` state machine: a `Movement` 2D blend space (idle, walk, run and their crouched versions) and the jump states `jump_jump`, `jump_flying` and `jump_land`.
+Animations use the Y Bot model with an `AnimationTree` state machine. Its looping states are `StandIdling`, `StandWalking`, `StandRunning`, `CrouchIdling`, `CrouchWalking` and `JumpFlying`, and one-shot change states connect them: `StandIdling_CrouchIdling`, `CrouchIdling_StandIdling`, `StandWalking_CrouchWalking`, `CrouchWalking_StandWalking`, `CrouchIdling_CrouchWalking`, `CrouchWalking_CrouchIdling`, `StandIdling_StandWalking`, `StandWalking_StandIdling`, `StandWalking_StandRunning`, `StandRunning_StandWalking`, `StandIdling_StandRunning`, `StandRunning_StandIdling`, `StandIdling_JumpFlying`, `StandWalking_JumpFlying`, `StandRunning_JumpFlying`, `JumpFlying_StandIdling`, `JumpFlying_StandWalking` and `JumpFlying_StandRunning`. All clips play in place: the character's physics moves the body, so jumps carry no root motion.
+
+The take-off clips (`StandIdling_JumpFlying`, `StandWalking_JumpFlying` and `StandRunning_JumpFlying`) call `_apply_jump_force` from a method track, which sets the upward velocity when the feet leave the ground. `Character._predict_land_time()` sweeps the capsule along the current velocity and gravity and returns the seconds until it hits something, or `INF` if nothing is hit within 3 s. The state machine does not use it yet.
 
 `set_action` keeps track of which action keys are pressed and calls the item in the matching slot with `on_tap`, `on_hold` or `on_release`. `clear_actions` releases every active action, and runs when the window loses focus.
 

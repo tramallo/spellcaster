@@ -8,6 +8,13 @@ Strict rules that must be followed at all times when making any change to the pr
 
 1. **Understand intent before adding to this document.** A new rule, convention or automation is never written word for word as it was requested. The agent must understand the intent behind it and write it in its own words. If the intent is not clear, the agent must ask for clarification, as many times as needed, until the request is completely unambiguous.
 
+2. **Change only what was explicitly requested, and only after the plan is confirmed.** The agent makes no change to the project (code, scenes, assets, docs, commits, renames, moves or deletions) unless the user explicitly requested it. A direct request such as "fix X" or "add Y" counts. A question such as "can you do X?" is not a request: answer it without changing anything. When a change is requested:
+   - Before changing anything, briefly present the plan using whichever visual aid explains it best (a file list, a table, a diagram or a diff preview), and ask for confirmation.
+   - One confirmation approves the whole plan. Anything not in the plan is not approved, including related or follow-up changes.
+   - If something comes up during the work that would change the plan, stop and explain it before continuing.
+
+   Automations are the only exception: they run without a plan or confirmation, as described in their section.
+
 ## Conventions
 
 Common or preferred patterns. The agent must apply them whenever possible, but may skip one when needed, for example when it cannot fit with other conventions or rules in that module.
@@ -19,6 +26,14 @@ Common or preferred patterns. The agent must apply them whenever possible, but m
    - `CONSTANT_CASE` for constants and enum values.
 
    Apply it to all code, existing and new.
+
+2. **Animations are stored as `.tres` resources next to the component that uses them.** Each animation is saved as its own `.tres` within the directory of the component that uses it. Scenes use those files, never clips taken straight from an imported FBX. Original, editable sources (FBX, glTF and similar) live in the shared `src/SourceContent/` folder.
+
+3. **Animation names are built from states, in `PascalCase`.** A state names what the character is doing, such as `StandWalking` or `CrouchIdling`. The shape of the name says how the animation plays, and its loop setting must match:
+   - A single state with no separator (`StandIdling`, `JumpFlying`) is a continuous state and loops.
+   - Two states joined by an underscore (`StandIdling_CrouchIdling`, `StandWalking_CrouchWalking`) is the one-shot change from the first state to the second, and does not loop.
+
+   The same name is used for the source file, the `.tres` resource and the `AnimationTree` state.
 
 ## Automations
 
