@@ -24,15 +24,26 @@
 [ext_resource type="Animation" uid="uid://q4id30c80sq5" path="res://src/Character/Assets/Animations/JumpFlying_StandRunning.tres" id="11_o7wv0"]
 [ext_resource type="Animation" uid="uid://doaegb00dhcli" path="res://src/Character/Assets/Animations/StandRunning.tres" id="11_xaa1u"]
 [ext_resource type="Animation" uid="uid://bc618wrfnrhu3" path="res://src/Character/Assets/Animations/StandRunning_StandIdling.tres" id="12_3vf6j"]
+[ext_resource type="Animation" uid="uid://qn74j8l727kn" path="res://src/Character/Assets/Animations/SlidingHigh.tres" id="13_4e168"]
 [ext_resource type="Animation" uid="uid://ckfw7ldded88i" path="res://src/Character/Assets/Animations/StandWalking.tres" id="13_680cp"]
+[ext_resource type="Animation" uid="uid://cffu42sujro1c" path="res://src/Character/Assets/Animations/SlidingHigh_StandIdling.tres" id="14_0747r"]
 [ext_resource type="Animation" uid="uid://b2l35dgugs8ga" path="res://src/Character/Assets/Animations/StandIdling_StandWalking.tres" id="14_udscg"]
+[ext_resource type="Animation" uid="uid://y3co63ag2owg" path="res://src/Character/Assets/Animations/SlidingHigh_StandWalking.tres" id="14_wwpkx"]
 [ext_resource type="Animation" uid="uid://cbk8xmipbrvjj" path="res://src/Character/Assets/Animations/StandWalking_CrouchWalking.tres" id="15_alc2w"]
+[ext_resource type="Animation" uid="uid://dd1poaexfpuxo" path="res://src/Character/Assets/Animations/SlidingHigh_StandRunning.tres" id="15_gtvkm"]
 [ext_resource type="Animation" uid="uid://del8888d4ojqf" path="res://src/Character/Assets/Animations/StandRunning_JumpFlying.tres" id="16_680cp"]
 [ext_resource type="Animation" uid="uid://usbgd7rw1th8" path="res://src/Character/Assets/Animations/StandIdling_StandRunning.tres" id="16_mgvmc"]
 [ext_resource type="Animation" uid="uid://b0x1vnvxdp7nc" path="res://src/Character/Assets/Animations/StandRunning_StandWalking.tres" id="17_xaa1u"]
 [ext_resource type="Animation" uid="uid://b35eljdqt8a2i" path="res://src/Character/Assets/Animations/StandWalking_StandIdling.tres" id="19_qaf5i"]
 [ext_resource type="Animation" uid="uid://c6ex6uywxbovp" path="res://src/Character/Assets/Animations/StandWalking_JumpFlying.tres" id="20_3vf6j"]
 [ext_resource type="Animation" uid="uid://cu4odbgp350kw" path="res://src/Character/Assets/Animations/StandWalking_StandRunning.tres" id="21_3vf6j"]
+[ext_resource type="Animation" uid="uid://5c14p8irhv85" path="res://src/Character/Assets/Animations/StandRunning_SlidingLow.tres" id="21_5tmtt"]
+[ext_resource type="Animation" uid="uid://df5as115le0po" path="res://src/Character/Assets/Animations/SlidingLow.tres" id="23_jnkf7"]
+[ext_resource type="Animation" uid="uid://bq0sf1ap8qmd4" path="res://src/Character/Assets/Animations/SlidingLow_StandIdling.tres" id="24_jnkf7"]
+[ext_resource type="Animation" uid="uid://ba1avfkcioyg6" path="res://src/Character/Assets/Animations/SlidingLow_StandRunning.tres" id="25_tah86"]
+[ext_resource type="Animation" uid="uid://dlk6otxmp8yys" path="res://src/Character/Assets/Animations/SlidingLow_StandWalking.tres" id="26_rkmji"]
+[ext_resource type="Animation" uid="uid://dg5g0dn7ehhvt" path="res://src/Character/Assets/Animations/StandWalking_SlidingLow.tres" id="32_4e168"]
+[ext_resource type="Animation" uid="uid://c3gic7hyi535w" path="res://src/Character/Assets/Animations/StandWalking_SlidingHigh.tres" id="32_0747r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a82t3"]
 radius = 0.2
@@ -50,6 +61,14 @@ _data = {
 &"JumpFlying_StandIdling": ExtResource("7_w8jvi"),
 &"JumpFlying_StandRunning": ExtResource("11_o7wv0"),
 &"JumpFlying_StandWalking": ExtResource("11_mgvmc"),
+&"SlidingHigh": ExtResource("13_4e168"),
+&"SlidingHigh_StandIdling": ExtResource("14_0747r"),
+&"SlidingHigh_StandRunning": ExtResource("15_gtvkm"),
+&"SlidingHigh_StandWalking": ExtResource("14_wwpkx"),
+&"SlidingLow": ExtResource("23_jnkf7"),
+&"SlidingLow_StandIdling": ExtResource("24_jnkf7"),
+&"SlidingLow_StandRunning": ExtResource("25_tah86"),
+&"SlidingLow_StandWalking": ExtResource("26_rkmji"),
 &"StandIdling": ExtResource("8_t5u3c"),
 &"StandIdling_CrouchIdling": ExtResource("9_udscg"),
 &"StandIdling_JumpFlying": ExtResource("10_qaf5i"),
@@ -57,11 +76,14 @@ _data = {
 &"StandIdling_StandWalking": ExtResource("14_udscg"),
 &"StandRunning": ExtResource("11_xaa1u"),
 &"StandRunning_JumpFlying": ExtResource("16_680cp"),
+&"StandRunning_SlidingLow": ExtResource("21_5tmtt"),
 &"StandRunning_StandIdling": ExtResource("12_3vf6j"),
 &"StandRunning_StandWalking": ExtResource("17_xaa1u"),
 &"StandWalking": ExtResource("13_680cp"),
 &"StandWalking_CrouchWalking": ExtResource("15_alc2w"),
 &"StandWalking_JumpFlying": ExtResource("20_3vf6j"),
+&"StandWalking_SlidingHigh": ExtResource("32_0747r"),
+&"StandWalking_SlidingLow": ExtResource("32_4e168"),
 &"StandWalking_StandIdling": ExtResource("19_qaf5i"),
 &"StandWalking_StandRunning": ExtResource("21_3vf6j")
 }
@@ -96,6 +118,30 @@ animation = &"JumpFlying_StandRunning"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gtvkm"]
 animation = &"JumpFlying_StandWalking"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p1axs"]
+animation = &"SlidingHigh"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7x107"]
+animation = &"SlidingHigh_StandIdling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_igd6q"]
+animation = &"SlidingHigh_StandRunning"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_52nm7"]
+animation = &"SlidingHigh_StandWalking"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lfnei"]
+animation = &"SlidingLow"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dcear"]
+animation = &"SlidingLow_StandIdling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uv1cs"]
+animation = &"SlidingLow_StandRunning"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4vl60"]
+animation = &"SlidingLow_StandWalking"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tah86"]
 animation = &"StandIdling"
 
@@ -117,6 +163,9 @@ animation = &"StandRunning"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wwpkx"]
 animation = &"StandRunning_JumpFlying"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_spusb"]
+animation = &"StandRunning_SlidingLow"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2wojj"]
 animation = &"StandRunning_StandIdling"
 
@@ -131,6 +180,12 @@ animation = &"StandWalking_CrouchWalking"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rkmji"]
 animation = &"StandWalking_JumpFlying"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_plgoq"]
+animation = &"StandWalking_SlidingHigh"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5xhq7"]
+animation = &"StandWalking_SlidingLow"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3vf6j"]
 animation = &"StandWalking_StandIdling"
@@ -193,14 +248,6 @@ advance_mode = 2
 advance_mode = 2
 advance_expression = "not running and move_direction != Vector2(0, 0)"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w8jvi"]
-advance_mode = 2
-advance_expression = "move_direction == Vector2(0, 0)"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1srxk"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wwpkx"]
 switch_mode = 2
 advance_mode = 2
@@ -209,31 +256,15 @@ advance_mode = 2
 advance_mode = 2
 advance_expression = "running"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_udscg"]
-advance_mode = 2
-advance_expression = "not running"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gtvkm"]
-switch_mode = 2
-advance_mode = 2
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7guyc"]
 switch_mode = 2
 advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5xhq7"]
-advance_mode = 2
-advance_expression = "not running or move_direction == Vector2(0, 0)"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_p1axs"]
 advance_mode = 2
 advance_expression = "running and move_direction != Vector2(0, 0)"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_52nm7"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_plgoq"]
 switch_mode = 2
 advance_mode = 2
 
@@ -285,59 +316,142 @@ advance_expression = "is_on_floor() and move_direction == Vector2(0, 0)"
 switch_mode = 2
 advance_mode = 2
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5xhq7"]
+advance_mode = 2
+advance_expression = "not running or move_direction == Vector2(0, 0)"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_plgoq"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l7dma"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7x107"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_igd6q"]
+advance_mode = 2
+advance_expression = "move_direction != Vector2(0, 0) and running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nabld"]
+advance_mode = 2
+advance_expression = "Vector2(velocity.x, velocity.z).length() < 6"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w8jvi"]
+advance_mode = 2
+advance_expression = "move_direction == Vector2(0, 0)"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xnmeq"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5vm4c"]
+advance_mode = 2
+advance_expression = "move_direction != Vector2(0, 0) and not running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xscrw"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m3n4a"]
+advance_mode = 2
+advance_expression = "Vector2(velocity.x, velocity.z).length() < 6"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gtvkm"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ahlww"]
+xfade_time = 0.2
+advance_mode = 2
+advance_expression = "Vector2(velocity.x, velocity.z).length() < 10"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_chi5d"]
+advance_mode = 2
+advance_expression = "move_direction != Vector2(0, 0) and running"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s8glw"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_haowo"]
 states/CrouchIdling/node = SubResource("AnimationNodeAnimation_o7wv0")
-states/CrouchIdling/position = Vector2(-197.78241, 214.39401)
+states/CrouchIdling/position = Vector2(-491.11575, 206.55148)
 states/CrouchIdling_CrouchWalking/node = SubResource("AnimationNodeAnimation_udscg")
-states/CrouchIdling_CrouchWalking/position = Vector2(-116.78241, 408.56473)
+states/CrouchIdling_CrouchWalking/position = Vector2(-486.11572, 277.35776)
 states/CrouchIdling_StandIdling/node = SubResource("AnimationNodeAnimation_mgvmc")
-states/CrouchIdling_StandIdling/position = Vector2(36.21759, 188.56473)
+states/CrouchIdling_StandIdling/position = Vector2(-289.70834, 198.36972)
 states/CrouchWalking/node = SubResource("AnimationNodeAnimation_o8cpr")
-states/CrouchWalking/position = Vector2(-205.78241, 659.39404)
+states/CrouchWalking/position = Vector2(-466.22687, 1018.0607)
 states/CrouchWalking_CrouchIdling/node = SubResource("AnimationNodeAnimation_qaf5i")
-states/CrouchWalking_CrouchIdling/position = Vector2(-292.7824, 457.56473)
+states/CrouchWalking_CrouchIdling/position = Vector2(-473.22684, 932.1407)
 states/CrouchWalking_StandWalking/node = SubResource("AnimationNodeAnimation_rkqrk")
-states/CrouchWalking_StandWalking/position = Vector2(28.21759, 635.5647)
-states/End/position = Vector2(682.2176, 121.39401)
+states/CrouchWalking_StandWalking/position = Vector2(-256.22687, 1041.5916)
+states/End/position = Vector2(411.56384, -153.7171)
 states/JumpFlying/node = SubResource("AnimationNodeAnimation_7guyc")
-states/JumpFlying/position = Vector2(831.93823, 482.6781)
+states/JumpFlying/position = Vector2(1017.27167, 808.01135)
 states/JumpFlying_StandIdling/node = SubResource("AnimationNodeAnimation_jnkf7")
-states/JumpFlying_StandIdling/position = Vector2(731.93823, 372.56473)
+states/JumpFlying_StandIdling/position = Vector2(941.25476, 720.5647)
 states/JumpFlying_StandRunning/node = SubResource("AnimationNodeAnimation_0747r")
-states/JumpFlying_StandRunning/position = Vector2(1075.9382, 487.6781)
+states/JumpFlying_StandRunning/position = Vector2(1193.2717, 757.9002)
 states/JumpFlying_StandWalking/node = SubResource("AnimationNodeAnimation_gtvkm")
-states/JumpFlying_StandWalking/position = Vector2(767.2176, 645.5647)
+states/JumpFlying_StandWalking/position = Vector2(933.8969, 869.5647)
+states/SlidingHigh/node = SubResource("AnimationNodeAnimation_p1axs")
+states/SlidingHigh/position = Vector2(964.3468, 379.43942)
+states/SlidingHigh_StandIdling/node = SubResource("AnimationNodeAnimation_7x107")
+states/SlidingHigh_StandIdling/position = Vector2(825.3101, 322.14447)
+states/SlidingHigh_StandRunning/node = SubResource("AnimationNodeAnimation_igd6q")
+states/SlidingHigh_StandRunning/position = Vector2(1134.642, 432.81784)
+states/SlidingHigh_StandWalking/node = SubResource("AnimationNodeAnimation_52nm7")
+states/SlidingHigh_StandWalking/position = Vector2(925.3896, 449.6415)
+states/SlidingLow/node = SubResource("AnimationNodeAnimation_lfnei")
+states/SlidingLow/position = Vector2(988.89374, 316.77628)
+states/SlidingLow_StandIdling/node = SubResource("AnimationNodeAnimation_dcear")
+states/SlidingLow_StandIdling/position = Vector2(902.1879, 258.0257)
+states/SlidingLow_StandRunning/node = SubResource("AnimationNodeAnimation_uv1cs")
+states/SlidingLow_StandRunning/position = Vector2(1168.0105, 340.84338)
+states/SlidingLow_StandWalking/node = SubResource("AnimationNodeAnimation_4vl60")
+states/SlidingLow_StandWalking/position = Vector2(1124.2968, 266.20697)
 states/StandIdling/node = SubResource("AnimationNodeAnimation_tah86")
-states/StandIdling/position = Vector2(598.8939, 214.39401)
+states/StandIdling/position = Vector2(478.89392, 133.06067)
 states/StandIdling_CrouchIdling/node = SubResource("AnimationNodeAnimation_mbvi4")
-states/StandIdling_CrouchIdling/position = Vector2(36.21759, 238.56473)
+states/StandIdling_CrouchIdling/position = Vector2(289.55093, 144.35938)
 states/StandIdling_JumpFlying/node = SubResource("AnimationNodeAnimation_5tmtt")
-states/StandIdling_JumpFlying/position = Vector2(778.93823, 324.56473)
+states/StandIdling_JumpFlying/position = Vector2(549.1604, 211.84544)
 states/StandIdling_StandRunning/node = SubResource("AnimationNodeAnimation_nabld")
-states/StandIdling_StandRunning/position = Vector2(1045.9382, 286.56473)
+states/StandIdling_StandRunning/position = Vector2(727.5509, 73.577385)
 states/StandIdling_StandWalking/node = SubResource("AnimationNodeAnimation_xaa1u")
-states/StandIdling_StandWalking/position = Vector2(536.8939, 457.56473)
+states/StandIdling_StandWalking/position = Vector2(395.56064, 255.20667)
 states/StandRunning/node = SubResource("AnimationNodeAnimation_4e168")
-states/StandRunning/position = Vector2(1281.8939, 457.56473)
+states/StandRunning/position = Vector2(2017.8939, 506.89804)
 states/StandRunning_JumpFlying/node = SubResource("AnimationNodeAnimation_wwpkx")
-states/StandRunning_JumpFlying/position = Vector2(1051.9382, 438.6781)
+states/StandRunning_JumpFlying/position = Vector2(1826.6941, 558.00665)
+states/StandRunning_SlidingLow/node = SubResource("AnimationNodeAnimation_spusb")
+states/StandRunning_SlidingLow/position = Vector2(1811.0052, 472.009)
 states/StandRunning_StandIdling/node = SubResource("AnimationNodeAnimation_2wojj")
-states/StandRunning_StandIdling/position = Vector2(1070.9382, 238.56473)
+states/StandRunning_StandIdling/position = Vector2(2209.938, 488.23138)
 states/StandRunning_StandWalking/node = SubResource("AnimationNodeAnimation_680cp")
-states/StandRunning_StandWalking/position = Vector2(1051.9382, 767.5647)
+states/StandRunning_StandWalking/position = Vector2(2209.7156, 535.56464)
 states/StandWalking/node = SubResource("AnimationNodeAnimation_1srxk")
-states/StandWalking/position = Vector2(591.8939, 778.39404)
+states/StandWalking/position = Vector2(519.35077, 1157.0607)
 states/StandWalking_CrouchWalking/node = SubResource("AnimationNodeAnimation_alc2w")
-states/StandWalking_CrouchWalking/position = Vector2(28.21759, 685.5647)
+states/StandWalking_CrouchWalking/position = Vector2(307.2922, 1130.7463)
 states/StandWalking_JumpFlying/node = SubResource("AnimationNodeAnimation_rkmji")
-states/StandWalking_JumpFlying/position = Vector2(749.93823, 596.6781)
+states/StandWalking_JumpFlying/position = Vector2(653.8662, 1054.0115)
+states/StandWalking_SlidingHigh/node = SubResource("AnimationNodeAnimation_plgoq")
+states/StandWalking_SlidingHigh/position = Vector2(594.7159, 1011.7828)
+states/StandWalking_SlidingLow/node = SubResource("AnimationNodeAnimation_5xhq7")
+states/StandWalking_SlidingLow/position = Vector2(519.6033, 1267.722)
 states/StandWalking_StandIdling/node = SubResource("AnimationNodeAnimation_3vf6j")
-states/StandWalking_StandIdling/position = Vector2(483.89392, 506.56473)
+states/StandWalking_StandIdling/position = Vector2(518.5277, 1220.4935)
 states/StandWalking_StandRunning/node = SubResource("AnimationNodeAnimation_t23ib")
-states/StandWalking_StandRunning/position = Vector2(1017.2176, 720.39404)
-states/Start/position = Vector2(598.8939, 121.39401)
-transitions = ["Start", "StandIdling", SubResource("AnimationNodeStateMachineTransition_rkqrk"), "StandIdling", "StandIdling_CrouchIdling", SubResource("AnimationNodeStateMachineTransition_o7wv0"), "StandIdling_CrouchIdling", "CrouchIdling", SubResource("AnimationNodeStateMachineTransition_tah86"), "CrouchIdling_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_mbvi4"), "CrouchIdling", "CrouchIdling_StandIdling", SubResource("AnimationNodeStateMachineTransition_5tmtt"), "CrouchWalking", "CrouchWalking_StandWalking", SubResource("AnimationNodeStateMachineTransition_xqge2"), "CrouchWalking_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_qaf5i"), "StandWalking", "StandWalking_CrouchWalking", SubResource("AnimationNodeStateMachineTransition_jnkf7"), "StandWalking_CrouchWalking", "CrouchWalking", SubResource("AnimationNodeStateMachineTransition_xaa1u"), "CrouchIdling", "CrouchIdling_CrouchWalking", SubResource("AnimationNodeStateMachineTransition_mgvmc"), "CrouchIdling_CrouchWalking", "CrouchWalking", SubResource("AnimationNodeStateMachineTransition_rkmji"), "CrouchWalking", "CrouchWalking_CrouchIdling", SubResource("AnimationNodeStateMachineTransition_o8cpr"), "CrouchWalking_CrouchIdling", "CrouchIdling", SubResource("AnimationNodeStateMachineTransition_4e168"), "StandIdling", "StandIdling_StandWalking", SubResource("AnimationNodeStateMachineTransition_alc2w"), "StandWalking", "StandWalking_StandIdling", SubResource("AnimationNodeStateMachineTransition_w8jvi"), "StandWalking_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_1srxk"), "StandIdling_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_wwpkx"), "StandWalking", "StandWalking_StandRunning", SubResource("AnimationNodeStateMachineTransition_t5u3c"), "StandRunning", "StandRunning_StandWalking", SubResource("AnimationNodeStateMachineTransition_udscg"), "StandRunning_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_gtvkm"), "StandWalking_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_7guyc"), "StandRunning", "StandRunning_StandIdling", SubResource("AnimationNodeStateMachineTransition_5xhq7"), "StandIdling", "StandIdling_StandRunning", SubResource("AnimationNodeStateMachineTransition_p1axs"), "StandIdling_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_52nm7"), "StandRunning_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_plgoq"), "JumpFlying_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_spusb"), "JumpFlying_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_lfnei"), "JumpFlying_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_4vl60"), "StandIdling", "StandIdling_JumpFlying", SubResource("AnimationNodeStateMachineTransition_3vf6j"), "StandWalking", "StandWalking_JumpFlying", SubResource("AnimationNodeStateMachineTransition_680cp"), "StandRunning", "StandRunning_JumpFlying", SubResource("AnimationNodeStateMachineTransition_dcear"), "JumpFlying", "JumpFlying_StandRunning", SubResource("AnimationNodeStateMachineTransition_uv1cs"), "StandRunning_JumpFlying", "JumpFlying", SubResource("AnimationNodeStateMachineTransition_7xf72"), "JumpFlying", "JumpFlying_StandWalking", SubResource("AnimationNodeStateMachineTransition_2wojj"), "StandWalking_JumpFlying", "JumpFlying", SubResource("AnimationNodeStateMachineTransition_5y2av"), "JumpFlying", "JumpFlying_StandIdling", SubResource("AnimationNodeStateMachineTransition_0747r"), "StandIdling_JumpFlying", "JumpFlying", SubResource("AnimationNodeStateMachineTransition_0ycce")]
-graph_offset = Vector2(459.93823, 186.6781)
+states/StandWalking_StandRunning/position = Vector2(728.2074, 1149.7273)
+states/Start/position = Vector2(338.89392, -154.60599)
+transitions = ["Start", "StandIdling", SubResource("AnimationNodeStateMachineTransition_rkqrk"), "StandIdling", "StandIdling_CrouchIdling", SubResource("AnimationNodeStateMachineTransition_o7wv0"), "StandIdling_CrouchIdling", "CrouchIdling", SubResource("AnimationNodeStateMachineTransition_tah86"), "CrouchIdling_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_mbvi4"), "CrouchIdling", "CrouchIdling_StandIdling", SubResource("AnimationNodeStateMachineTransition_5tmtt"), "CrouchWalking", "CrouchWalking_StandWalking", SubResource("AnimationNodeStateMachineTransition_xqge2"), "CrouchWalking_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_qaf5i"), "StandWalking", "StandWalking_CrouchWalking", SubResource("AnimationNodeStateMachineTransition_jnkf7"), "StandWalking_CrouchWalking", "CrouchWalking", SubResource("AnimationNodeStateMachineTransition_xaa1u"), "CrouchIdling", "CrouchIdling_CrouchWalking", SubResource("AnimationNodeStateMachineTransition_mgvmc"), "CrouchIdling_CrouchWalking", "CrouchWalking", SubResource("AnimationNodeStateMachineTransition_rkmji"), "CrouchWalking", "CrouchWalking_CrouchIdling", SubResource("AnimationNodeStateMachineTransition_o8cpr"), "CrouchWalking_CrouchIdling", "CrouchIdling", SubResource("AnimationNodeStateMachineTransition_4e168"), "StandIdling", "StandIdling_StandWalking", SubResource("AnimationNodeStateMachineTransition_alc2w"), "StandIdling_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_wwpkx"), "StandWalking", "StandWalking_StandRunning", SubResource("AnimationNodeStateMachineTransition_t5u3c"), "StandWalking_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_7guyc"), "StandIdling", "StandIdling_StandRunning", SubResource("AnimationNodeStateMachineTransition_p1axs"), "StandIdling_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_52nm7"), "JumpFlying_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_spusb"), "JumpFlying_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_lfnei"), "JumpFlying_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_4vl60"), "StandIdling", "StandIdling_JumpFlying", SubResource("AnimationNodeStateMachineTransition_3vf6j"), "StandWalking", "StandWalking_JumpFlying", SubResource("AnimationNodeStateMachineTransition_680cp"), "StandRunning", "StandRunning_JumpFlying", SubResource("AnimationNodeStateMachineTransition_dcear"), "JumpFlying", "JumpFlying_StandRunning", SubResource("AnimationNodeStateMachineTransition_uv1cs"), "StandRunning_JumpFlying", "JumpFlying", SubResource("AnimationNodeStateMachineTransition_7xf72"), "JumpFlying", "JumpFlying_StandWalking", SubResource("AnimationNodeStateMachineTransition_2wojj"), "StandWalking_JumpFlying", "JumpFlying", SubResource("AnimationNodeStateMachineTransition_5y2av"), "JumpFlying", "JumpFlying_StandIdling", SubResource("AnimationNodeStateMachineTransition_0747r"), "StandIdling_JumpFlying", "JumpFlying", SubResource("AnimationNodeStateMachineTransition_0ycce"), "StandRunning", "StandRunning_SlidingLow", SubResource("AnimationNodeStateMachineTransition_5xhq7"), "SlidingLow_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_plgoq"), "SlidingLow_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_l7dma"), "StandRunning_SlidingLow", "SlidingLow", SubResource("AnimationNodeStateMachineTransition_7x107"), "SlidingLow", "SlidingLow_StandRunning", SubResource("AnimationNodeStateMachineTransition_igd6q"), "SlidingLow", "SlidingLow_StandIdling", SubResource("AnimationNodeStateMachineTransition_nabld"), "StandWalking", "StandWalking_SlidingHigh", SubResource("AnimationNodeStateMachineTransition_w8jvi"), "StandWalking_SlidingHigh", "SlidingHigh", SubResource("AnimationNodeStateMachineTransition_xnmeq"), "SlidingHigh", "SlidingHigh_StandWalking", SubResource("AnimationNodeStateMachineTransition_5vm4c"), "SlidingHigh_StandWalking", "StandWalking", SubResource("AnimationNodeStateMachineTransition_xscrw"), "SlidingHigh", "SlidingHigh_StandIdling", SubResource("AnimationNodeStateMachineTransition_m3n4a"), "SlidingHigh_StandIdling", "StandIdling", SubResource("AnimationNodeStateMachineTransition_gtvkm"), "SlidingLow", "SlidingHigh", SubResource("AnimationNodeStateMachineTransition_ahlww"), "SlidingHigh", "SlidingHigh_StandRunning", SubResource("AnimationNodeStateMachineTransition_chi5d"), "SlidingHigh_StandRunning", "StandRunning", SubResource("AnimationNodeStateMachineTransition_s8glw")]
+graph_offset = Vector2(380.93823, 115.6781)
 
 [node name="Character" type="CharacterBody3D" unique_id=1996434560]
 script = ExtResource("1_28yvf")
@@ -351,59 +465,106 @@ shape = SubResource("CapsuleShape3D_a82t3")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="Skeleton3D" parent="y_bot" index="0" unique_id=41406099]
-bones/0/position = Vector3(0.04561061, 0.968214, 0.013998014)
-bones/0/rotation = Quaternion(-0.0068261498, 0.022768011, 0.0029978962, 0.99971306)
-bones/1/rotation = Quaternion(-0.01756381, -0.030819532, -0.010648968, 0.9993139)
-bones/2/rotation = Quaternion(0.017588018, -0.022158477, -0.0005355035, 0.99959964)
-bones/3/rotation = Quaternion(0.075005054, -0.02183394, 0.0015332046, 0.99694294)
-bones/4/rotation = Quaternion(0.006652342, 0.02093217, -0.0135262115, 0.9996672)
-bones/5/rotation = Quaternion(-0.020237569, 0.052334912, -0.014524791, 0.9983189)
-bones/7/rotation = Quaternion(-0.56832653, -0.45179692, 0.5629083, -0.39499205)
-bones/8/rotation = Quaternion(0.42491966, 0.13679507, 0.24005993, 0.8620335)
-bones/9/rotation = Quaternion(1.0578212e-07, 1.8760144e-08, 0.21122023, 0.9774385)
-bones/10/rotation = Quaternion(0.094922744, 0.045179103, -0.04530317, 0.99342656)
+bones/0/position = Vector3(0.04322595, 0.91879696, 0.02682101)
+bones/0/rotation = Quaternion(0.0063960347, -0.009712302, -0.009562941, 0.9998867)
+bones/1/rotation = Quaternion(-0.027119035, 0.030914217, -0.0064132684, 0.9991335)
+bones/2/position = Vector3(0, 0.11731978, 2.7755576e-17)
+bones/2/rotation = Quaternion(0.011325216, 0.015518455, -0.004251643, 0.9998064)
+bones/3/position = Vector3(1.931492e-13, 0.13458836, 6.3143935e-15)
+bones/3/rotation = Quaternion(0.0684539, 0.015645899, -0.0047449013, 0.9975203)
+bones/4/rotation = Quaternion(0.0018151532, 0.0012779529, -0.02257973, 0.9997426)
+bones/5/rotation = Quaternion(-0.02770277, -0.015140699, 0.019862404, 0.99930423)
+bones/7/rotation = Quaternion(-0.55555445, -0.46243382, 0.5700227, -0.39062575)
+bones/8/position = Vector3(7.632783e-17, 0.12922287, 4.440892e-16)
+bones/8/rotation = Quaternion(0.47219363, 0.21554439, 0.11105721, 0.84749055)
+bones/8/scale = Vector3(1, 0.99999994, 1)
+bones/9/position = Vector3(1.3859948e-07, 0.2740468, -4.440892e-16)
+bones/9/rotation = Quaternion(7.7405645e-08, -2.0583604e-08, 0.071751826, 0.9974226)
+bones/10/position = Vector3(1.1425444e-08, 0.27614462, 2.3361073e-09)
+bones/10/rotation = Quaternion(0.12949876, 0.057203002, -0.03377013, 0.9893521)
+bones/11/position = Vector3(-0.03002973, 0.037888106, 0.02167149)
 bones/11/rotation = Quaternion(0.16947857, 0.001167817, 0.188887, 0.96726286)
-bones/12/rotation = Quaternion(-0.05074022, 0.011247286, -0.11212763, 0.99233377)
-bones/13/rotation = Quaternion(-0.14864089, 0.1146265, 0.049678616, 0.9809683)
-bones/15/rotation = Quaternion(0.1863961, -0.010660791, 0.016316077, 0.98228145)
-bones/16/rotation = Quaternion(0.13037963, -5.3221477e-08, -0.013360976, 0.99137414)
-bones/17/rotation = Quaternion(0.13037965, -1.7931049e-07, -0.013360824, 0.99137414)
-bones/19/rotation = Quaternion(0.25446334, -0.0057582795, -0.04212035, 0.96614754)
-bones/20/rotation = Quaternion(0.10300849, -1.0861916e-07, -0.010555962, 0.9946245)
-bones/21/rotation = Quaternion(0.1202268, 4.330759e-08, -0.012320514, 0.99267)
-bones/23/rotation = Quaternion(0.2724086, -0.000588935, -0.06358725, 0.96007806)
-bones/24/rotation = Quaternion(0.16774617, -1.661468e-07, -0.017190313, 0.9856804)
-bones/25/rotation = Quaternion(0.18480508, -1.14280056e-07, -0.018938243, 0.9825927)
-bones/27/rotation = Quaternion(0.30236828, -0.004341004, -0.056811236, 0.9514868)
-bones/28/rotation = Quaternion(0.15286145, -3.854465e-08, -0.015664546, 0.98812354)
-bones/29/rotation = Quaternion(0.15286106, -4.3357478e-08, -0.015664393, 0.9881236)
-bones/31/rotation = Quaternion(0.54997945, -0.466827, 0.5739879, 0.38747007)
-bones/32/rotation = Quaternion(0.43597677, -0.19016163, -0.21042565, 0.8540984)
-bones/33/rotation = Quaternion(-9.161429e-08, -6.6123933e-09, -0.08812103, 0.99610984)
-bones/34/rotation = Quaternion(0.047790937, -0.07271358, -0.09866826, 0.991309)
+bones/11/scale = Vector3(0.99999994, 0.99999994, 1)
+bones/12/position = Vector3(5.7245875e-17, 0.047449704, 1.110223e-15)
+bones/12/rotation = Quaternion(-0.043463666, 0.030704336, -0.1304936, 0.99002004)
+bones/13/position = Vector3(-5.946632e-15, 0.043821286, 5.0848215e-14)
+bones/13/rotation = Quaternion(-0.14835884, 0.12443705, 0.07592254, 0.9781313)
+bones/15/position = Vector3(-0.028220378, 0.12266619, 0.0023182519)
+bones/15/rotation = Quaternion(0.19788897, -0.0065602586, 0.00071321445, 0.98020226)
+bones/16/position = Vector3(0, 0.038919676, 5.491163e-13)
+bones/16/rotation = Quaternion(0.13019411, -3.3293365e-08, -0.013341992, 0.9913988)
+bones/17/position = Vector3(4.0712572e-13, 0.03415161, -1.5618618e-12)
+bones/17/rotation = Quaternion(0.13019416, -1.9413648e-07, -0.013341784, 0.9913988)
+bones/19/position = Vector3(-1.18843445e-07, 0.12775528, -1.0320899e-08)
+bones/19/rotation = Quaternion(0.26181898, -0.005378103, -0.044926826, 0.96405584)
+bones/20/position = Vector3(3.1238623e-12, 0.03613968, 0)
+bones/20/rotation = Quaternion(0.10320781, -1.12237586e-07, -0.010576379, 0.9946036)
+bones/21/position = Vector3(2.8508796e-07, 0.034597624, -2.4424907e-15)
+bones/21/rotation = Quaternion(0.12043612, 3.347312e-08, -0.012341941, 0.9926444)
+bones/23/position = Vector3(0.022166368, 0.121470094, -9.996238e-05)
+bones/23/rotation = Quaternion(0.26459157, 3.5405563e-05, -0.065000065, 0.96216756)
+bones/24/position = Vector3(-5.551115e-17, 0.036011886, 5.186962e-13)
+bones/24/rotation = Quaternion(0.16682933, -5.254182e-08, -0.017096383, 0.9858376)
+bones/25/position = Vector3(-7.119305e-15, 0.03307312, -6.461498e-13)
+bones/25/rotation = Quaternion(0.18388958, -1.9104756e-07, -0.018844314, 0.9827663)
+bones/27/position = Vector3(0.04725837, 0.10908192, 0.0022613215)
+bones/27/rotation = Quaternion(0.30239478, -0.0066076117, -0.048057105, 0.9519476)
+bones/28/position = Vector3(-9.7144515e-17, 0.04136657, 1.9984014e-14)
+bones/28/rotation = Quaternion(0.14969106, -5.2913798e-08, -0.01533955, 0.9886139)
+bones/29/position = Vector3(4.385381e-15, 0.025948344, -8.21565e-15)
+bones/29/rotation = Quaternion(0.14968967, -4.5834263e-08, -0.01533936, 0.988614)
+bones/31/rotation = Quaternion(0.5501687, -0.4677244, 0.5671186, 0.39613748)
+bones/32/position = Vector3(2.7755576e-17, 0.12922287, -1.110223e-15)
+bones/32/rotation = Quaternion(0.35151508, -0.18510976, -0.30022636, 0.8671999)
+bones/33/position = Vector3(4.1642474e-11, 0.2740468, 0)
+bones/33/rotation = Quaternion(-4.809712e-08, 1.979263e-09, -0.19439553, 0.9809233)
+bones/34/position = Vector3(1.2838647e-07, 0.27614462, 1.54924e-07)
+bones/34/rotation = Quaternion(0.0019018857, -0.045667574, -0.10252462, 0.9936799)
+bones/35/position = Vector3(0.030029746, 0.037888087, 0.02167149)
 bones/35/rotation = Quaternion(0.2393696, -0.047071822, -0.17289305, 0.95425075)
-bones/36/rotation = Quaternion(-0.095015414, 0.0042432286, 0.18629281, 0.97787994)
-bones/37/rotation = Quaternion(-0.15156753, 0.0741856, -0.042966966, 0.98472214)
-bones/39/rotation = Quaternion(0.14240916, 0.009478856, -0.035564866, 0.98912334)
-bones/40/rotation = Quaternion(0.20605884, 1.8591412e-07, 0.0167859, 0.9783957)
-bones/41/rotation = Quaternion(0.09175678, 8.503209e-09, 0.007474834, 0.99575347)
-bones/43/rotation = Quaternion(0.1644971, 0.007880211, 0.0026145794, 0.9863427)
-bones/44/rotation = Quaternion(0.3019063, 2.0706182e-07, 0.024593942, 0.95302033)
-bones/45/rotation = Quaternion(0.17692044, 1.3136716e-07, 0.014412391, 0.98411965)
-bones/47/rotation = Quaternion(0.18740499, 0.004780068, 0.027243838, 0.9818933)
-bones/48/rotation = Quaternion(0.40283728, 3.9092825e-07, 0.032816265, 0.91468316)
-bones/49/rotation = Quaternion(0.20091896, 1.4378088e-07, 0.016367396, 0.9794712)
-bones/51/rotation = Quaternion(0.23241444, 0.0029341117, 0.0437733, 0.97162694)
-bones/52/rotation = Quaternion(0.24699128, 2.0132886e-07, 0.020120403, 0.9688088)
-bones/53/rotation = Quaternion(0.13841793, 2.9816583e-08, 0.011275971, 0.9903097)
-bones/55/rotation = Quaternion(0.052207306, 0.12476696, 0.99047947, 0.02565358)
-bones/56/rotation = Quaternion(-0.26012278, 0.063291684, 0.002174769, 0.96349657)
-bones/57/rotation = Quaternion(0.6248127, 0.02452196, 0.047633484, 0.7789344)
-bones/58/rotation = Quaternion(0.28635657, -0.032298125, -0.014265235, 0.95747244)
-bones/60/rotation = Quaternion(-0.09298333, 0.26046848, 0.9595282, 0.053064376)
-bones/61/rotation = Quaternion(-0.59971607, -0.0002649997, 0.0030411782, 0.80020714)
-bones/62/rotation = Quaternion(0.55401903, 0.017689465, 0.025224112, 0.83193386)
-bones/63/rotation = Quaternion(0.29829893, 0.031844527, 0.013895665, 0.95384)
+bones/35/scale = Vector3(1, 1, 1)
+bones/36/position = Vector3(-1.2143064e-17, 0.047449704, -8.881784e-16)
+bones/36/rotation = Quaternion(-0.077125005, -0.014395701, 0.15648313, 0.98455966)
+bones/37/position = Vector3(-1.9498292e-15, 0.043821353, -4.0634163e-14)
+bones/37/rotation = Quaternion(-0.15165298, 0.07376277, -0.04447395, 0.98467386)
+bones/39/position = Vector3(0.028220424, 0.12266617, 0.0023182519)
+bones/39/rotation = Quaternion(0.16451249, 0.012735414, -0.036164787, 0.9856295)
+bones/40/position = Vector3(-6.938894e-18, 0.038919676, 5.1691984e-13)
+bones/40/rotation = Quaternion(0.20523424, 9.7053906e-08, 0.016718782, 0.9785701)
+bones/41/position = Vector3(-1.2821384e-07, 0.03415161, 1.3322676e-15)
+bones/41/rotation = Quaternion(0.090917595, 3.006348e-08, 0.0074064163, 0.9958309)
+bones/43/position = Vector3(1.6630214e-07, 0.12775528, -1.0320896e-08)
+bones/43/rotation = Quaternion(0.17024727, 0.007852848, 0.0050015086, 0.98535746)
+bones/44/position = Vector3(-2.657763e-12, 0.03613968, 0)
+bones/44/rotation = Quaternion(0.30177584, 2.2489547e-07, 0.024583336, 0.953062)
+bones/45/position = Vector3(-2.9421733e-07, 0.034597624, 5.9952043e-15)
+bones/45/rotation = Quaternion(0.17678228, 1.5698335e-07, 0.014401111, 0.9841447)
+bones/47/position = Vector3(-0.022166323, 0.12147003, -9.996238e-05)
+bones/47/rotation = Quaternion(0.20150678, 0.0060360255, 0.024138087, 0.9791711)
+bones/48/position = Vector3(-2.7755576e-17, 0.036011964, 4.718448e-13)
+bones/48/rotation = Quaternion(0.40148246, 2.9571098e-07, 0.032706015, 0.9152826)
+bones/49/position = Vector3(-6.054879e-14, 0.03307312, -7.660539e-13)
+bones/49/rotation = Quaternion(0.20007266, 1.6017863e-07, 0.016298471, 0.97964555)
+bones/51/position = Vector3(-0.047258332, 0.10908195, 0.0022613215)
+bones/51/rotation = Quaternion(0.2449556, 0.00980231, 0.027302627, 0.96910024)
+bones/52/position = Vector3(-1.3877788e-17, 0.041366503, 8.0269125e-13)
+bones/52/rotation = Quaternion(0.24743941, 1.6969778e-07, 0.020156926, 0.9686937)
+bones/53/position = Vector3(-3.9496184e-14, 0.02594841, -2.533529e-13)
+bones/53/rotation = Quaternion(0.13861898, 9.6786444e-08, 0.011292225, 0.9902814)
+bones/55/rotation = Quaternion(0.0526599, 0.3189244, 0.9463109, -0.003147833)
+bones/56/position = Vector3(-5.689893e-16, 0.40599436, 1.1657342e-15)
+bones/56/rotation = Quaternion(-0.31585994, 0.031960644, -0.028617889, 0.94783545)
+bones/57/position = Vector3(-5.551115e-17, 0.42099026, 2.220446e-16)
+bones/57/rotation = Quaternion(0.52068585, 0.03310693, 0.0571239, 0.85119164)
+bones/58/position = Vector3(-6.938894e-17, 0.1572156, -1.6653345e-16)
+bones/58/rotation = Quaternion(0.287677, -0.032291654, -0.014239633, 0.9570771)
+bones/60/rotation = Quaternion(-0.12188037, -0.062074818, 0.9893771, 0.049244072)
+bones/61/position = Vector3(9.7144515e-17, 0.4059944, 2.6714742e-16)
+bones/61/rotation = Quaternion(-0.3984939, -0.062024202, -0.0356741, 0.9143757)
+bones/62/position = Vector3(-2.9143354e-16, 0.42099023, -6.2450045e-16)
+bones/62/rotation = Quaternion(0.43370405, 0.041456167, 0.06806903, 0.89752376)
+bones/63/position = Vector3(1.3877788e-17, 0.1572156, 1.3877788e-17)
+bones/63/rotation = Quaternion(0.5415951, 0.045616627, 0.011687254, 0.8393195)
 
 [node name="AnimationPlayer" parent="y_bot" index="1" unique_id=2036847362]
 libraries/ = SubResource("AnimationLibrary_t23ib")
