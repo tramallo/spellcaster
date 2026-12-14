@@ -15,7 +15,7 @@ The core loop is managed by godot.
 | Ctrl (hold) | Crouch |
 | Space | Jump |
 | Mouse | Turn the camera |
-| 1 to 5 | Use the rune in action slot 1 to 5 (tap, hold or release) |
+| 1 to 5 | Use action slot 1 to 5 (tap, hold or release) |
 | Escape | Toggle between gameplay and the inventory |
 
 ## Mechanics
@@ -26,19 +26,19 @@ The character is seen from an over-the-shoulder camera with a crosshair in the c
 
 ### Inventory and action bar
 
-The character carries slots that each hold one item. The first five slots form the action bar, bound to keys 1 to 5. The player controller also has its own grid of slots for storage.
+Characters carries slots that each hold one item. For the player, the 5 slots of the characters are bound to keys 1 to 5. The player controller also has its own slots that acts as the inventory.
 
-Pressing Escape frees the mouse and opens the inventory. Clicking a slot selects it, and clicking a second slot swaps the two items. Clicking the selected slot again cancels the selection. While the inventory is open, all held actions are released.
+Pressing Escape frees the mouse and opens the inventory. Clicking a slot selects it, and clicking a second slot swaps the two items.
 
-### Using a rune
+### Using a item
 
-When a rune is used through an action key, it responds to three moments of that key:
+When a item is used through an action key, it responds to three moments of that key:
 
 - **Tap:** the moment the key is pressed.
 - **Hold:** every frame while the key stays pressed.
 - **Release:** the moment the key is let go.
 
-A rune can use any combination of these. Several runes can be active at the same time.
+A item can use any combination of these. Several items can be active at the same time.
 
 ### Spell system
 

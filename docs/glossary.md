@@ -18,4 +18,4 @@ Terms used in the game and the codebase, in alphabetical order.
 | Slot | A container that holds one item. |
 | Spell | What a caster builds by using runes. Today spells are built in the caster's hands and launched as projectiles. |
 | Spellcaster | The part of a character that holds the spell being built and launches it. |
-| Tap | Pressing an action key. Runes act on it once. |
+| Tap | Pressing an action key. Items act on it once. |
