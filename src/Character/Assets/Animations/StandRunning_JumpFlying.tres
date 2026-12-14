@@ -382,10 +382,13 @@ tracks/53/path = NodePath("..")
 tracks/53/interp = 1
 tracks/53/loop_wrap = true
 tracks/53/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"_apply_jump_force"
+}, {
+"args": [null, 0.0, null, null, null],
+"method": &"set_state"
 }]
 }

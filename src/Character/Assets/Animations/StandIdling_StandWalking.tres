@@ -375,3 +375,17 @@ tracks/52/path = NodePath("Skeleton3D:mixamorig_RightHandPinky3")
 tracks/52/interp = 1
 tracks/52/loop_wrap = true
 tracks/52/keys = PackedFloat32Array(1.2417635e-09, 1, 2.3469332e-07, -8.1956394e-08, -1.2665987e-07, 1, 0.041666668, 1, 0.0216479, -5.868554e-08, 0.0017633636, 0.9997641, 0.125, 1, 0.116638765, 1.5066771e-08, 0.009501514, 0.99312896, 0.16666666, 1, 0.13811015, 3.413454e-08, 0.011250645, 0.990353)
+tracks/53/type = "method"
+tracks/53/imported = false
+tracks/53/enabled = true
+tracks/53/path = NodePath("..")
+tracks/53/interp = 1
+tracks/53/loop_wrap = true
+tracks/53/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [null, 7.0, null, null, null],
+"method": &"set_state"
+}]
+}
