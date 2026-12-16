@@ -1,8 +1,11 @@
 class_name Spell extends RigidBody3D
 
 ## A spell lives through five moments: build, release, active, execute and
-## dissolve. Runes add behaviors to it as SpellModifier children, and each
-## moment runs them in tree order, which is the order they were added.
+## dissolve. Everything it does is a behavior: a SpellModifier child. The
+## behaviors every spell has by default are children in Spell.tscn, and runes
+## add more. Each moment runs them in tree order, the order they were added.
+
+enum Moment { BUILD, RELEASE, ACTIVE, EXECUTE, DISSOLVE, ENDED }
 
 ## Constants
 const INITIAL_SIZE := 0.01
@@ -22,21 +25,16 @@ var mana: float = 0
 var release_time: float = 0
 ## Where the spell's front points while it is held. Set by the Spellcaster.
 var aim_point: Vector3
+var moment: Moment = Moment.BUILD
 
 ## Auxiliars
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var _shape: MeshInstance3D = $MeshInstance3D
 @onready var _audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 var _shape_change_tween: Tween
-## The next moment, waiting while a modifier holds it back (ordering rule 2).
-var _pending_moment: Callable
-var _ended := false
-
-func _ready():
-	body_entered.connect(_on_body_entered)
-
-func _on_body_entered(body: Node):
-	execute(body)
+## The moment asked for next, waiting while a behavior holds it back.
+var _next_moment: Variant = null
+var _execute_body: Node
 
 func get_modifiers() -> Array[SpellModifier]:
 	var modifiers: Array[SpellModifier] = []
@@ -48,60 +46,61 @@ func get_modifiers() -> Array[SpellModifier]:
 func is_released() -> bool:
 	return release_time != 0
 
-## Release: the spell leaves the caster's hands and becomes active.
+## Asks to release the spell. What release does is up to its behaviors.
 func release() -> void:
-	if is_released() or _pending_moment.is_valid():
-		return
-	_advance(_do_release)
+	if moment == Moment.BUILD and _next_moment == null:
+		_request(Moment.RELEASE)
 
-## Execute: the spell carries out its effect, such as hitting a body.
+## Asks the spell to carry out its effect, for example on hitting a body.
 func execute(body: Node) -> void:
-	if not is_released() or _ended or _pending_moment.is_valid():
-		return
-	_advance(_do_execute.bind(body))
+	if moment == Moment.ACTIVE and _next_moment == null:
+		_execute_body = body
+		_request(Moment.EXECUTE)
 
-## Dissolve: the spell ends without executing, for example when its mana runs out.
+## Asks the spell to end without executing, for example when its mana runs out.
 func dissolve() -> void:
-	if not is_released() or _ended or _pending_moment.is_valid():
-		return
-	_advance(_do_dissolve)
+	if moment == Moment.ACTIVE and _next_moment == null:
+		_request(Moment.DISSOLVE)
 
-## Moves on to the next moment now, or keeps it waiting while a modifier holds it back.
-func _advance(moment: Callable) -> void:
-	if _is_held_back():
-		_pending_moment = moment
-		return
-	_pending_moment = Callable()
-	moment.call()
+## Moves to the next moment now, or keeps it waiting while a behavior holds it back (rule 2).
+func _request(next: Moment) -> void:
+	_next_moment = next
+	_try_advance()
 
-func _is_held_back() -> bool:
-	for modifier in get_modifiers():
-		if modifier.is_holding_back(self):
-			return true
-	return false
+func _try_advance() -> void:
+	while _next_moment != null:
+		var next: Moment = _next_moment
+		for modifier in get_modifiers():
+			if modifier.is_holding_back(self, next):
+				return
+		_next_moment = null
+		_enter(next)
 
-func _do_release() -> void:
-	release_time = Time.get_ticks_usec()
-	reparent(World.get_world())
-	gravity_scale = 1
-	collider.disabled = false
-	for modifier in get_modifiers():
-		modifier.on_release(self)
+func _enter(next: Moment) -> void:
+	moment = next
+	match next:
+		Moment.RELEASE:
+			release_time = Time.get_ticks_usec()
+			for modifier in get_modifiers():
+				modifier.on_release(self)
+			_next_moment = Moment.ACTIVE
+		Moment.ACTIVE:
+			for modifier in get_modifiers():
+				modifier.on_active(self)
+		Moment.EXECUTE:
+			var body := _execute_body if is_instance_valid(_execute_body) else null
+			for modifier in get_modifiers():
+				modifier.on_execute(self, body)
+			_play_impact_sound()
+			_next_moment = Moment.ENDED
+		Moment.DISSOLVE:
+			for modifier in get_modifiers():
+				modifier.on_dissolve(self)
+			_next_moment = Moment.ENDED
+		Moment.ENDED:
+			queue_free()
 
-func _do_execute(body: Node) -> void:
-	_ended = true
-	for modifier in get_modifiers():
-		modifier.on_execute(self, body if is_instance_valid(body) else null)
-	_play_impact_sound()
-	queue_free()
-
-func _do_dissolve() -> void:
-	_ended = true
-	for modifier in get_modifiers():
-		modifier.on_dissolve(self)
-	queue_free()
-
-## The sound outlives the spell, so it is moved to the world before the spell is freed.
+## The sound outlives the spell, so it is moved out before the spell is freed.
 func _play_impact_sound() -> void:
 	var player := _audio_player
 	player.reparent(get_parent())
@@ -109,21 +108,23 @@ func _play_impact_sound() -> void:
 	player.play()
 
 func _physics_process(delta: float) -> void:
-	if not is_released() or _ended:
+	_try_advance()
+	if moment == Moment.ENDED:
 		return
-	if _pending_moment.is_valid():
-		_advance(_pending_moment)
-		if _ended:
-			return
 	for modifier in get_modifiers():
-		modifier.on_active(self, delta)
-	if mana <= 0.0:
+		match moment:
+			Moment.BUILD: modifier.at_build(self, delta)
+			Moment.RELEASE: modifier.at_release(self, delta)
+			Moment.ACTIVE: modifier.at_active(self, delta)
+			Moment.EXECUTE: modifier.at_execute(self, delta)
+			Moment.DISSOLVE: modifier.at_dissolve(self, delta)
+	if moment == Moment.ACTIVE and mana <= 0.0:
 		dissolve()
 
 ## While held, turns the front toward aim_point with the shortest rotation,
 ## leaving angular_velocity untouched so the spin is kept.
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	if is_released():
+	if moment != Moment.BUILD:
 		return
 	var forward := -state.transform.basis.z
 	var desired := state.transform.origin.direction_to(aim_point)

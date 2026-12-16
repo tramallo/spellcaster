@@ -12,7 +12,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: releases every held spell. Each one leaves the caster's hands, moving only as its release behaviors (such as Drive) push it, falls under gravity, collides with the world and executes on its first hit, playing an explosion sound. |
+| Input | Tap: releases every held spell. Each one runs its release behaviors: by default it leaves the caster's hands, falls under gravity and collides with the world, and Drive pushes it forward. By default it executes on its first hit, playing an explosion sound. |
 | Needs | A held spell. |
 | Behaviors | None. Stands in for the basic release action. |
 | Cost | None. |
@@ -71,6 +71,14 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Counter | None. |
 
 ## Spells
+
+Every spell starts with two default behaviors, before any rune's:
+
+| Behavior | Moment | What it does |
+| --- | --- | --- |
+| OnRelease | On release | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
+| ExecuteOnHit | While active | The first body the spell touches executes it, which ends the spell. |
+
 
 | Property | Starts at | Changed by | Effect |
 | --- | --- | --- | --- |
