@@ -52,7 +52,7 @@ The spellcaster can hold several spells, but today the Mana rune only creates a 
 
 ### Rune standard
 
-Every rune is defined by the same seven fields, and everything it does to a spell is a behavior that runs at one of the spell's five moments, so any rune can combine with any other without special cases.
+Every rune is defined by the same seven fields, and everything it does to a spell is a behavior that runs in one of the spell's five phases, so any rune can combine with any other without special cases.
 
 **Design principles**
 
@@ -69,7 +69,7 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 | --- | --- |
 | Input | What the rune does on tap, hold and release of its key. |
 | Needs | What must be true for the rune to work. |
-| Behaviors | Which behaviors it adds to the spell, the moment each one runs at, and what it does then. |
+| Behaviors | Which behaviors it adds to the spell, the phase each one runs in, and what it does then. |
 | Cost | What it takes, from where, and when. |
 | Stacking | What happens when the same rune is used twice on one spell (adds up, multiplies, replaces, no further effect). |
 | On a group | Whether it acts on each spell or on the group as a whole, when several spells are held. |
@@ -79,7 +79,7 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 
 **Shared spell properties:** `mana` and `size` are stored on the spell. `density` (mana per unit of size) and `spin` (the physics body's rotation speed) are never stored: whatever needs them computes density from mana and size and reads spin from the body. `gravity` is the physics body's gravity scale. `element` and `target` are not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
 
-**Spell life.** A spell lives through five moments:
+**Spell life.** A spell lives through five phases:
 
 - **Build:** the spell is held by the character while runes are used on it.
 - **Release:** the spell leaves the character's hands. Release is a basic action, not a rune.
@@ -97,12 +97,12 @@ An active spell either executes or dissolves, so costs paid while active decide 
 
 Every spell starts with default behaviors, which come before any rune's: on release it leaves the caster's hands, starts falling and starts colliding, and while active the first body it touches executes it. A rune can remove or replace a default, for example a trap that waits for its own trigger instead of executing on touch.
 
-Each behavior can act once when the spell enters a moment, and on every physics tick while the spell is in that moment.
+Each behavior can act once when the spell enters a phase, and on every physics tick while the spell is in that phase.
 
 **Ordering rules**
 
-1. Behaviors run in the order they were added. When several behaviors run at the same moment, their order can change the result.
-2. A behavior can hold back the next moment. Everything that belongs to the postponed moment waits with it. *Not implemented yet.*
+1. Behaviors run in the order they were added. When several behaviors run in the same phase, their order can change the result.
+2. A behavior can hold back the next phase. Everything that belongs to the postponed phase waits with it. *Not implemented yet.*
 
 **Mana reserve and ether (designed, not built yet).** Mana is the base cost of every rune, and a character's mana reserve never refills by itself. The only way to refill it is to catch ether, an energy in the environment. Every character draws ether passively at a base capacity. Standing still builds focus, which extends that capacity, and any movement resets it to the base. A spell's mana is used up whether it executes or not, unless a rune says otherwise. Charging mana and releasing the spell are basic character actions that take no slot, so all five action bar slots hold runes. How ether looks, how players detect it and its balance values are still open.
 

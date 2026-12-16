@@ -74,7 +74,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 Every spell starts with two default behaviors, before any rune's:
 
-| Behavior | Moment | What it does |
+| Behavior | Phase | What it does |
 | --- | --- | --- |
 | OnRelease | On release | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
 | ExecuteOnHit | While active | The first body the spell touches executes it, which ends the spell. |

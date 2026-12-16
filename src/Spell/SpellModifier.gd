@@ -3,17 +3,17 @@ class_name SpellModifier extends Node
 ## A behavior on a spell. Everything a spell does, property changes included,
 ## is a SpellModifier added as a child of the spell. The spell's modifier
 ## children, in tree order, are its behaviors in the order they were added,
-## and every moment runs them in that order.
+## and every phase runs them in that order.
 ##
-## Each moment has two hooks:
-## - on_<moment> runs once, when the spell enters that moment.
-## - at_<moment> runs every physics tick while the spell is in that moment.
+## Each phase has two hooks:
+## - on_<phase> runs once, when the spell enters that phase.
+## - at_<phase> runs every physics tick while the spell is in that phase.
 
 ## Build starts as soon as the modifier is added to a spell.
 func _ready() -> void:
 	on_build(get_parent() as Spell)
 
-## Once, when the spell enters each moment. Each does nothing by default.
+## Once, when the spell enters each phase. Each does nothing by default.
 func on_build(_spell: Spell) -> void:
 	pass
 
@@ -29,7 +29,7 @@ func on_execute(_spell: Spell, _body: Node) -> void:
 func on_dissolve(_spell: Spell) -> void:
 	pass
 
-## Every physics tick while the spell is in each moment. Each does nothing by default.
+## Every physics tick while the spell is in each phase. Each does nothing by default.
 func at_build(_spell: Spell, _delta: float) -> void:
 	pass
 

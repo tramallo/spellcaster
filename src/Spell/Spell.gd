@@ -1,11 +1,11 @@
 class_name Spell extends RigidBody3D
 
-## A spell lives through five moments: build, release, active, execute and
+## A spell lives through five phases: build, release, active, execute and
 ## dissolve. Everything it does is a behavior: a SpellModifier child. The
 ## behaviors every spell has by default are children in Spell.tscn, and runes
-## add more. Each moment runs them in tree order, the order they were added.
+## add more. Each phase runs them in tree order, the order they were added.
 
-enum Moment { BUILD, RELEASE, ACTIVE, EXECUTE, DISSOLVE, ENDED }
+enum Phase { BUILD, RELEASE, ACTIVE, EXECUTE, DISSOLVE, ENDED }
 
 ## Constants
 const INITIAL_SIZE := 0.01
@@ -24,7 +24,7 @@ var size: float = INITIAL_SIZE:
 var mana: float = 0
 ## Where the spell's front points while it is held. Set by the Spellcaster.
 var aim_point: Vector3
-var moment: Moment = Moment.BUILD
+var phase: Phase = Phase.BUILD
 
 ## Auxiliars
 @onready var collider: CollisionShape3D = $CollisionShape3D
@@ -41,20 +41,20 @@ func get_modifiers() -> Array[SpellModifier]:
 
 ## Releases the spell. What release does is up to its behaviors.
 func release() -> void:
-	if moment != Moment.BUILD:
+	if phase != Phase.BUILD:
 		return
-	moment = Moment.RELEASE
+	phase = Phase.RELEASE
 	for modifier in get_modifiers():
 		modifier.on_release(self)
-	moment = Moment.ACTIVE
+	phase = Phase.ACTIVE
 	for modifier in get_modifiers():
 		modifier.on_active(self)
 
 ## The spell carries out its effect, for example on hitting a body, then ends.
 func execute(body: Node) -> void:
-	if moment != Moment.ACTIVE:
+	if phase != Phase.ACTIVE:
 		return
-	moment = Moment.EXECUTE
+	phase = Phase.EXECUTE
 	for modifier in get_modifiers():
 		modifier.on_execute(self, body)
 	_play_impact_sound()
@@ -62,15 +62,15 @@ func execute(body: Node) -> void:
 
 ## The spell ends without executing, for example when its mana runs out.
 func dissolve() -> void:
-	if moment != Moment.ACTIVE:
+	if phase != Phase.ACTIVE:
 		return
-	moment = Moment.DISSOLVE
+	phase = Phase.DISSOLVE
 	for modifier in get_modifiers():
 		modifier.on_dissolve(self)
 	_end()
 
 func _end() -> void:
-	moment = Moment.ENDED
+	phase = Phase.ENDED
 	queue_free()
 
 ## The sound outlives the spell, so it is moved out before the spell is freed.
@@ -81,22 +81,22 @@ func _play_impact_sound() -> void:
 	player.play()
 
 func _physics_process(delta: float) -> void:
-	if moment == Moment.ENDED:
+	if phase == Phase.ENDED:
 		return
 	for modifier in get_modifiers():
-		match moment:
-			Moment.BUILD: modifier.at_build(self, delta)
-			Moment.RELEASE: modifier.at_release(self, delta)
-			Moment.ACTIVE: modifier.at_active(self, delta)
-			Moment.EXECUTE: modifier.at_execute(self, delta)
-			Moment.DISSOLVE: modifier.at_dissolve(self, delta)
-	if moment == Moment.ACTIVE and mana <= 0.0:
+		match phase:
+			Phase.BUILD: modifier.at_build(self, delta)
+			Phase.RELEASE: modifier.at_release(self, delta)
+			Phase.ACTIVE: modifier.at_active(self, delta)
+			Phase.EXECUTE: modifier.at_execute(self, delta)
+			Phase.DISSOLVE: modifier.at_dissolve(self, delta)
+	if phase == Phase.ACTIVE and mana <= 0.0:
 		dissolve()
 
 ## While held, turns the front toward aim_point with the shortest rotation,
 ## leaving angular_velocity untouched so the spin is kept.
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	if moment != Moment.BUILD:
+	if phase != Phase.BUILD:
 		return
 	var forward := -state.transform.basis.z
 	var desired := state.transform.origin.direction_to(aim_point)

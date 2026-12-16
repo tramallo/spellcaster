@@ -34,8 +34,8 @@ Add new entries at the bottom, and never edit an old entry to change the decisio
 - Decision: all keyboard input is read by the `Keyboard` autoload using physical key codes, instead of Godot's built-in Input. Mouse input still uses Godot's built-in Input.
 - Reason: Godot's built-in Input sometimes misses modifier key events (Shift, Ctrl), leaving them stuck as pressed. To avoid mixing two input systems for the keyboard, all keyboard input was moved to the custom controller. Mouse input works correctly with the built-in system, so it stays there.
 
-## D4. Runes follow one standard of behaviors and moments
+## D4. Runes follow one standard of behaviors and phases
 - Date: 2026-12-16
 - Status: Accepted
-- Decision: every rune is written as a card with seven fields (Input, Needs, Behaviors, Cost, Stacking, On a group, Counter). Everything a rune does to a spell, plain property changes included, is a behavior (`SpellModifier`) added as a child of the spell, which runs at one of five moments: build, release, active, execute or dissolve. Behaviors at the same moment run in the order they were added. Holding back the next moment, the standard's second ordering rule, is not implemented yet. The `Spellcaster` holds its spells as child nodes and has no mana.
+- Decision: every rune is written as a card with seven fields (Input, Needs, Behaviors, Cost, Stacking, On a group, Counter). Everything a rune does to a spell, plain property changes included, is a behavior (`SpellModifier`) added as a child of the spell, which runs in one of five phases: build, release, active, execute or dissolve. Behaviors in the same phase run in the order they were added. Holding back the next phase, the standard's second ordering rule, is not implemented yet. The `Spellcaster` holds its spells as child nodes and has no mana.
 - Reason: any rune can combine with any other without special cases, and a player who learns the few ordering rules can predict a combination they have never tried, which keeps experimenting fair.

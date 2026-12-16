@@ -6,19 +6,19 @@ Terms used in the game and the codebase, in alphabetical order.
 | --- | --- |
 | Action bar | The first five slots of a character's inventory, bound to keys 1 to 5. |
 | Aim point | The point the crosshair is aiming at, where the character faces and spells are sent. |
-| Behavior | Something a rune adds to a spell, which runs at one of the spell's moments. Property changes are behaviors too. In code, a `SpellModifier`. |
+| Behavior | Something a rune adds to a spell, which runs in one of the spell's phases. Property changes are behaviors too. In code, a `SpellModifier`. |
 | Character | A body in the world that can move, animate and cast. It is driven by a controller. |
 | Controller | What drives a character: the player (`PlayerController`) or AI (`NpcController`). |
 | Default behavior | A behavior every spell starts with, before any rune adds its own: `OnRelease` and `ExecuteOnHit`. |
 | Density | A spell's mana per unit of size. Calculated, never stored. |
-| Dissolve | The moment a spell ends without executing, for example when its mana runs out. |
+| Dissolve | The phase in which a spell ends without executing, for example when its mana runs out. |
 | Ether | Energy in the environment, the only way to refill a character's mana reserve. Designed, not built yet. |
-| Execute | The moment a spell carries out its effect, such as hitting a body. |
+| Execute | The phase in which a spell carries out its effect, such as hitting a body. |
 | Hold | Keeping an action key pressed. Runes act on it every frame. |
 | Inventory | The set of slots a character or controller carries. |
 | Item | Anything that can be placed in a slot. Runes are items. |
 | Mana | The energy charged into a spell. Also the base cost of every rune. |
-| Moment | One of the five stages of a spell's life: build, release, active, execute and dissolve. Each behavior runs at one of them. |
+| Phase | One of the five steps of a spell's life: build, release, active, execute and dissolve. Each behavior runs in one of them. |
 | Release | Letting go of an action key. Also, launching a spell into the world. |
 | Rune | An item the caster uses to build a spell. Every rune is defined by the seven fields of the rune card (Input, Needs, Behaviors, Cost, Stacking, On a group, Counter), and everything it does to a spell is a behavior. |
 | Rune card | The seven-field definition every rune is written as. |
