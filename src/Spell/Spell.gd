@@ -22,7 +22,6 @@ var size: float = INITIAL_SIZE:
 		collider.shape.radius = size
 		_shape.scale = Vector3.ONE * size
 var mana: float = 0
-var release_time: float = 0
 ## Where the spell's front points while it is held. Set by the Spellcaster.
 var aim_point: Vector3
 var moment: Moment = Moment.BUILD
@@ -40,17 +39,14 @@ func get_modifiers() -> Array[SpellModifier]:
 			modifiers.append(child)
 	return modifiers
 
-func is_released() -> bool:
-	return release_time != 0
-
 ## Releases the spell. What release does is up to its behaviors.
 func release() -> void:
 	if moment != Moment.BUILD:
 		return
-	_enter(Moment.RELEASE)
+	moment = Moment.RELEASE
 	for modifier in get_modifiers():
 		modifier.on_release(self)
-	_enter(Moment.ACTIVE)
+	moment = Moment.ACTIVE
 	for modifier in get_modifiers():
 		modifier.on_active(self)
 
@@ -58,7 +54,7 @@ func release() -> void:
 func execute(body: Node) -> void:
 	if moment != Moment.ACTIVE:
 		return
-	_enter(Moment.EXECUTE)
+	moment = Moment.EXECUTE
 	for modifier in get_modifiers():
 		modifier.on_execute(self, body)
 	_play_impact_sound()
@@ -68,18 +64,13 @@ func execute(body: Node) -> void:
 func dissolve() -> void:
 	if moment != Moment.ACTIVE:
 		return
-	_enter(Moment.DISSOLVE)
+	moment = Moment.DISSOLVE
 	for modifier in get_modifiers():
 		modifier.on_dissolve(self)
 	_end()
 
-func _enter(next: Moment) -> void:
-	moment = next
-	if next == Moment.RELEASE:
-		release_time = Time.get_ticks_usec()
-
 func _end() -> void:
-	_enter(Moment.ENDED)
+	moment = Moment.ENDED
 	queue_free()
 
 ## The sound outlives the spell, so it is moved out before the spell is freed.
