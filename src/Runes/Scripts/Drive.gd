@@ -9,45 +9,37 @@ extends Item
 @onready var _progress_bar := $ProgressBar
 
 ## State
-## Speed this hold has built so far. The progress bar shows it.
+## Speed counted since the key was tapped. The progress bar shows it.
 var _speed: float = 0
-## The behaviors this hold added, one per held spell.
-var _modifiers: Array[DriveModifier] = []
+var _counting := false
 
-func on_tap(spellcaster: Spellcaster):
-	_modifiers.clear()
-	var spells := spellcaster.get_spells()
-	if spells.is_empty():  # Needs: a held spell
-		return
-	
+func on_tap(_spellcaster: Spellcaster):
+	_counting = true
 	_speed = min_speed
 	_progress_bar.min_value = min_speed
 	_progress_bar.max_value = max_speed
-	for spell in spells:
-		var modifier := DriveModifier.new(_speed)
-		spell.add_child(modifier)
-		_modifiers.append(modifier)
+	_progress_bar.value = _speed
 
 func on_hold(_spellcaster: Spellcaster, delta: float):
-	if _modifiers.is_empty():
+	if not _counting:
 		return
 	
 	_speed += (max_speed - _speed) * delta / rise_time
 	_progress_bar.value = _speed
-	for modifier in _modifiers:
-		if is_instance_valid(modifier):
-			modifier.speed = _speed
 
-func on_release(_spellcaster: Spellcaster):
-	_modifiers.clear()
+func on_release(spellcaster: Spellcaster):
+	if _counting:
+		for spell in spellcaster.get_spells():  # Needs: a held spell
+			spell.add_child(DriveModifier.new(_speed))
+	_counting = false
 	_progress_bar.value = 0
 
-## On release: pushes the spell forward, toward the aim point, at the speed built.
+## On release: pushes the spell forward, toward the aim point, at the speed counted.
 class DriveModifier extends SpellModifier:
-	var speed: float
+	var _speed: float
 
-	func _init(initial_speed: float) -> void:
-		speed = initial_speed
+	func _init(speed: float) -> void:
+		_speed = speed
 
 	func on_release(spell: Spell) -> void:
-		spell.linear_velocity += -spell.global_transform.basis.z * speed
+		spell.linear_velocity += -spell.global_transform.basis.z * _speed

@@ -37,9 +37,9 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: adds its behavior to every held spell and sets up its speed bar. Hold: builds the speed of that behavior, rising toward the maximum over the hold. The bar shows the speed this hold has built. Release: resets its speed bar. |
+| Input | Tap: starts counting a speed. Hold: the speed rises toward the maximum, and the bar shows it. Release: adds its behavior, with the speed counted, to every held spell and resets the bar. |
 | Needs | A held spell. |
-| Behaviors | On release: pushes the spell forward, toward the aim point, at the speed built while holding. |
+| Behaviors | On release: pushes the spell forward, toward the aim point, at the speed counted while the key was held. |
 | Cost | Time spent holding. |
 | Stacking | Adds up: each use pushes the spell again on release. |
 | On a group | Each spell. |
