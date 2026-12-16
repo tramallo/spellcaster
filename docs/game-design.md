@@ -48,7 +48,59 @@ Every rune is unique: runes are not grouped into types or categories. Some runes
 
 The runes that exist today, and what each one does, are listed in [content.md](content.md).
 
-Only one spell can be held at a time.
+The spellcaster can hold several spells, but today the Mana rune only creates a spell when none is held, so one spell is held at a time.
+
+### Rune standard
+
+Every rune is defined by the same seven fields, and everything it does to a spell is a behavior that runs at one of the spell's five moments, so any rune can combine with any other without special cases.
+
+**Design principles**
+
+1. One clear change per rune. Interesting spells come from combinations, not from complex single runes.
+2. Runes talk through shared spell properties, so a rune that reads mana and size works with any rune that changes them.
+3. Order matters through a few general rules, not per-pair exceptions.
+4. Costs grow with what the spell already has. Big combos are possible but expensive, slow to build or fragile.
+5. Every strong effect has a visible answer, such as breaking line of sight against homing.
+6. A rune may have no drawback. Its cost is then the slot it takes and the time it takes to apply.
+
+**The rune card.** A rune never writes spell properties directly: even a plain property change is a behavior that runs at build. A field that does not apply is written as "none".
+
+| Field | What it answers |
+| --- | --- |
+| Input | What the rune does on tap, hold and release of its key. |
+| Needs | What must be true for the rune to work. |
+| Behaviors | Which behaviors it adds to the spell, the moment each one runs at, and what it does then. |
+| Cost | What it takes, from where, and when. |
+| Stacking | What happens when the same rune is used twice on one spell (adds up, multiplies, replaces, no further effect). |
+| On a group | Whether it acts on each spell or on the group as a whole, when several spells are held. |
+| Counter | How an opponent can avoid or answer it. |
+
+**Costs** have three parts. Who pays: the character (mana reserve or health), the spell (its own mana, so it shrinks or dissolves sooner), the ether in the environment, or another source. What is paid: mana, health, time, character movement or a weaker property. When: once on use, per second while held, per second while active, per spell created, or when the behavior triggers. Spell mana as fuel is the key idea: a homing spell that burns its own mana while it steers hits weaker the longer it flies.
+
+**Shared spell properties:** `mana` and `size` are stored on the spell. `density` (mana per unit of size) and `spin` (read from the physics body) are calculated, never stored. `gravity` is the physics body's gravity scale. `element` and `target` are not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
+
+**Spell life.** A spell lives through five moments:
+
+- **Build:** the spell is held by the character while runes are used on it.
+- **Release:** the spell leaves the character's hands. Release is a basic action, not a rune.
+- **Active:** the spell exists in the world doing whatever its behaviors say: flying, waiting as a trap, orbiting.
+- **Execute:** the spell carries out its effect, such as hitting a body, being triggered or detonating.
+- **Dissolve:** the spell ends without executing, for example when its mana runs out.
+
+```mermaid
+flowchart LR
+  Build --> Release --> Active --> Execute
+  Active --> Dissolve
+```
+
+An active spell either executes or dissolves, so costs paid while active decide how long it can wait or how far it can go.
+
+**Ordering rules**
+
+1. Behaviors run in the order they were added. When several behaviors run at the same moment, their order can change the result.
+2. A behavior can hold back the next moment. Everything that belongs to the postponed moment waits with it.
+
+**Mana reserve and ether (designed, not built yet).** Mana is the base cost of every rune, and a character's mana reserve never refills by itself. The only way to refill it is to catch ether, an energy in the environment. Every character draws ether passively at a base capacity. Standing still builds focus, which extends that capacity, and any movement resets it to the base. A spell's mana is used up whether it executes or not, unless a rune says otherwise. Charging mana and releasing the spell are basic character actions that take no slot, so all five action bar slots hold runes. How ether looks, how players detect it and its balance values are still open.
 
 ## Combat
 

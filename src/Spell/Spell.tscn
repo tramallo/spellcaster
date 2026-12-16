@@ -17,6 +17,7 @@ gravity_scale = 0.0
 continuous_cd = true
 contact_monitor = true
 max_contacts_reported = 1
+can_sleep = false
 angular_damp_mode = 1
 script = ExtResource("1_05yr4")
 

@@ -4,20 +4,81 @@ The game's content and its stats: runes, spells, characters, enemies and levels.
 
 ## Runes
 
-| Rune | Icon | Tap | Hold | Release | Parameters |
-| --- | --- | --- | --- | --- | --- |
-| Spell Release | Gebo | Launches the held spell toward the aim point at its speed. The spell then falls under gravity, collides with the world and plays an explosion sound on impact. | – | – | – |
-| Mana | Fehu | Creates a spell if none is held | Adds mana. The spell's size follows the mana on a smooth curve. | – | `mana_draw_rate` = 1.2 per second, `max_size` = 0.5 |
-| Drive | Isa | Sets up its speed bar | Raises speed toward the maximum | Resets its speed bar | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30 |
-| Sword | Jera | Morphs the spell into a sword | – | – | – |
-| Spike | Uruz | Morphs the spell into a spike | – | – | – |
+Every rune is written as a card with the seven fields of the rune standard, described in [game-design.md](game-design.md#rune-standard). A field that does not apply says "none".
+
+Spell Release and Mana stand in for the two basic actions the standard keeps off the action bar (releasing and charging), and Drive works on speed, which the standard leaves out while it is reworked. Until those change, these three write spell properties directly instead of adding behaviors.
+
+### Spell Release (Gebo)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: releases every held spell. Each one leaves the caster's hands toward the aim point at its speed, falls under gravity, collides with the world and executes on its first hit, playing an explosion sound. |
+| Needs | A held spell. |
+| Behaviors | None. Stands in for the basic release action. |
+| Cost | None. |
+| Stacking | None. |
+| On a group | Each spell. |
+| Counter | None. |
+
+### Mana (Fehu)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: creates a spell if none is held. Hold: adds mana to every held spell, and the spell's size follows the mana on a smooth curve. |
+| Needs | Nothing to create a spell. A held spell to charge it. |
+| Behaviors | None. Stands in for the basic charge action and writes `mana` and `size` directly. |
+| Cost | None yet. Charging will draw from the character's mana reserve once ether exists. |
+| Stacking | Adds up. |
+| On a group | Each spell. |
+| Counter | None. |
+| Parameters | `mana_draw_rate` = 1.2 per second, `max_size` = 0.5 |
+
+### Drive (Isa)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: sets up its speed bar. Hold: raises the speed of every held spell toward the maximum. Release: resets its speed bar. |
+| Needs | A held spell. |
+| Behaviors | None. Speed is outside the standard while it is reworked, so Drive writes `speed` directly. |
+| Cost | Time spent holding. |
+| Stacking | Adds up toward the maximum. |
+| On a group | Each spell. |
+| Counter | None. |
+| Parameters | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30 |
+
+### Sword (Jera)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: adds its behavior to every held spell. |
+| Needs | A held spell. |
+| Behaviors | On build: morphs the spell's mesh into a sword. |
+| Cost | None. |
+| Stacking | Replaces the old shape. The latest shape behavior wins. |
+| On a group | Each spell. |
+| Counter | None. |
+
+### Spike (Uruz)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: adds its behavior to every held spell. |
+| Needs | A held spell. |
+| Behaviors | On build: morphs the spell's mesh into a spike. |
+| Cost | None. |
+| Stacking | Replaces the old shape. The latest shape behavior wins. |
+| On a group | Each spell. |
+| Counter | None. |
 
 ## Spells
 
 | Property | Starts at | Changed by | Effect |
 | --- | --- | --- | --- |
 | Size | 0.01 | Mana (hold) | Radius of the mesh and collision sphere, worked out from mana. Grows fast at first, then slows smoothly toward 0.5 m without ever reaching it. |
-| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. |
+| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. A released spell whose mana reaches 0 dissolves. |
+| Density | – | Mana and size | Mana per unit of size. Calculated, never stored. |
+| Spin | 0 | Nothing yet | Rotation speed, read from the physics body's `angular_velocity`. Kept while held and through hits. |
+| Gravity | 0 while held, 1 once released | Release | How strongly the spell falls, the physics body's `gravity_scale`. |
 | Speed | 0 | Drive (hold) | Launch speed on release. |
 | Shape | Orb | Sword, Spike | Mesh blend shape. Shapes available: `Sword`, `Spike`. |
 

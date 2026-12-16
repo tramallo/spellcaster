@@ -22,7 +22,7 @@ src/
   PlayerController/    Player camera, input and inventory UI
   Runes/               Rune items (scenes, Scripts/, Assets/)
   SourceContent/       Original editable source files (FBX, glTF)
-  Spell/               Spell and Spellcaster
+  Spell/               Spell, Spellcaster and SpellModifier (shared modifiers in Modifiers/)
   World/               Main scene and global autoloads
 ```
 
@@ -54,12 +54,16 @@ Controllers drive a `Character` and are separate from it, so the same character 
 
 ### Runes (`src/Runes/`)
 
-Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on `spellcaster.spell`. Rune scenes are at the folder root, their scripts are in `Scripts/` (except `Spike.gd`, which is at the root), and icons and models are in `Assets/`.
+Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on the spells from `spellcaster.get_spells()`. The callbacks cover the rune's Input. Everything a rune does to a spell is a `SpellModifier` it adds as a child of each spell (Sword and Spike add a `ShapeModifier`). Mana, Spell Release and Drive still write spell properties directly, as described in [content.md](content.md#runes). Rune scenes are at the folder root, their scripts are in `Scripts/` (except `Spike.gd`, which is at the root), and icons and models are in `Assets/`.
 
 ### Spell (`src/Spell/`)
 
-- `Spell` (a `RigidBody3D`) holds the spell's state: `size`, `mana`, `speed` and `release_time`. Setting `size` scales both the mesh and the collision sphere. The mesh has blend shapes, and `set_shape(name)` tweens to the named one over 0.25 s. The orb look comes from the `mana_orb.gdshader` shader.
-- `Spellcaster` (a `Node3D` attached to the character) holds the spell being built as its child, and rotates it every frame to face its `AimRay` target. `release_spell` reparents the spell to the world, sets its velocity along its forward direction, enables gravity and collision, and clears the held spell.
+- `Spell` (a `RigidBody3D`) holds the spell's state: `size`, `mana`, `speed`, `release_time` and `aim_point`, plus `density` and `spin`, which are calculated and never stored. Setting `size` scales both the mesh and the collision sphere. The mesh has blend shapes, and `set_shape(name)` tweens to the named one over 0.25 s. The orb look comes from the `mana_orb.gdshader` shader.
+  - **Moments.** `release()` reparents the spell to the world, launches it along its forward direction at `speed`, enables gravity and collision, then calls `on_release` on its modifiers. While released, `_physics_process` calls `on_active` every frame and dissolves the spell once its `mana` is 0 or less. The first body it hits calls `execute(body)`, which calls `on_execute`, plays the impact sound and frees the spell. `dissolve()` calls `on_dissolve` and frees it.
+  - **Holding back.** Before moving to release, execute or dissolve, the spell asks each modifier `is_holding_back(spell)`. While any says yes, that moment waits and is retried every physics frame, and the spell stays in its current moment (active behaviors keep running).
+  - **Aiming and spin.** While held, `_integrate_forces()` turns the spell's front toward `aim_point` with the shortest rotation and leaves `angular_velocity` untouched. The scene has no friction, angular damp mode Replace with 0 damp, and Can Sleep off, so spin is kept exactly as set.
+- `SpellModifier` (a `Node`) is one behavior on a spell. It has one empty method per moment (`on_build`, `on_release`, `on_active`, `on_execute`, `on_dissolve`) and `is_holding_back`. `on_build` runs from `_ready`, as soon as the modifier is added to a spell. The spell's modifier children, in tree order, are its behaviors in the order they were added. Shared modifiers live in `src/Spell/Modifiers/`.
+- `Spellcaster` (a `Node3D` attached to the character) is a helper that manages spells and has no mana. The spells being built are its own children: `get_spells()` lists them, `add_spell(spell)` adds one and `release_spells()` releases them all. Every frame it sets each held spell's `aim_point` to its `AimRay` target.
 
 ### World (`src/World/`)
 
