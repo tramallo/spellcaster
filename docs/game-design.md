@@ -102,7 +102,7 @@ Each behavior can act once when the spell enters a moment, and on every physics 
 **Ordering rules**
 
 1. Behaviors run in the order they were added. When several behaviors run at the same moment, their order can change the result.
-2. A behavior can hold back the next moment. Everything that belongs to the postponed moment waits with it.
+2. A behavior can hold back the next moment. Everything that belongs to the postponed moment waits with it. *Not implemented yet.*
 
 **Mana reserve and ether (designed, not built yet).** Mana is the base cost of every rune, and a character's mana reserve never refills by itself. The only way to refill it is to catch ether, an energy in the environment. Every character draws ether passively at a base capacity. Standing still builds focus, which extends that capacity, and any movement resets it to the base. A spell's mana is used up whether it executes or not, unless a rune says otherwise. Charging mana and releasing the spell are basic character actions that take no slot, so all five action bar slots hold runes. How ether looks, how players detect it and its balance values are still open.
 

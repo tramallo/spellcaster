@@ -32,9 +32,6 @@ var moment: Moment = Moment.BUILD
 @onready var _shape: MeshInstance3D = $MeshInstance3D
 @onready var _audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 var _shape_change_tween: Tween
-## The moment asked for next, waiting while a behavior holds it back.
-var _next_moment: Variant = null
-var _execute_body: Node
 
 func get_modifiers() -> Array[SpellModifier]:
 	var modifiers: Array[SpellModifier] = []
@@ -46,59 +43,44 @@ func get_modifiers() -> Array[SpellModifier]:
 func is_released() -> bool:
 	return release_time != 0
 
-## Asks to release the spell. What release does is up to its behaviors.
+## Releases the spell. What release does is up to its behaviors.
 func release() -> void:
-	if moment == Moment.BUILD and _next_moment == null:
-		_request(Moment.RELEASE)
+	if moment != Moment.BUILD:
+		return
+	_enter(Moment.RELEASE)
+	for modifier in get_modifiers():
+		modifier.on_release(self)
+	_enter(Moment.ACTIVE)
+	for modifier in get_modifiers():
+		modifier.on_active(self)
 
-## Asks the spell to carry out its effect, for example on hitting a body.
+## The spell carries out its effect, for example on hitting a body, then ends.
 func execute(body: Node) -> void:
-	if moment == Moment.ACTIVE and _next_moment == null:
-		_execute_body = body
-		_request(Moment.EXECUTE)
+	if moment != Moment.ACTIVE:
+		return
+	_enter(Moment.EXECUTE)
+	for modifier in get_modifiers():
+		modifier.on_execute(self, body)
+	_play_impact_sound()
+	_end()
 
-## Asks the spell to end without executing, for example when its mana runs out.
+## The spell ends without executing, for example when its mana runs out.
 func dissolve() -> void:
-	if moment == Moment.ACTIVE and _next_moment == null:
-		_request(Moment.DISSOLVE)
-
-## Moves to the next moment now, or keeps it waiting while a behavior holds it back (rule 2).
-func _request(next: Moment) -> void:
-	_next_moment = next
-	_try_advance()
-
-func _try_advance() -> void:
-	while _next_moment != null:
-		var next: Moment = _next_moment
-		for modifier in get_modifiers():
-			if modifier.is_holding_back(self, next):
-				return
-		_next_moment = null
-		_enter(next)
+	if moment != Moment.ACTIVE:
+		return
+	_enter(Moment.DISSOLVE)
+	for modifier in get_modifiers():
+		modifier.on_dissolve(self)
+	_end()
 
 func _enter(next: Moment) -> void:
 	moment = next
-	match next:
-		Moment.RELEASE:
-			release_time = Time.get_ticks_usec()
-			for modifier in get_modifiers():
-				modifier.on_release(self)
-			_next_moment = Moment.ACTIVE
-		Moment.ACTIVE:
-			for modifier in get_modifiers():
-				modifier.on_active(self)
-		Moment.EXECUTE:
-			var body := _execute_body if is_instance_valid(_execute_body) else null
-			for modifier in get_modifiers():
-				modifier.on_execute(self, body)
-			_play_impact_sound()
-			_next_moment = Moment.ENDED
-		Moment.DISSOLVE:
-			for modifier in get_modifiers():
-				modifier.on_dissolve(self)
-			_next_moment = Moment.ENDED
-		Moment.ENDED:
-			queue_free()
+	if next == Moment.RELEASE:
+		release_time = Time.get_ticks_usec()
+
+func _end() -> void:
+	_enter(Moment.ENDED)
+	queue_free()
 
 ## The sound outlives the spell, so it is moved out before the spell is freed.
 func _play_impact_sound() -> void:
@@ -108,7 +90,6 @@ func _play_impact_sound() -> void:
 	player.play()
 
 func _physics_process(delta: float) -> void:
-	_try_advance()
 	if moment == Moment.ENDED:
 		return
 	for modifier in get_modifiers():

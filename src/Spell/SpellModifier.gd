@@ -44,9 +44,3 @@ func at_execute(_spell: Spell, _delta: float) -> void:
 
 func at_dissolve(_spell: Spell, _delta: float) -> void:
 	pass
-
-## Ordering rule 2: while this returns true, the spell stays in its current
-## moment instead of moving on to next_moment, and everything that belongs to
-## next_moment waits with it. Spell.Moment.ENDED is the spell being freed.
-func is_holding_back(_spell: Spell, _next_moment: Spell.Moment) -> bool:
-	return false
