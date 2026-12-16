@@ -1,11 +1,12 @@
 class_name Spell extends RigidBody3D
 
-## A spell lives through five phases: build, release, active, execute and
-## dissolve. Everything it does is a behavior: a SpellModifier child. The
+## A spell stands in build while held and in active once released. release()
+## changes it from build to active, and execute() or dissolve() change it from
+## active to its end. Everything it does is a behavior: a SpellModifier child. The
 ## behaviors every spell has by default are children in Spell.tscn, and runes
 ## add more. Each phase runs them in tree order, the order they were added.
 
-enum Phase { BUILD, RELEASE, ACTIVE, EXECUTE, DISSOLVE, ENDED }
+enum Phase { BUILD, ACTIVE, EXECUTE, DISSOLVE, ENDED }
 
 ## Constants
 const INITIAL_SIZE := 0.01
@@ -39,11 +40,10 @@ func get_modifiers() -> Array[SpellModifier]:
 			modifiers.append(child)
 	return modifiers
 
-## Releases the spell. What release does is up to its behaviors.
+## Changes the spell from build to active. What release does is up to its behaviors.
 func release() -> void:
 	if phase != Phase.BUILD:
 		return
-	phase = Phase.RELEASE
 	for modifier in get_modifiers():
 		modifier.on_release(self)
 	phase = Phase.ACTIVE
@@ -83,15 +83,15 @@ func _play_impact_sound() -> void:
 func _physics_process(delta: float) -> void:
 	if phase == Phase.ENDED:
 		return
+	var current_phase := phase
 	for modifier in get_modifiers():
+		if phase != current_phase:
+			return  # a behavior ended the spell during this tick
 		match phase:
 			Phase.BUILD: modifier.at_build(self, delta)
-			Phase.RELEASE: modifier.at_release(self, delta)
 			Phase.ACTIVE: modifier.at_active(self, delta)
 			Phase.EXECUTE: modifier.at_execute(self, delta)
 			Phase.DISSOLVE: modifier.at_dissolve(self, delta)
-	if phase == Phase.ACTIVE and mana <= 0.0:
-		dissolve()
 
 ## While held, turns the front toward aim_point with the shortest rotation,
 ## leaving angular_velocity untouched so the spin is kept.

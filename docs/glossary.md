@@ -9,7 +9,7 @@ Terms used in the game and the codebase, in alphabetical order.
 | Behavior | Something a rune adds to a spell, which runs in one of the spell's phases. Property changes are behaviors too. In code, a `SpellModifier`. |
 | Character | A body in the world that can move, animate and cast. It is driven by a controller. |
 | Controller | What drives a character: the player (`PlayerController`) or AI (`NpcController`). |
-| Default behavior | A behavior every spell starts with, before any rune adds its own: `OnRelease` and `ExecuteOnHit`. |
+| Default behavior | A behavior every spell starts with, before any rune adds its own: `OnRelease`, `ExecuteOnHit`, `ManaDrain` and `DissolveWhenEmpty`. |
 | Density | A spell's mana per unit of size. Calculated, never stored. |
 | Dissolve | The phase in which a spell ends without executing, for example when its mana runs out. |
 | Ether | Energy in the environment, the only way to refill a character's mana reserve. Designed, not built yet. |
@@ -18,7 +18,7 @@ Terms used in the game and the codebase, in alphabetical order.
 | Inventory | The set of slots a character or controller carries. |
 | Item | Anything that can be placed in a slot. Runes are items. |
 | Mana | The energy charged into a spell. Also the base cost of every rune. |
-| Phase | One of the five steps of a spell's life: build, release, active, execute and dissolve. Each behavior runs in one of them. |
+| Phase | Where a spell is in its life: build while held, active once released, and execute or dissolve as it ends. Release is the change from build to active, not a phase. |
 | Release | Letting go of an action key. Also, launching a spell into the world. |
 | Rune | An item the caster uses to build a spell. Every rune is defined by the seven fields of the rune card (Input, Needs, Behaviors, Cost, Stacking, On a group, Counter), and everything it does to a spell is a behavior. |
 | Rune card | The seven-field definition every rune is written as. |

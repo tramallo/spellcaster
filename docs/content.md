@@ -72,18 +72,20 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 ## Spells
 
-Every spell starts with two default behaviors, before any rune's:
+Every spell starts with four default behaviors, before any rune's, in this order:
 
 | Behavior | Phase | What it does |
 | --- | --- | --- |
 | OnRelease | On release | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
 | ExecuteOnHit | While active | The first body the spell touches executes it, which ends the spell. |
+| ManaDrain | While active | Spends the spell's own mana over time. Parameter: `mana_per_second` = 0.1. |
+| DissolveWhenEmpty | While active | Dissolves the spell once its mana is 0 or less. |
 
 
 | Property | Starts at | Changed by | Effect |
 | --- | --- | --- | --- |
 | Size | 0.01 | Mana (hold) | Radius of the mesh and collision sphere, worked out from mana. Grows fast at first, then slows smoothly toward 0.5 m without ever reaching it. |
-| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. A released spell whose mana reaches 0 dissolves. |
+| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. Once released, it drains over time (ManaDrain) and the spell dissolves when it reaches 0 (DissolveWhenEmpty). |
 | Density | – | Mana and size | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
 | Spin | 0 | Nothing yet | Rotation speed. Not stored: read from the physics body's `angular_velocity`. Kept while held and through hits. |
 | Gravity | 0 while held, 1 once released | Release | How strongly the spell falls, the physics body's `gravity_scale`. |

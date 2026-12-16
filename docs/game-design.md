@@ -52,7 +52,7 @@ The spellcaster can hold several spells, but today the Mana rune only creates a 
 
 ### Rune standard
 
-Every rune is defined by the same seven fields, and everything it does to a spell is a behavior that runs in one of the spell's five phases, so any rune can combine with any other without special cases.
+Every rune is defined by the same seven fields, and everything it does to a spell is a behavior that runs in one of the spell's phases or on its release, so any rune can combine with any other without special cases.
 
 **Design principles**
 
@@ -79,25 +79,24 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 
 **Shared spell properties:** `mana` and `size` are stored on the spell. `density` (mana per unit of size) and `spin` (the physics body's rotation speed) are never stored: whatever needs them computes density from mana and size and reads spin from the body. `gravity` is the physics body's gravity scale. `element` and `target` are not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
 
-**Spell life.** A spell lives through five phases:
+**Spell life.** A spell lives through four phases. Build and active are standing phases the spell stays in. Release is not a phase but the change from build to active, and execute and dissolve are the two ways an active spell ends.
 
 - **Build:** the spell is held by the character while runes are used on it.
-- **Release:** the spell leaves the character's hands. Release is a basic action, not a rune.
-- **Active:** the spell exists in the world doing whatever its behaviors say: flying, waiting as a trap, orbiting.
+- **Active:** the spell exists in the world doing whatever its behaviors say: flying, waiting as a trap, orbiting. Releasing the spell, a basic action and not a rune, moves it from build to active, and behaviors can act on that release.
 - **Execute:** the spell carries out its effect, such as hitting a body, being triggered or detonating.
 - **Dissolve:** the spell ends without executing, for example when its mana runs out.
 
 ```mermaid
 flowchart LR
-  Build --> Release --> Active --> Execute
+  Build -- release --> Active --> Execute
   Active --> Dissolve
 ```
 
 An active spell either executes or dissolves, so costs paid while active decide how long it can wait or how far it can go.
 
-Every spell starts with default behaviors, which come before any rune's: on release it leaves the caster's hands, starts falling and starts colliding, and while active the first body it touches executes it. A rune can remove or replace a default, for example a trap that waits for its own trigger instead of executing on touch.
+Every spell starts with default behaviors, which come before any rune's: on release it leaves the caster's hands, starts falling and starts colliding; while active it spends its own mana over time, the first body it touches executes it, and it dissolves once its mana is 0 or less. A rune can remove or replace a default, for example a trap that waits for its own trigger instead of executing on touch.
 
-Each behavior can act once when the spell enters a phase, and on every physics tick while the spell is in that phase.
+Each behavior can act once when the spell enters a phase or is released, and on every physics tick while the spell is in a phase.
 
 **Ordering rules**
 
