@@ -8,7 +8,7 @@ Spellcasting is the center of the game. Spells are not picked from a fixed list:
 
 ## Current state
 
-The project is an early prototype. It has one test level and one playable character that can move, run, crouch, jump and aim from an over-the-shoulder camera. An inventory with a five-slot action bar holds the five runes that exist so far. Released spells fly with physics and end on their first hit, but don't have gameplay effects yet. Runes follow a shared standard: everything a rune does to a spell is a behavior that runs in one of the spell's phases or on its release. There are no enemies or progression yet.
+The project is an early prototype. It has one test level and one playable character that can move, run, crouch, jump and aim from an over-the-shoulder camera. An inventory with a five-slot action bar holds the five runes that exist so far. Released spells fly with physics and end on their first hit, but don't have gameplay effects yet. Runes follow a shared standard: everything a rune does to a spell is a behavior that runs in one of the spell's phases. There are no enemies or progression yet.
 
 ## Technology
 

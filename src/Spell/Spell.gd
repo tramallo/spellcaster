@@ -44,8 +44,6 @@ func get_modifiers() -> Array[SpellModifier]:
 func release() -> void:
 	if phase != Phase.BUILD:
 		return
-	for modifier in get_modifiers():
-		modifier.on_release(self)
 	phase = Phase.ACTIVE
 	for modifier in get_modifiers():
 		modifier.on_active(self)

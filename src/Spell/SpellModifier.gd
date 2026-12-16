@@ -8,18 +8,15 @@ class_name SpellModifier extends Node
 ## Each phase has two hooks:
 ## - on_<phase> runs once, when the spell enters that phase.
 ## - at_<phase> runs every physics tick while the spell is in that phase.
-## Release is not a phase: on_release runs once, as the spell changes from
-## build to active, before on_active.
+## Release is not a phase: it changes the spell from build to active, so
+## on_active is what runs on release.
 
 ## Build starts as soon as the modifier is added to a spell.
 func _ready() -> void:
 	on_build(get_parent() as Spell)
 
-## Once, when the spell enters each phase (or is released). Each does nothing by default.
+## Once, when the spell enters each phase. Each does nothing by default.
 func on_build(_spell: Spell) -> void:
-	pass
-
-func on_release(_spell: Spell) -> void:
 	pass
 
 func on_active(_spell: Spell) -> void:

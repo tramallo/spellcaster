@@ -39,7 +39,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: starts counting a speed. Hold: the speed rises toward the maximum, and the bar shows it. Release: adds its behavior, with the speed counted, to every held spell and resets the bar. |
 | Needs | A held spell. |
-| Behaviors | On release: pushes the spell forward, toward the aim point, at the speed counted while the key was held. |
+| Behaviors | On release (entering active): pushes the spell forward, toward the aim point, at the speed counted while the key was held. |
 | Cost | Time spent holding. |
 | Stacking | Adds up: each use pushes the spell again on release. |
 | On a group | Each spell. |
@@ -76,7 +76,7 @@ Every spell starts with four default behaviors, before any rune's, in this order
 
 | Behavior | Phase | What it does |
 | --- | --- | --- |
-| OnRelease | On release | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
+| OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
 | ExecuteOnHit | While active | The first body the spell touches executes it, which ends the spell. |
 | ManaDrain | While active | Spends the spell's own mana over time. Parameter: `mana_per_second` = 0.1. |
 | DissolveWhenEmpty | While active | Dissolves the spell once its mana is 0 or less. |
