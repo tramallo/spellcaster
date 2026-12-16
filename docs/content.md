@@ -6,13 +6,13 @@ The game's content and its stats: runes, spells, characters, enemies and levels.
 
 Every rune is written as a card with the seven fields of the rune standard, described in [game-design.md](game-design.md#rune-standard). A field that does not apply says "none".
 
-Spell Release and Mana stand in for the two basic actions the standard keeps off the action bar (releasing and charging), and Drive works on speed, which the standard leaves out while it is reworked. Until those change, these three write spell properties directly instead of adding behaviors.
+Spell Release and Mana stand in for the two basic actions the standard keeps off the action bar (releasing and charging). Until those become basic actions, these two act on spells directly instead of adding behaviors.
 
 ### Spell Release (Gebo)
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: releases every held spell. Each one leaves the caster's hands toward the aim point at its speed, falls under gravity, collides with the world and executes on its first hit, playing an explosion sound. |
+| Input | Tap: releases every held spell. Each one leaves the caster's hands, moving only as its release behaviors (such as Drive) push it, falls under gravity, collides with the world and executes on its first hit, playing an explosion sound. |
 | Needs | A held spell. |
 | Behaviors | None. Stands in for the basic release action. |
 | Cost | None. |
@@ -37,11 +37,11 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: sets up its speed bar. Hold: adds speed to every held spell, rising toward the maximum over the hold. Every spell gets the same amount, and the bar shows the speed this hold has added, not any spell's own speed. Release: resets its speed bar. |
+| Input | Tap: adds its behavior to every held spell and sets up its speed bar. Hold: builds the speed of that behavior, rising toward the maximum over the hold. The bar shows the speed this hold has built. Release: resets its speed bar. |
 | Needs | A held spell. |
-| Behaviors | None. Speed is outside the standard while it is reworked, so Drive writes `speed` directly. |
+| Behaviors | On release: pushes the spell forward, toward the aim point, at the speed built while holding. |
 | Cost | Time spent holding. |
-| Stacking | Adds up toward the maximum. |
+| Stacking | Adds up: each use pushes the spell again on release. |
 | On a group | Each spell. |
 | Counter | None. |
 | Parameters | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30 |
@@ -79,7 +79,6 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Density | – | Mana and size | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
 | Spin | 0 | Nothing yet | Rotation speed. Not stored: read from the physics body's `angular_velocity`. Kept while held and through hits. |
 | Gravity | 0 while held, 1 once released | Release | How strongly the spell falls, the physics body's `gravity_scale`. |
-| Speed | 0 | Drive (hold) | Launch speed on release. |
 | Shape | Orb | Sword, Spike | Mesh blend shape. Shapes available: `Sword`, `Spike`. |
 
 While charging, the size is worked out from the mana: `size = max_size × (1 - e^(-mana_draw_rate × mana))`. The radius approaches 0.5 m without ever reaching it. With the default draw rate it reaches about 0.38 m after 1 s of charging, 0.47 m after 2 s and 0.49 m after 3 s.

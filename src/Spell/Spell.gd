@@ -19,7 +19,6 @@ var size: float = INITIAL_SIZE:
 		collider.shape.radius = size
 		_shape.scale = Vector3.ONE * size
 var mana: float = 0
-var speed: float = 0
 var release_time: float = 0
 ## Where the spell's front points while it is held. Set by the Spellcaster.
 var aim_point: Vector3
@@ -83,9 +82,7 @@ func _is_held_back() -> bool:
 
 func _do_release() -> void:
 	release_time = Time.get_ticks_usec()
-	var launch_direction := -global_transform.basis.z
 	reparent(World.get_world())
-	linear_velocity = launch_direction * speed
 	gravity_scale = 1
 	collider.disabled = false
 	for modifier in get_modifiers():
