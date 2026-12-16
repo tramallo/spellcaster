@@ -1,6 +1,6 @@
-# Spellcaster2
+# Spellcaster
 
-Spellcaster2 is a third-person 3D game built with Godot, where the player builds spells by combining runes. Each rune does its own thing to the spell, such as feeding it mana, changing its shape or behavior.
+Spellcaster is a third-person 3D game built with Godot, where the player builds spells by combining runes. Each rune does its own thing to the spell, such as feeding it mana, changing its shape or behavior.
 
 ## Concept
 
