@@ -5,6 +5,7 @@
 [ext_resource type="ArrayMesh" uid="uid://lpnfniu4s3ie" path="res://src/Spell/Assets/spell_mesh.tres" id="2_sor2u"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_a82t3"]
+resource_local_to_scene = true
 radius = 0.005
 
 [node name="Spell" type="RigidBody3D" unique_id=628921231]
