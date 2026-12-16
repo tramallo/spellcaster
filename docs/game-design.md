@@ -77,7 +77,7 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 
 **Costs** have three parts. Who pays: the character (mana reserve or health), the spell (its own mana, so it shrinks or dissolves sooner), the ether in the environment, or another source. What is paid: mana, health, time, character movement or a weaker property. When: once on use, per second while held, per second while active, per spell created, or when the behavior triggers. Spell mana as fuel is the key idea: a homing spell that burns its own mana while it steers hits weaker the longer it flies.
 
-**Shared spell properties:** `mana` and `size` are stored on the spell. `density` (mana per unit of size) and `spin` (read from the physics body) are calculated, never stored. `gravity` is the physics body's gravity scale. `element` and `target` are not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
+**Shared spell properties:** `mana` and `size` are stored on the spell. `density` (mana per unit of size) and `spin` (the physics body's rotation speed) are never stored: whatever needs them computes density from mana and size and reads spin from the body. `gravity` is the physics body's gravity scale. `element` and `target` are not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
 
 **Spell life.** A spell lives through five moments:
 

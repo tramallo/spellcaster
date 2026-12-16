@@ -37,7 +37,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: sets up its speed bar. Hold: raises the speed of every held spell toward the maximum. Release: resets its speed bar. |
+| Input | Tap: sets up its speed bar. Hold: adds speed to every held spell, rising toward the maximum over the hold. Every spell gets the same amount, and the bar shows the speed this hold has added, not any spell's own speed. Release: resets its speed bar. |
 | Needs | A held spell. |
 | Behaviors | None. Speed is outside the standard while it is reworked, so Drive writes `speed` directly. |
 | Cost | Time spent holding. |
@@ -76,8 +76,8 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- | --- | --- |
 | Size | 0.01 | Mana (hold) | Radius of the mesh and collision sphere, worked out from mana. Grows fast at first, then slows smoothly toward 0.5 m without ever reaching it. |
 | Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. A released spell whose mana reaches 0 dissolves. |
-| Density | – | Mana and size | Mana per unit of size. Calculated, never stored. |
-| Spin | 0 | Nothing yet | Rotation speed, read from the physics body's `angular_velocity`. Kept while held and through hits. |
+| Density | – | Mana and size | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
+| Spin | 0 | Nothing yet | Rotation speed. Not stored: read from the physics body's `angular_velocity`. Kept while held and through hits. |
 | Gravity | 0 while held, 1 once released | Release | How strongly the spell falls, the physics body's `gravity_scale`. |
 | Speed | 0 | Drive (hold) | Launch speed on release. |
 | Shape | Orb | Sword, Spike | Mesh blend shape. Shapes available: `Sword`, `Spike`. |

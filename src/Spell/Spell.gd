@@ -24,16 +24,6 @@ var release_time: float = 0
 ## Where the spell's front points while it is held. Set by the Spellcaster.
 var aim_point: Vector3
 
-## Derived properties, never stored
-## Mana per unit of size. Higher hits harder for its size.
-var density: float:
-	get:
-		return mana / size if size > 0.0 else 0.0
-## Rotation speed in radians per second, read from the physics body.
-var spin: float:
-	get:
-		return angular_velocity.length()
-
 ## Auxiliars
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var _shape: MeshInstance3D = $MeshInstance3D
