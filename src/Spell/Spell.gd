@@ -30,7 +30,6 @@ var phase: Phase = Phase.BUILD
 ## Auxiliars
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var _shape: MeshInstance3D = $MeshInstance3D
-@onready var _audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 var _shape_change_tween: Tween
 
 func get_modifiers() -> Array[SpellModifier]:
@@ -55,7 +54,6 @@ func execute(body: Node) -> void:
 	phase = Phase.EXECUTE
 	for modifier in get_modifiers():
 		modifier.on_execute(self, body)
-	_play_impact_sound()
 	queue_free()
 
 ## The spell ends without executing, for example when its mana runs out.
@@ -66,13 +64,6 @@ func dissolve() -> void:
 	for modifier in get_modifiers():
 		modifier.on_dissolve(self)
 	queue_free()
-
-## The sound outlives the spell, so it is moved out before the spell is freed.
-func _play_impact_sound() -> void:
-	var player := _audio_player
-	player.reparent(get_parent())
-	player.finished.connect(player.queue_free)
-	player.play()
 
 func _physics_process(delta: float) -> void:
 	if is_queued_for_deletion():

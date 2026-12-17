@@ -22,7 +22,7 @@ Parts of the game that are confirmed but still under construction.
 
 - `NpcController` exists but has no behavior.
 - Spell mana is tracked but only affects the orb's size.
-- A launched spell never ends: nothing executes or dissolves it yet, so it stays in the world. Executing would play an impact sound, but there is no damage or explosion visual.
+- A launched spell never ends: nothing executes or dissolves it yet, so it stays in the world. Spells have no sound, damage or explosion visual yet.
 - The character's mana reserve, ether and focus are designed in the rune standard but not built yet. Their presentation and balance values are still open.
 - Charging mana and releasing a spell are meant to be basic actions that take no slot, but Mana and Spell Release are still runes in action bar slots.
 - Only five of the 24 rune icons are used.
