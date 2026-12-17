@@ -22,7 +22,19 @@ The mouse is captured when the game starts. Press Escape to free it.
 
 ## Export
 
-No export presets are configured yet.
+`export_presets.cfg` has one preset, **Web**, which exports to `build/web/index.html`. Thread support is off, so the build runs on hosts that don't send cross-origin isolation headers, such as GitHub Pages. `build/` is ignored by git.
+
+To export locally, install the Godot 4.7 web export templates (**Editor > Manage Export Templates**), then use **Project > Export** or run:
+
+```
+godot --headless --export-release "Web" build/web/index.html
+```
+
+## Web deploy
+
+Every push to `main` builds the Web preset and publishes it to GitHub Pages, at https://tramallo.github.io/spellcaster/. The workflow is `.github/workflows/deploy-web.yml`. It downloads Godot 4.7.2 and its single-threaded web templates, caches them, imports the project headless, exports, and deploys with the official Pages actions. It can also be run by hand from the Actions tab (**Deploy web build to GitHub Pages > Run workflow**).
+
+The repository's Pages source must be set to **GitHub Actions** (**Settings > Pages > Build and deployment > Source**).
 
 ## Tests
 
