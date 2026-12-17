@@ -94,7 +94,7 @@ flowchart LR
 
 An active spell either executes or dissolves, so costs paid while active decide how long it can wait or how far it can go.
 
-Every spell starts with default behaviors, which come before any rune's: on release, as it becomes active, it leaves the caster's hands, starts falling and starts colliding; while active it spends its own mana over time, the first body it touches executes it, and it dissolves once its mana is 0 or less. A rune can remove or replace a default, for example a trap that waits for its own trigger instead of executing on touch.
+Every spell starts with default behaviors, which come before any rune's: on release, as it becomes active, it leaves the caster's hands, starts falling and starts colliding. A rune can remove or replace a default. Executing and dissolving happen only when a behavior calls for them, and no behavior does yet.
 
 Each behavior can act once when the spell enters a phase (entering active is the release), and on every physics tick while the spell is in a phase.
 

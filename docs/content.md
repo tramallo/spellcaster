@@ -12,7 +12,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: releases every held spell. Each one runs its release behaviors: by default it leaves the caster's hands, falls under gravity and collides with the world, and Drive pushes it forward. By default it executes on its first hit, playing an explosion sound. |
+| Input | Tap: releases every held spell. Each one runs its release behaviors: by default it leaves the caster's hands, falls under gravity and collides with the world, and Drive pushes it forward. |
 | Needs | A held spell. |
 | Behaviors | None. Stands in for the basic release action. |
 | Cost | None. |
@@ -72,20 +72,17 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 ## Spells
 
-Every spell starts with four default behaviors, before any rune's, in this order:
+Every spell starts with one default behavior, before any rune's:
 
 | Behavior | Phase | What it does |
 | --- | --- | --- |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
-| ExecuteOnHit | While active | The first body the spell touches executes it, which ends the spell. |
-| ManaDrain | While active | Spends the spell's own mana over time. Parameter: `mana_per_second` = 0.1. |
-| DissolveWhenEmpty | While active | Dissolves the spell once its mana is 0 or less. |
 
 
 | Property | Starts at | Changed by | Effect |
 | --- | --- | --- | --- |
 | Size | 0.01 | Mana (hold) | Radius of the mesh and collision sphere, worked out from mana. Grows fast at first, then slows smoothly toward 0.5 m without ever reaching it. |
-| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. Once released, it drains over time (ManaDrain) and the spell dissolves when it reaches 0 (DissolveWhenEmpty). |
+| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. |
 | Density | – | Mana and size | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
 | Spin | 0 | Nothing yet | Rotation speed. Not stored: read from the physics body's `angular_velocity`. Kept while held and through hits. |
 | Gravity | 0 while held, 1 once released | Release | How strongly the spell falls, the physics body's `gravity_scale`. |
