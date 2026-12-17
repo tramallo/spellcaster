@@ -12,11 +12,14 @@ const SLOT_SCENE := preload("res://src/Inventory/Slot.tscn")
 ## Auxiliars
 @onready var _aim_ray: RayCast3D = $SpringArm3D/Camera3D/RayCast3D
 @onready var _inventory: GridContainer = $CanvasLayer/Control/Inventory
+@onready var _capture_hint: Label = $CanvasLayer/Control/CaptureHint
 
 ## State
 var _camera_yaw: float = 0.0
 var _camera_pitch: float = 0.0
 var _selected_slot: Slot = null
+var _was_captured: bool = false
+var _inventory_auto_opened_at: int = -1000
 
 func _ready():
 	if character and not character.is_node_ready():
@@ -43,9 +46,25 @@ func _physics_process(delta):
 
 func _process(_delta):
 	_camera_follow_player()
+	_follow_mouse_release()
+
+## Browsers free the mouse themselves when Escape is pressed, and the page may
+## never see that Escape. When the mouse is freed that way, open the inventory
+## as Escape would, and show a hint while the mouse waits for a click.
+func _follow_mouse_release():
+	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if _was_captured and not captured and not _inventory.visible:
+		_inventory.visible = true
+		_inventory_auto_opened_at = Time.get_ticks_msec()
+	_was_captured = captured
+	_capture_hint.visible = not captured and not _inventory.visible
 
 func _toggle_inventory(event):
 	if event.is_action_pressed("ui_cancel"):
+		# Some browsers also send the Escape that freed the mouse. The inventory
+		# is already open for it, so don't close it again straight away.
+		if Time.get_ticks_msec() - _inventory_auto_opened_at < 300:
+			return
 		if _inventory.visible:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			_inventory.visible = false
