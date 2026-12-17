@@ -26,7 +26,7 @@ Parts of the game that are confirmed but still under construction.
 - The character's mana reserve, ether and focus are designed in the rune standard but not built yet. Their presentation and balance values are still open.
 - Charging mana and releasing a spell are meant to be basic actions that take no slot, but Mana and Spell Release are still runes in action bar slots.
 - Only five of the 24 rune icons are used.
-- No opponents, no progression, no export presets and no tests.
+- No opponents, no progression and no tests.
 
 ## Ideas to explore
 

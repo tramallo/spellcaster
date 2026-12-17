@@ -4,3 +4,4 @@
 
 # Godot editor temp files
 *.tmp
+build/
