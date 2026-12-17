@@ -3,9 +3,6 @@
 [ext_resource type="Script" uid="uid://bfq18ib6fjr4i" path="res://src/Spell/Spell.gd" id="1_05yr4"]
 [ext_resource type="AudioStream" uid="uid://dpnyro6cu6yig" path="res://src/Spell/Assets/explosion.mp3" id="2_8beip"]
 [ext_resource type="Script" uid="uid://byqcs5qc3rtoy" path="res://src/Spell/Behaviors/OnRelease.gd" id="4_onrel"]
-[ext_resource type="Script" uid="uid://cq1gq6jtoy0a" path="res://src/Spell/Behaviors/ExecuteOnHit.gd" id="5_exhit"]
-[ext_resource type="Script" uid="uid://cql4h4wgijbp1" path="res://src/Spell/Behaviors/ManaDrain.gd" id="6_mdrain"]
-[ext_resource type="Script" uid="uid://ce5e0odpluwa3" path="res://src/Spell/Behaviors/DissolveWhenEmpty.gd" id="7_dempty"]
 [ext_resource type="ArrayMesh" uid="uid://lpnfniu4s3ie" path="res://src/Spell/Assets/spell_mesh.tres" id="2_sor2u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6g8wv"]
@@ -41,12 +38,3 @@ attenuation_model = 3
 
 [node name="OnRelease" type="Node" parent="." unique_id=1407715203]
 script = ExtResource("4_onrel")
-
-[node name="ExecuteOnHit" type="Node" parent="." unique_id=1938520417]
-script = ExtResource("5_exhit")
-
-[node name="ManaDrain" type="Node" parent="." unique_id=1653208871]
-script = ExtResource("6_mdrain")
-
-[node name="DissolveWhenEmpty" type="Node" parent="." unique_id=1120384756]
-script = ExtResource("7_dempty")

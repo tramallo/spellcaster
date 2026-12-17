@@ -9,7 +9,7 @@ Terms used in the game and the codebase, in alphabetical order.
 | Behavior | Something a rune adds to a spell, which runs in one of the spell's phases. Property changes are behaviors too. In code, a `SpellModifier`. |
 | Character | A body in the world that can move, animate and cast. It is driven by a controller. |
 | Controller | What drives a character: the player (`PlayerController`) or AI (`NpcController`). |
-| Default behavior | A behavior every spell starts with, before any rune adds its own: `OnRelease`, `ExecuteOnHit`, `ManaDrain` and `DissolveWhenEmpty`. |
+| Default behavior | A behavior every spell starts with, before any rune adds its own: `OnRelease`. |
 | Density | A spell's mana per unit of size. Calculated, never stored. |
 | Dissolve | The phase in which a spell ends without executing, for example when its mana runs out. |
 | Ether | Energy in the environment, the only way to refill a character's mana reserve. Designed, not built yet. |
