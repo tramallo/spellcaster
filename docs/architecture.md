@@ -22,7 +22,7 @@ src/
   PlayerController/    Player camera, input and inventory UI
   Runes/               Rune items (scenes, Scripts/, Assets/)
   SourceContent/       Original editable source files (FBX, glTF)
-  Spell/               Spell and Spellcaster
+  Spell/               Spell, Spellcaster, SpellModifier and the default behaviors (Behaviors/)
   World/               Main scene and global autoloads
 ```
 
@@ -54,12 +54,16 @@ Controllers drive a `Character` and are separate from it, so the same character 
 
 ### Runes (`src/Runes/`)
 
-Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on `spellcaster.spell`. Rune scenes are at the folder root, their scripts are in `Scripts/` (except `Spike.gd`, which is at the root), and icons and models are in `Assets/`.
+Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on the spells from `spellcaster.get_spells()`. The callbacks cover the rune's Input. Everything a rune does to a spell is a `SpellModifier` it adds as a child of each spell (Sword and Spike each define their own modifier inside their script). Mana and Spell Release still act on spells directly, as described in [content.md](content.md#runes). Rune scenes are at the folder root, their scripts are in `Scripts/` (except `Spike.gd`, which is at the root), and icons and models are in `Assets/`.
 
 ### Spell (`src/Spell/`)
 
-- `Spell` (a `RigidBody3D`) holds the spell's state: `size`, `mana`, `speed` and `release_time`. Setting `size` scales both the mesh and the collision sphere. The mesh has blend shapes, and `set_shape(name)` tweens to the named one over 0.25 s. The orb look comes from the `mana_orb.gdshader` shader.
-- `Spellcaster` (a `Node3D` attached to the character) holds the spell being built as its child, and rotates it every frame to face its `AimRay` target. `release_spell` reparents the spell to the world, sets its velocity along its forward direction, enables gravity and collision, and clears the held spell.
+- `Spell` (a `RigidBody3D`) holds the spell's state: `size`, `mana`, `aim_point` and `phase`, which also tells whether it has been released. Density and spin have no property: a consumer computes density from `mana` and `size`, and reads spin from the body's `angular_velocity`. Setting `size` scales both the mesh and the collision sphere. The mesh has blend shapes, and `set_shape(name)` tweens to the named one over 0.25 s. The orb look comes from the `mana_orb.gdshader` shader.
+  - **Phases.** `phase` is one of `Phase.BUILD`, `ACTIVE`, `EXECUTE` or `DISSOLVE`. A spell starts in build, the phase it stands in while held. `release()` changes it from build to active and calls `on_active` on every modifier, so `on_active` is what behaviors use to act on release. Release is a change, not a phase. While active, behaviors decide when the spell ends: one calls `execute(body)`, which enters execute, calls `on_execute`, plays the impact sound (which outlives the spell) and frees the spell, or `dissolve()`, which enters dissolve, calls `on_dissolve` and frees it. The spell itself never calls either. Every physics tick, the spell calls the current phase's `at_` method on every modifier, in order, and stops for that tick if a behavior changes the phase or ends the spell. Because execute and dissolve free the spell in the same call, `at_execute` and `at_dissolve` don't run yet.
+  - **Default behaviors.** Every spell has these modifier nodes in `Spell.tscn`, as its first children in this order, so they run before any rune's behaviors. `OnRelease`: on entering active (on release), reparents the spell to the world, sets its gravity scale to 1 and enables its collider. `ExecuteOnHit`: the first body the spell touches executes it. `ManaDrain`: while active, spends `mana_per_second` (0.1) of the spell's mana every second. `DissolveWhenEmpty`: while active, dissolves the spell once its `mana` is 0 or less. A rune can remove or replace a default behavior, for example a trap replacing `ExecuteOnHit` with its own trigger.
+  - **Aiming and spin.** While in build, `_integrate_forces()` turns the spell's front toward `aim_point` with the shortest rotation and leaves `angular_velocity` untouched. The scene has no gravity and a disabled collider until `OnRelease` changes them, no friction, angular damp mode Replace with 0 damp, and Can Sleep off, so spin is kept exactly as set.
+- `SpellModifier` (a `Node`) is one behavior on a spell. Its methods are empty by default. `on_build`, `on_active`, `on_execute` and `on_dissolve` run once when the spell enters that phase. `at_build`, `at_active`, `at_execute` and `at_dissolve` run every physics tick while the spell is in that phase. `on_build` runs from `_ready`, as soon as the modifier is added to a spell. The spell's modifier children, in tree order, are its behaviors in the order they were added. A rune defines its modifiers as inner classes in its own script, and the default behaviors are scripts in `src/Spell/Behaviors/`.
+- `Spellcaster` (a `Node3D` attached to the character) is a helper that manages spells and has no mana. The spells being built are its own children: `get_spells()` lists them, `add_spell(spell)` adds one and `release_spells()` releases them all. Every frame it sets each held spell's `aim_point` to its `AimRay` target.
 
 ### World (`src/World/`)
 
