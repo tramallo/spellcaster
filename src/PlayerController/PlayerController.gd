@@ -32,6 +32,7 @@ func _ready():
 
 func _unhandled_input(event):
 	_toggle_inventory(event)
+	_capture_mouse_on_click(event)
 	_turn_camera_to_mouse_direction(event)
 
 func _physics_process(delta):
@@ -45,12 +46,26 @@ func _process(_delta):
 
 func _toggle_inventory(event):
 	if event.is_action_pressed("ui_cancel"):
-		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		if _inventory.visible:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			_inventory.visible = false
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_inventory.visible = true
+
+## Browsers only lock the pointer from a click, not from Escape, and they
+## release it themselves when Escape is pressed. Clicking the game view while
+## the inventory is closed captures the mouse again.
+func _capture_mouse_on_click(event):
+	if (
+		event is InputEventMouseButton
+		and event.pressed
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and not _inventory.visible
+		and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
+	):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		get_viewport().set_input_as_handled()
 
 func _turn_character_to_camera_direction(delta):
 	var ray_aim_point: Vector3
