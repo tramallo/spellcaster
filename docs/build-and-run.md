@@ -18,7 +18,7 @@ How to set up the project, run it, export it and test it.
 - Press **F5** (Run Project) to start the main scene, `src/World/main.tscn`.
 - Press **F6** (Run Current Scene) to run only the scene open in the editor.
 
-The mouse is captured when the game starts. Press Escape to free it.
+Click the game view to capture the mouse. Press Escape to free it and open the inventory, and Escape again to close it. In the browser, Escape can't capture the mouse (browsers only lock the pointer from a click), so click the game view after closing the inventory.
 
 ## Export
 

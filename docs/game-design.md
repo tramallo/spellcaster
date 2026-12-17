@@ -17,6 +17,7 @@ The core loop is managed by godot.
 | Mouse | Turn the camera |
 | 1 to 5 | Use action slot 1 to 5 (tap, hold or release) |
 | Escape | Toggle between gameplay and the inventory |
+| Left click | Capture the mouse when it is free and the inventory is closed |
 
 ## Mechanics
 
