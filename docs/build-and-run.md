@@ -32,7 +32,7 @@ godot --headless --export-release "Web" build/web/index.html
 
 ## Web deploy
 
-Every push to `main` builds the Web preset and publishes it to GitHub Pages, at https://tramallo.github.io/spellcaster/. The workflow is `.github/workflows/deploy-web.yml`. It downloads Godot 4.7.2 and its single-threaded web templates, caches them, imports the project headless, exports, and deploys with the official Pages actions. It can also be run by hand from the Actions tab (**Deploy web build to GitHub Pages > Run workflow**).
+Every push to `main` builds the Web preset and publishes it to GitHub Pages, at https://tramallo.github.io/spellcaster/. The workflow is `.github/workflows/deploy-web.yml`. It downloads Godot 4.7.2 and its single-threaded web templates, caches them, imports the project headless, exports, and deploys with the official Pages actions. Each deploy renames `index.pck` to `index-<commit>.pck` so browsers can't keep running a cached older build, and shows `build <commit>` in the page's bottom-right corner so you can tell which build is loaded. It can also be run by hand from the Actions tab (**Deploy web build to GitHub Pages > Run workflow**).
 
 The repository's Pages source must be set to **GitHub Actions** (**Settings > Pages > Build and deployment > Source**).
 

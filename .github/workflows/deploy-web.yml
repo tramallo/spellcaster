@@ -72,6 +72,12 @@ jobs:
                  -e "s/GODOT_CONFIG = {/GODOT_CONFIG = {\"mainPack\":\"$PCK\",/" build/web/index.html
           grep -q "\"mainPack\":\"$PCK\"" build/web/index.html
 
+      - name: Show the build's commit on the page
+        run: |
+          TAG="<div style=\"position:fixed;right:6px;bottom:4px;font:11px sans-serif;color:#fff;opacity:.5;pointer-events:none\">build ${GITHUB_SHA::7}</div>"
+          sed -i "s|</body>|$TAG</body>|" build/web/index.html
+          grep -q "build ${GITHUB_SHA::7}" build/web/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
