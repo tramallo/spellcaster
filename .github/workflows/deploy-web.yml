@@ -62,6 +62,16 @@ jobs:
           ~/godot/godot --headless --export-release "Web" build/web/index.html
           test -f build/web/index.wasm
 
+      # Browsers keep index.pck cached for a while, even after a hard reload,
+      # so give it a name that changes with every commit.
+      - name: Give the game data a per-commit name
+        run: |
+          PCK="index-${GITHUB_SHA::8}.pck"
+          mv build/web/index.pck "build/web/$PCK"
+          sed -i -e "s/\"index\.pck\"/\"$PCK\"/" \
+                 -e "s/GODOT_CONFIG = {/GODOT_CONFIG = {\"mainPack\":\"$PCK\",/" build/web/index.html
+          grep -q "\"mainPack\":\"$PCK\"" build/web/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
