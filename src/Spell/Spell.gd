@@ -6,7 +6,7 @@ class_name Spell extends RigidBody3D
 ## behaviors every spell has by default are children in Spell.tscn, and runes
 ## add more. Each phase runs them in tree order, the order they were added.
 
-enum Phase { BUILD, ACTIVE, EXECUTE, DISSOLVE, ENDED }
+enum Phase { BUILD, ACTIVE, EXECUTE, DISSOLVE }
 
 ## Constants
 const INITIAL_SIZE := 0.01
@@ -56,7 +56,7 @@ func execute(body: Node) -> void:
 	for modifier in get_modifiers():
 		modifier.on_execute(self, body)
 	_play_impact_sound()
-	_end()
+	queue_free()
 
 ## The spell ends without executing, for example when its mana runs out.
 func dissolve() -> void:
@@ -65,10 +65,6 @@ func dissolve() -> void:
 	phase = Phase.DISSOLVE
 	for modifier in get_modifiers():
 		modifier.on_dissolve(self)
-	_end()
-
-func _end() -> void:
-	phase = Phase.ENDED
 	queue_free()
 
 ## The sound outlives the spell, so it is moved out before the spell is freed.
@@ -79,12 +75,12 @@ func _play_impact_sound() -> void:
 	player.play()
 
 func _physics_process(delta: float) -> void:
-	if phase == Phase.ENDED:
+	if is_queued_for_deletion():
 		return
 	var current_phase := phase
 	for modifier in get_modifiers():
-		if phase != current_phase:
-			return  # a behavior ended the spell during this tick
+		if phase != current_phase or is_queued_for_deletion():
+			return  # a behavior changed the phase or ended the spell during this tick
 		match phase:
 			Phase.BUILD: modifier.at_build(self, delta)
 			Phase.ACTIVE: modifier.at_active(self, delta)
