@@ -12,7 +12,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: releases every held spell. Each one runs its release behaviors: by default it leaves the caster's hands, falls under gravity and collides with the world, and Drive pushes it forward. |
+| Input | Tap: releases every held spell, changing it from build to active. What happens then is up to the spell's behaviors. |
 | Needs | A held spell. |
 | Behaviors | None. Stands in for the basic release action. |
 | Cost | None. |
