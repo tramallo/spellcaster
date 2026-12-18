@@ -22,7 +22,7 @@ Terms used in the game and the codebase, in alphabetical order.
 | Release | Letting go of an action key. Also, launching a spell into the world. |
 | Rune | An item the caster uses to build a spell. Every rune is defined by the seven fields of the rune card (Input, Needs, Behaviors, Cost, Stacking, On a group, Counter), and everything it does to a spell is a behavior. |
 | Rune card | The seven-field definition every rune is written as. |
-| Shape | The form of a spell's mesh (orb, sword, spike), changed by runes. |
+| Shape | The form of a spell's mesh: its active blend shape. |
 | Slot | A container that holds one item. |
 | Spell | What a caster builds by using runes. Today spells are built in the caster's hands and launched as projectiles. |
 | Spellcaster | The part of a character that holds the spells being built, as its child nodes, and releases them. It has no mana. |

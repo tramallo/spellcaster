@@ -25,7 +25,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: creates a spell if none is held. Hold: adds mana to every held spell, and the spell's size follows the mana on a smooth curve. |
+| Input | Tap: creates a spell if none is held. Hold: adds mana to every held spell and sets its size from that mana with `size = max_size × (1 - e^(-mana_draw_rate × mana))`. The size grows fast at first and approaches `max_size` without ever reaching it: with the default parameters, about 0.38 m after 1 s of charging, 0.47 m after 2 s and 0.49 m after 3 s. |
 | Needs | Nothing to create a spell. A held spell to charge it. |
 | Behaviors | None. Stands in for the basic charge action and writes `mana` and `size` directly. |
 | Cost | None yet. Charging will draw from the character's mana reserve once ether exists. |
@@ -82,16 +82,14 @@ Every spell starts with one default behavior, before any rune's:
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
 
 
-| Property | Starts at | Changed by | Effect |
-| --- | --- | --- | --- |
-| Size | 0.01 | Mana (hold) | Radius of the mesh and collision sphere, worked out from mana. Grows fast at first, then slows smoothly toward 0.5 m without ever reaching it. |
-| Mana | 0 | Mana (hold) | Total mana charged. Keeps growing at the same rate after the size levels off. Sets the spell's size. |
-| Density | – | Mana and size | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
-| Spin | 0 | Nothing yet | Rotation speed. Not stored: read from the physics body's `angular_velocity`. Kept while held and through hits. |
-| Gravity | 0 while held, 1 once released | Release | How strongly the spell falls, the physics body's `gravity_scale`. |
-| Shape | Orb | Sword, Spike | Mesh blend shape. Shapes available: `Sword`, `Spike`. |
-
-While charging, the size is worked out from the mana: `size = max_size × (1 - e^(-mana_draw_rate × mana))`. The radius approaches 0.5 m without ever reaching it. With the default draw rate it reaches about 0.38 m after 1 s of charging, 0.47 m after 2 s and 0.49 m after 3 s.
+| Property | Starts at | Definition |
+| --- | --- | --- |
+| Size | 0.01 | Radius of the spell's mesh and collision sphere. |
+| Mana | 0 | Energy stored in the spell. |
+| Density | – | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
+| Spin | 0 | Rotation speed. Not stored: read from the physics body's `angular_velocity`. |
+| Gravity | 0 | How strongly the spell falls, the physics body's `gravity_scale`. |
+| Shape | Orb | The mesh's active blend shape. |
 
 ## Characters
 
