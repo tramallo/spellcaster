@@ -19,6 +19,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Stacking | None. |
 | On a group | Each spell. |
 | Counter | None. |
+| Parameters | None. |
 
 ### Mana (Fehu)
 
@@ -57,6 +58,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Stacking | Replaces the old shape. The latest shape behavior wins. |
 | On a group | Each spell. |
 | Counter | None. |
+| Parameters | None. |
 
 ### Spike (Uruz)
 
@@ -69,6 +71,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Stacking | Replaces the old shape. The latest shape behavior wins. |
 | On a group | Each spell. |
 | Counter | None. |
+| Parameters | None. |
 
 ## Spells
 
