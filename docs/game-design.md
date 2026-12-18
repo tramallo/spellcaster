@@ -45,7 +45,7 @@ A item can use any combination of these. Several items can be active at the same
 
 Spells are not chosen from a list. The caster builds each one by using runes, and each rune does its own thing: it may change a property of the spell, change how the spell behaves, or something else. Some runes act after the spell is released, so there is no fixed order, and runes may have drawbacks as well as benefits.
 
-Every rune is unique: runes are not grouped into types or categories. Some runes may need the spell to already exist to work, some not. When a spell is created it appears as a small orb in front of the caster and always points toward the aim point.
+Every rune is unique: runes are not grouped into types or categories. Some runes may need the spell to already exist to work, some not. When a spell is created it appears as a small orb in front of the caster.
 
 The runes that exist today, and what each one does, are listed in [content.md](content.md).
 
@@ -72,7 +72,7 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 | Needs | What must be true for the rune to work. |
 | Behaviors | Which behaviors it adds to the spell, the phase each one runs in, and what it does then. |
 | Cost | What it takes, from where, and when. |
-| Stacking | What happens when the same rune is used twice on one spell (adds up, multiplies, replaces, no further effect). |
+| Stacking | What happens when the same rune is used twice on one spell. |
 | On a group | Whether it acts on each spell or on the group as a whole, when several spells are held. |
 | Counter | How an opponent can avoid or answer it. |
 
@@ -82,10 +82,10 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 
 **Spell life.** A spell lives through four phases. Build and active are standing phases the spell stays in. Release is not a phase but the change from build to active, and execute and dissolve are the two ways an active spell ends.
 
-- **Build:** the spell is held by the character while runes are used on it.
-- **Active:** the spell exists in the world doing whatever its behaviors say: flying, waiting as a trap, orbiting. Releasing the spell, a basic action and not a rune, moves it from build to active, and behaviors can act on that release.
-- **Execute:** the spell carries out its effect, such as hitting a body, being triggered or detonating.
-- **Dissolve:** the spell ends without executing, for example when its mana runs out.
+- **Build:** the spell is held, before it is released.
+- **Active:** the spell has been released. Releasing, a basic action and not a rune, moves a spell from build to active.
+- **Execute:** the spell carries out its effect and ends.
+- **Dissolve:** the spell ends without executing.
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,7 @@ flowchart LR
 
 An active spell either executes or dissolves, so costs paid while active decide how long it can wait or how far it can go.
 
-Every spell starts with default behaviors, which come before any rune's: on release, as it becomes active, it leaves the caster's hands, starts falling and starts colliding. A rune can remove or replace a default. Executing and dissolving happen only when a behavior calls for them, and no behavior does yet.
+Every spell starts with default behaviors, which come before any rune's. A rune can remove or replace a default. The default behaviors are listed in [content.md](content.md#spells). Executing and dissolving happen only when a behavior calls for them.
 
 Each behavior can act once when the spell enters a phase (entering active is the release), and on every physics tick while the spell is in a phase.
 

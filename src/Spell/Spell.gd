@@ -47,7 +47,7 @@ func release() -> void:
 	for modifier in get_modifiers():
 		modifier.on_active(self)
 
-## The spell carries out its effect, for example on hitting a body, then ends.
+## The spell carries out its effect, then ends.
 func execute(body: Node) -> void:
 	if phase != Phase.ACTIVE:
 		return
@@ -56,7 +56,7 @@ func execute(body: Node) -> void:
 		modifier.on_execute(self, body)
 	queue_free()
 
-## The spell ends without executing, for example when its mana runs out.
+## The spell ends without executing.
 func dissolve() -> void:
 	if phase != Phase.ACTIVE:
 		return
