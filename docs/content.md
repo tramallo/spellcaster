@@ -79,7 +79,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: adds its behavior to every held spell. |
 | Needs | A held spell. |
-| Behaviors | Adds [ToAnchor](#behaviors) with its default parameters. While active and away from the anchor: pushes the spell straight toward the anchor, without turning it, leaving other movement alone. On reaching the anchor: sets the spell's velocity to zero and stops acting. |
+| Behaviors | Adds [ToAnchor](#behaviors) with its default parameters. While active: pushes the spell straight toward the anchor with a constant force, without turning it, leaving other movement alone. |
 | Cost | None. |
 | Stacking | Each use adds another ToAnchor. Their forces add up. |
 | On a group | Each spell. |
@@ -108,7 +108,7 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | Impulse | Every tick in active | Pushes the spell along its current front with up to `force`, while its speed toward the front is below `speed`, never past it. The speed-up is `force` / mass, so a heavier spell speeds up more slowly. Movement in other directions is left as it is. | `speed`, `force` |
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
-| ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: pushes the spell straight toward the anchor with `force` (speed-up `force` / mass). The spell is not turned. On touching the anchor: sets the spell's velocity to zero and does nothing more. | `force` = 20 |
+| ToAnchor | Every tick in active | Pushes the spell straight toward the anchor with `force` (speed-up `force` / mass). The spell is not turned. | `force` = 20 |
 | OrbitAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and pushes the spell along its current front with up to `force` (speed-up `force` / mass), while its speed toward the front is below `speed`, never past it. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed` = 10, `force` = 20, `turn_speed` = 10 radians per second |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
 | FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
