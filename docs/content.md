@@ -73,6 +73,19 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Counter | None. |
 | Parameters | None. |
 
+### Plunk (Othala)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: adds its behavior to every held spell. |
+| Needs | A held spell. |
+| Behaviors | Adds [ToAnchor](#behaviors), with this rune's `speed`, `acceleration` and `turn_speed`. While active and away from the anchor: turns the spell's front toward the anchor and speeds it up along its front, leaving other movement alone. On reaching the anchor: sets the spell's velocity to zero and stops acting. |
+| Cost | None. |
+| Stacking | Each use adds another ToAnchor. They turn and speed up the spell together, toward the highest `speed` and at their combined turn. |
+| On a group | Each spell. |
+| Counter | None. |
+| Parameters | `speed` = 10, `acceleration` = 20, `turn_speed` = 10 radians per second |
+
 ## Behaviors
 
 Every behavior a spell can have. Each row describes what the behavior does in the phases it acts in. Parameters listed without a value are given when the behavior is created.
@@ -82,6 +95,7 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | Impulse | Every tick in active | Speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. | `speed`, `acceleration` |
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
+| ToAnchor | Every tick in active, until the anchor is reached | While farther than `ANCHOR_MATCH_TOLERANCE` from the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Velocity in other directions and any other spin are left as they are. On coming within `ANCHOR_MATCH_TOLERANCE`: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed`, `acceleration`, `turn_speed`; constant `ANCHOR_MATCH_TOLERANCE` = 0.25 |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
 | FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
 

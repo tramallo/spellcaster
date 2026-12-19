@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://kk63o38hmipn" path="res://src/PlayerController/PlayerController.gd" id="1_edlwf"]
 [ext_resource type="PackedScene" uid="uid://bfaoypkeo50jj" path="res://src/Inventory/Slot.tscn" id="2_2ud5e"]
 [ext_resource type="Texture2D" uid="uid://dyyweb0580f8w" path="res://src/PlayerController/crosshair.png" id="2_ycagd"]
+[ext_resource type="PackedScene" uid="uid://com3mvmpmclt3" path="res://src/Runes/Plunk.tscn" id="3_plunk"]
 
 [node name="PlayerController" type="Node3D" unique_id=1891500049]
 script = ExtResource("1_edlwf")
@@ -82,6 +83,9 @@ columns = 6
 
 [node name="Slot1" parent="CanvasLayer/Control/Inventory" unique_id=1685538896 instance=ExtResource("2_2ud5e")]
 layout_mode = 2
+
+[node name="Plunk" parent="CanvasLayer/Control/Inventory/Slot1" instance=ExtResource("3_plunk")]
+layout_mode = 1
 
 [node name="Slot2" parent="CanvasLayer/Control/Inventory" unique_id=761017412 instance=ExtResource("2_2ud5e")]
 layout_mode = 2
