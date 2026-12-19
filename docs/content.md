@@ -40,12 +40,12 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: starts counting a speed. Hold: the speed rises toward the maximum, and the bar shows it. Release: adds its behavior, with the speed counted, to every held spell and resets the bar. |
 | Needs | A held spell. |
-| Behaviors | On release (entering active): pushes the spell forward, toward its target, at the speed counted while the key was held. |
+| Behaviors | While active: speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below the speed counted while the key was held. Movement in other directions is left as it is. |
 | Cost | Time spent holding. |
-| Stacking | Adds up: each use pushes the spell again on release. |
+| Stacking | Does not add up: each use speeds the spell up toward its own speed, so the spell reaches the highest of them, sooner. |
 | On a group | Each spell. |
 | Counter | None. |
-| Parameters | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30 |
+| Parameters | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30, `acceleration` = 2000 |
 
 ### Sword (Jera)
 
