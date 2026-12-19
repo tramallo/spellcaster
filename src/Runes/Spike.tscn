@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bfouns5xc84r3" path="res://src/Runes/Scripts/Spike.gd" id="1_3tsbx"]
 [ext_resource type="Texture2D" uid="uid://bfkk2y12e4a2f" path="res://src/Runes/Assets/Icons/uruz.png" id="2_3tsbx"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_rlabel"]
+font_size = 10
+
 [node name="Spike" type="Control" unique_id=940952366]
 layout_mode = 3
 anchors_preset = 15
@@ -23,3 +26,20 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_3tsbx")
 expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -42.0
+offset_right = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "SPIKE"
+label_settings = SubResource("LabelSettings_rlabel")
+horizontal_alignment = 1
+vertical_alignment = 2

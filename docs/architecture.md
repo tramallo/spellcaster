@@ -54,7 +54,7 @@ Controllers drive a `Character` and are separate from it, so the same character 
 
 ### Runes (`src/Runes/`)
 
-Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on the spells from `spellcaster.get_spells()`. The callbacks cover the rune's Input. Everything a rune does to a spell is a `SpellModifier` it adds as a child of each spell. Each modifier is its own script with a `class_name` in `Behaviors/`, so any rune can create it by name: Drive adds `Impulse`, Sword adds `SwordShape`, Spike adds `SpikeShape`, Plunk adds `ToAnchor` and Orbit adds `OrbitAnchor`. Runes that still act on spells without a modifier say so on their cards in [content.md](content.md#runes). Rune scenes are at the folder root, their scripts are in `Scripts/`, behaviors are in `Behaviors/`, and icons and models are in `Assets/`.
+Each rune is an `Item` scene (an icon and a `Label` with the rune's name, plus extra UI if needed) whose script overrides the callbacks to act on the spells from `spellcaster.get_spells()`. The callbacks cover the rune's Input. Everything a rune does to a spell is a `SpellModifier` it adds as a child of each spell. Each modifier is its own script with a `class_name` in `Behaviors/`, so any rune can create it by name: Drive adds `Impulse`, Sword adds `SwordShape`, Spike adds `SpikeShape`, Plunk adds `ToAnchor` and Orbit adds `OrbitAnchor`. Runes that still act on spells without a modifier say so on their cards in [content.md](content.md#runes). Rune scenes are at the folder root, their scripts are in `Scripts/`, behaviors are in `Behaviors/`, and icons and models are in `Assets/`.
 
 ### Spell (`src/Spell/`)
 
