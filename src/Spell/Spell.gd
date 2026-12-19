@@ -24,9 +24,9 @@ var size: float = INITIAL_SIZE:
 		_shape.scale = Vector3.ONE * size
 var mana: float = 0
 ## A point in the world, stored on the spell.
-var target: Vector3
+@onready var target: Vector3 = global_position
 ## A second point in the world, stored on the spell, apart from target.
-var anchor: Vector3
+@onready var anchor: Vector3 = global_position
 var phase: Phase = Phase.BUILD
 
 ## Auxiliars

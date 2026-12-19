@@ -95,8 +95,8 @@ Every spell starts with these default behaviors, in this order, before any rune'
 | Mana | 0 | Energy stored in the spell. |
 | Density | – | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
 | Spin | 0 | Rotation speed. Not stored: read from the physics body's `angular_velocity`. |
-| Target | (0, 0, 0) | A point in the world, stored on the spell. |
-| Anchor | (0, 0, 0) | A second point in the world, stored on the spell, apart from target. |
+| Target | The spell's global position when it enters the scene tree | A point in the world, stored on the spell. |
+| Anchor | The spell's global position when it enters the scene tree | A second point in the world, stored on the spell, apart from target. |
 | Gravity | 0 | How strongly the spell falls, the physics body's `gravity_scale`. |
 | Shape | Orb | The mesh's active blend shape. |
 
