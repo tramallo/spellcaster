@@ -86,6 +86,19 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | Counter | None. |
 | Parameters | None. |
 
+### Orbit (Ingwaz)
+
+| Field | Value |
+| --- | --- |
+| Input | Tap: adds its behavior to every held spell. |
+| Needs | A held spell. |
+| Behaviors | Adds [OrbitAnchor](#behaviors) with its default parameters. While active and away from the anchor: turns the spell's front toward the anchor and speeds it up along its front, leaving other movement alone. On reaching the anchor: sets the spell's velocity to zero and stops acting. |
+| Cost | None. |
+| Stacking | Each use adds another OrbitAnchor. They turn and speed up the spell together, at their combined turn. |
+| On a group | Each spell. |
+| Counter | None. |
+| Parameters | None. |
+
 ## Behaviors
 
 Every behavior a spell can have. Each row describes what the behavior does in the phases it acts in. Parameters listed without a value are given when the behavior is created.
@@ -96,6 +109,7 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
 | ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and pushes the spell along its current front with up to `force` (speed-up `force` / mass), while its speed toward the front is below `speed`, never past it. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed` = 10, `force` = 20, `turn_speed` = 10 radians per second |
+| OrbitAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and pushes the spell along its current front with up to `force` (speed-up `force` / mass), while its speed toward the front is below `speed`, never past it. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed` = 10, `force` = 20, `turn_speed` = 10 radians per second |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
 | FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
 
@@ -122,7 +136,7 @@ Every spell starts with these default behaviors, in this order, before any rune'
 
 The player character carries five slots, and the player controller adds a storage grid of six slots.
 
-> **Testing setup (temporary):** for testing only, the character's slots currently start with Spell Release, Mana, Drive, Sword and Spike, in that order, and the storage grid starts empty. This placement is not part of any rune's definition. Runes can be moved between slots at any time.
+> **Testing setup (temporary):** for testing only, the character's slots currently start with Spell Release, Mana, Drive, Sword and Spike, in that order, and the storage grid starts with Plunk and Orbit in its first two cells. This placement is not part of any rune's definition. Runes can be moved between slots at any time.
 
 ## Enemies
 
