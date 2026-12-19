@@ -2,7 +2,8 @@ extends SpellModifier
 
 ## Default behavior of every spell. While the spell is held, it swings the
 ## spell's front toward its target by the shortest rotation, at up to
-## turn_speed, keeping any other spin. On release it takes its turn back out.
+## turn_speed, keeping any other spin. On release it removes its own turning
+## speed from the spell's spin, leaving any other spin.
 
 ## Parameters
 ## Fastest turn, in radians per second.
