@@ -39,3 +39,9 @@ Add new entries at the bottom, and never edit an old entry to change the decisio
 - Status: Accepted
 - Decision: every rune is written as a card with seven fields (Input, Needs, Behaviors, Cost, Stacking, On a group, Counter). Everything a rune does to a spell, plain property changes included, is a behavior (`SpellModifier`) added as a child of the spell, which runs in one of the spell's phases: build, active, execute or dissolve. Release is the change from build to active, not a phase. Behaviors in the same phase run in the order they were added. Holding back the next phase, the standard's second ordering rule, is not implemented yet. The `Spellcaster` holds its spells as child nodes and has no mana.
 - Reason: any rune can combine with any other without special cases, and a player who learns the few ordering rules can predict a combination they have never tried, which keeps experimenting fair.
+
+## D5. A spell's mana is its mass, and behaviors move spells with forces
+- Date: 2026-12-19
+- Status: Accepted
+- Decision: spells have no separate mana property. For spells, mass = mana and mana = mass: the physics body's `mass` holds it, starting at 0.01 because Godot does not allow a mass of 0. Behaviors that move a spell think in a target speed and a force instead of a target speed and an acceleration, and push with `apply_central_force` instead of adding to `linear_velocity`. Hard limits, such as ToAnchor's approach cap and its stop at the anchor, still set velocity directly.
+- Reason: a spell charged with more mana is heavier, so the same push moves it more slowly, without each behavior having to read mana itself.

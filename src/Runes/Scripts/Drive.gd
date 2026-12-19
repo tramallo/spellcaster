@@ -4,7 +4,7 @@ extends Item
 @export var min_speed: float = 0
 @export var max_speed: float = 1000.0
 @export var rise_time: float = 30.0
-@export var acceleration: float = 2000.0
+@export var force: float = 2000.0
 
 ## Auxiliars
 @onready var _progress_bar := $ProgressBar
@@ -31,6 +31,6 @@ func on_hold(_spellcaster: Spellcaster, delta: float):
 func on_release(spellcaster: Spellcaster):
 	if _counting:
 		for spell in spellcaster.get_spells():  # Needs: a held spell
-			spell.add_child(Impulse.new(_speed, acceleration))
+			spell.add_child(Impulse.new(_speed, force))
 	_counting = false
 	_progress_bar.value = 0

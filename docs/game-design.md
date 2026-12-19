@@ -58,7 +58,7 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 **Design principles**
 
 1. One clear change per rune. Interesting spells come from combinations, not from complex single runes.
-2. Runes talk through shared spell properties, so a rune that reads mana and size works with any rune that changes them.
+2. Runes talk through shared spell properties, so a rune that reads mass and size works with any rune that changes them.
 3. Order matters through a few general rules, not per-pair exceptions.
 4. Costs grow with what the spell already has. Big combos are possible but expensive, slow to build or fragile.
 5. Every strong effect has a visible answer, such as breaking line of sight against homing.
@@ -78,7 +78,7 @@ Every rune is defined by the same seven fields, and everything it does to a spel
 
 **Costs** have three parts. Who pays: the character (mana reserve or health), the spell (its own mana, so it shrinks or dissolves sooner), the ether in the environment, or another source. What is paid: mana, health, time, character movement or a weaker property. When: once on use, per second while held, per second while active, per spell created, or when the behavior triggers. Spell mana as fuel is the key idea: a homing spell that burns its own mana while it steers hits weaker the longer it flies.
 
-**Shared spell properties:** `mana` and `size` are stored on the spell. `density` (mana per unit of size) and `spin` (the physics body's rotation speed) are never stored: whatever needs them computes density from mana and size and reads spin from the body. `target` is a 0.5 m diameter sphere in the world, stored on the spell, and `anchor` is a second one, stored on the spell, apart from `target`. Neither moves with the spell. `gravity` is the physics body's gravity scale. `element` is not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
+**Shared spell properties:** `mass` and `size` are stored on the spell. For spells, mass = mana and mana = mass: a spell's mana is its physics body's mass. `density` (mass per unit of size) and `spin` (the physics body's rotation speed) are never stored: whatever needs them computes density from mass and size and reads spin from the body. `target` is a 0.5 m diameter sphere in the world, stored on the spell, and `anchor` is a second one, stored on the spell, apart from `target`. Neither moves with the spell. `gravity` is the physics body's gravity scale. `element` is not defined yet. Speed is left out while it is reworked separately, and there is no count property: each new spell is its own node.
 
 **Spell life.** A spell lives through four phases. Build and active are standing phases the spell stays in. Release is not a phase but the change from build to active, and execute and dissolve are the two ways an active spell ends.
 

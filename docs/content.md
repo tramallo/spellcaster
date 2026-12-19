@@ -25,9 +25,9 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 | Field | Value |
 | --- | --- |
-| Input | Tap: creates a spell if none is held. Hold: adds mana to every held spell and sets its size from that mana with `size = max_size × (1 - e^(-mana_draw_rate × mana))`. The size grows fast at first and approaches `max_size` without ever reaching it: with the default parameters, about 0.38 m after 1 s of charging, 0.47 m after 2 s and 0.49 m after 3 s. |
+| Input | Tap: creates a spell if none is held. Hold: adds mass (mana) to every held spell and sets its size from that mass with `size = max_size × (1 - e^(-mana_draw_rate × mass))`. The size grows fast at first and approaches `max_size` without ever reaching it: with the default parameters, about 0.38 m after 1 s of charging, 0.47 m after 2 s and 0.49 m after 3 s. |
 | Needs | Nothing to create a spell. A held spell to charge it. |
-| Behaviors | None. Stands in for the basic charge action and writes `mana` and `size` directly. |
+| Behaviors | None. Stands in for the basic charge action and writes `mass` and `size` directly. |
 | Cost | None yet. Charging will draw from the character's mana reserve once ether exists. |
 | Stacking | Adds up. |
 | On a group | Each spell. |
@@ -40,12 +40,12 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: starts counting a speed. Hold: the speed rises toward the maximum, and the bar shows it. Release: adds its behavior, with the speed counted, to every held spell and resets the bar. |
 | Needs | A held spell. |
-| Behaviors | Adds [Impulse](#behaviors), with `speed` set to the speed counted while the key was held and `acceleration` set to this rune's `acceleration`. While active: speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. |
+| Behaviors | Adds [Impulse](#behaviors), with `speed` set to the speed counted while the key was held and `force` set to this rune's `force`. While active: pushes the spell along its current front with up to `force`, while its speed toward the front is below `speed`. A heavier spell speeds up more slowly. Movement in other directions is left as it is. |
 | Cost | Time spent holding. |
 | Stacking | Does not add up: each use speeds the spell up toward its own speed, so the spell reaches the highest of them, sooner. |
 | On a group | Each spell. |
 | Counter | None. |
-| Parameters | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30, `acceleration` = 2000 |
+| Parameters | `min_speed` = 0, `max_speed` = 1000, `rise_time` = 30, `force` = 2000 |
 
 ### Sword (Jera)
 
@@ -92,10 +92,10 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 
 | Behavior | Phase | What it does | Parameters |
 | --- | --- | --- | --- |
-| Impulse | Every tick in active | Speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. | `speed`, `acceleration` |
+| Impulse | Every tick in active | Pushes the spell along its current front with up to `force`, while its speed toward the front is below `speed`, never past it. The speed-up is `force` / mass, so a heavier spell speeds up more slowly. Movement in other directions is left as it is. | `speed`, `force` |
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
-| ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed` = 10, `acceleration` = 20, `turn_speed` = 10 radians per second |
+| ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and pushes the spell along its current front with up to `force` (speed-up `force` / mass), while its speed toward the front is below `speed`, never past it. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed` = 10, `force` = 20, `turn_speed` = 10 radians per second |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
 | FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
 
@@ -106,8 +106,8 @@ Every spell starts with these default behaviors, in this order, before any rune'
 | Property | Starts at | Definition |
 | --- | --- | --- |
 | Size | 0.01 | Radius of the spell's mesh and collision sphere. |
-| Mana | 0 | Energy stored in the spell. |
-| Density | – | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
+| Mass | 0.01 | The physics body's `mass`. **For spells, mass = mana and mana = mass:** there is no separate mana property. |
+| Density | – | Mass per unit of size. Not stored: computed from mass and size where it is needed. |
 | Spin | 0 | Rotation speed. Not stored: read from the physics body's `angular_velocity`. |
 | Target | Centered on the spell's global position when it enters the scene tree | A 0.5 m diameter sphere in the world, stored on the spell. It does not move with the spell. |
 | Anchor | Centered on the spell's global position when it enters the scene tree | A second 0.5 m diameter sphere in the world, stored on the spell, apart from target. It does not move with the spell. |

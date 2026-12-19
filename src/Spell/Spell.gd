@@ -22,7 +22,6 @@ var size: float = INITIAL_SIZE:
 		size = maxf(value, 0.0)
 		collider.shape.radius = size
 		_shape.scale = Vector3.ONE * size
-var mana: float = 0
 ## A 0.5 m sphere in the world, stored on the spell. It does not move with the spell.
 @onready var target: Area3D = $Target
 ## A second 0.5 m sphere in the world, stored on the spell, apart from target. It does not move with the spell.

@@ -1,9 +1,9 @@
 class_name ToAnchor extends SpellModifier
 
 ## While the spell is active and away from its anchor: turns the spell's front
-## toward the anchor by the shortest rotation, at up to turn_speed, and speeds
-## the spell up along its front, at up to acceleration, while its velocity
-## toward the front is below speed. Velocity toward the front is also held
+## toward the anchor by the shortest rotation, at up to turn_speed, and pushes
+## the spell along its front with up to force, while its velocity toward the
+## front is below speed, never past it. Velocity toward the front is also held
 ## under an approach cap that shrinks as the anchor nears, and any part above
 ## it is taken off. Velocity in other directions and any other spin are left as
 ## they are. Once the spell touches the anchor, it sets the
@@ -13,8 +13,8 @@ class_name ToAnchor extends SpellModifier
 ## Parameters
 ## Target speed along the front, in units per second.
 var speed: float = 10.0
-## Fastest speed-up, in units per second squared.
-var acceleration: float = 20.0
+## Strongest push, in newtons. The speed-up it gives is force / mass.
+var force: float = 20.0
 ## Fastest turn, in radians per second.
 var turn_speed: float = 10.0
 
@@ -55,13 +55,14 @@ func at_active(spell: Spell, delta: float) -> void:
 	spell.angular_velocity += turn - _last_turn
 	_last_turn = turn
 	
-	# Speed up along the front, up to speed and the approach cap.
+	# Push along the front, up to speed and the approach cap.
 	var cap := approach_cap(spell.global_position.distance_to(spell.anchor.global_position))
 	var forward_speed := spell.linear_velocity.dot(forward)
 	if forward_speed > cap:
 		spell.linear_velocity -= forward * (forward_speed - cap)
-	elif forward_speed < minf(speed, cap):
-		spell.linear_velocity += forward * minf(acceleration * delta, minf(speed, cap) - forward_speed)
+	elif forward_speed < minf(speed, cap) and delta > 0.0:
+		var needed := (minf(speed, cap) - forward_speed) * spell.mass / delta
+		spell.apply_central_force(forward * minf(force, needed))
 
 ## Most velocity toward the front allowed at this distance from the anchor.
 static func approach_cap(distance: float) -> float:

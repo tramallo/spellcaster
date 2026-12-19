@@ -11,14 +11,15 @@ Terms used in the game and the codebase, in alphabetical order.
 | Character | A body in the world that can move, animate and cast. |
 | Controller | What drives a character. |
 | Default behavior | A behavior every spell starts with. |
-| Density | A spell's mana per unit of size. Calculated, never stored. |
+| Density | A spell's mass per unit of size. Calculated, never stored. |
 | Dissolve | The phase in which a spell ends without executing. |
 | Ether | Energy in the environment. Designed, not built yet. |
 | Execute | The phase in which a spell carries out its effect. |
 | Hold | Keeping an action key pressed. |
 | Inventory | The set of slots a character or controller carries. |
 | Item | Anything that can be placed in a slot. |
-| Mana | The game's energy resource. |
+| Mana | The game's energy resource. For spells, mana = mass. |
+| Mass | A physics body's mass. For spells, mass = mana. |
 | Phase | A stage of a spell's life that the spell is in. |
 | Release | Letting go of an action key. Also, changing a spell from build to active. |
 | Rune | An item used to build a spell. |

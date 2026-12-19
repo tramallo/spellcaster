@@ -17,6 +17,7 @@ radius = 0.25
 
 [node name="Spell" type="RigidBody3D" unique_id=628921231]
 physics_material_override = SubResource("PhysicsMaterial_6g8wv")
+mass = 0.01
 gravity_scale = 0.0
 continuous_cd = true
 contact_monitor = true
