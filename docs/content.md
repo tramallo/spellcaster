@@ -1,6 +1,6 @@
 # Content
 
-The game's content and its stats: runes, spells, characters, enemies and levels. How these work in play is described in [game-design.md](game-design.md).
+The game's content and its stats: runes, behaviors, spells, characters, enemies and levels. How these work in play is described in [game-design.md](game-design.md).
 
 ## Runes
 
@@ -40,7 +40,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: starts counting a speed. Hold: the speed rises toward the maximum, and the bar shows it. Release: adds its behavior, with the speed counted, to every held spell and resets the bar. |
 | Needs | A held spell. |
-| Behaviors | While active: speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below the speed counted while the key was held. Movement in other directions is left as it is. |
+| Behaviors | Adds [Impulse](#behaviors), with `speed` set to the speed counted while the key was held and `acceleration` set to this rune's `acceleration`. While active: speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. |
 | Cost | Time spent holding. |
 | Stacking | Does not add up: each use speeds the spell up toward its own speed, so the spell reaches the highest of them, sooner. |
 | On a group | Each spell. |
@@ -53,7 +53,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: adds its behavior to every held spell. |
 | Needs | A held spell. |
-| Behaviors | On build: morphs the spell's mesh into a sword. |
+| Behaviors | Adds [SwordShape](#behaviors). On build: morphs the spell's mesh into a sword. |
 | Cost | None. |
 | Stacking | Replaces the old shape. The latest shape behavior wins. |
 | On a group | Each spell. |
@@ -66,22 +66,28 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: adds its behavior to every held spell. |
 | Needs | A held spell. |
-| Behaviors | On build: morphs the spell's mesh into a spike. |
+| Behaviors | Adds [SpikeShape](#behaviors). On build: morphs the spell's mesh into a spike. |
 | Cost | None. |
 | Stacking | Replaces the old shape. The latest shape behavior wins. |
 | On a group | Each spell. |
 | Counter | None. |
 | Parameters | None. |
 
+## Behaviors
+
+Every behavior a spell can have. Each row describes what the behavior does in the phases it acts in. Parameters listed without a value are given when the behavior is created.
+
+| Behavior | Phase | What it does | Parameters |
+| --- | --- | --- | --- |
+| Impulse | Every tick in active | Speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. | `speed`, `acceleration` |
+| SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
+| SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
+| OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
+| FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, takes its own turn back out of the spell's rotation. | `turn_speed` = 10 radians per second |
+
 ## Spells
 
-Every spell starts with these default behaviors, before any rune's:
-
-| Behavior | Phase | What it does |
-| --- | --- | --- |
-| OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
-| FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, takes its own turn back out of the spell's rotation. Parameters: `turn_speed` = 10 radians per second. |
-
+Every spell starts with these default behaviors, in this order, before any rune's: [OnRelease](#behaviors) and [FaceTarget](#behaviors).
 
 | Property | Starts at | Definition |
 | --- | --- | --- |
