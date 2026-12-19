@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://dgiqv8j3syv0f" path="res://src/Runes/Scripts/Plunk.gd" id="1_jknn1"]
 [ext_resource type="Texture2D" uid="uid://dh3jo7dmbqjgr" path="res://src/Runes/Assets/Icons/othala.png" id="2_5lgdn"]
 
-[node name="Plunk" type="Control"]
+[sub_resource type="LabelSettings" id="LabelSettings_a82t3"]
+font_size = 10
+
+[node name="Plunk" type="Control" unique_id=390540995]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +16,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_jknn1")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1171653686]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,3 +26,20 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_5lgdn")
 expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1348052975]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -42.0
+offset_right = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "PLUNK"
+label_settings = SubResource("LabelSettings_a82t3")
+horizontal_alignment = 1
+vertical_alignment = 2
