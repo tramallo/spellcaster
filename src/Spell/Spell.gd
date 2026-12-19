@@ -80,18 +80,6 @@ func _physics_process(delta: float) -> void:
 			Phase.EXECUTE: modifier.at_execute(self, delta)
 			Phase.DISSOLVE: modifier.at_dissolve(self, delta)
 
-## While held, turns the front toward target with the shortest rotation,
-## leaving angular_velocity untouched so the spin is kept.
-func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	if phase != Phase.BUILD:
-		return
-	var forward := -state.transform.basis.z
-	var desired := state.transform.origin.direction_to(target)
-	if desired == Vector3.ZERO or forward.is_equal_approx(desired):
-		return
-	var turn := Quaternion(forward, desired)
-	state.transform.basis = Basis(turn) * state.transform.basis
-
 func set_shape(shape_name: String):
 	var shape_index := _shape.find_blend_shape_by_name(shape_name)
 	assert(shape_index != -1, "Shape: '" +shape_name+ "' not found")

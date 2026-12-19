@@ -75,11 +75,12 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 
 ## Spells
 
-Every spell starts with one default behavior, before any rune's:
+Every spell starts with these default behaviors, before any rune's:
 
 | Behavior | Phase | What it does |
 | --- | --- | --- |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. |
+| FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, takes its own turn back out of the spell's rotation. Parameters: `turn_speed` = 10 radians per second. |
 
 
 | Property | Starts at | Definition |
