@@ -23,8 +23,10 @@ var size: float = INITIAL_SIZE:
 		collider.shape.radius = size
 		_shape.scale = Vector3.ONE * size
 var mana: float = 0
-## Where the spell's front points while it is held. Set by the Spellcaster.
-var aim_point: Vector3
+## A point in the world, stored on the spell.
+var target: Vector3
+## A second point in the world, stored on the spell, apart from target.
+var anchor: Vector3
 var phase: Phase = Phase.BUILD
 
 ## Auxiliars
@@ -77,18 +79,6 @@ func _physics_process(delta: float) -> void:
 			Phase.ACTIVE: modifier.at_active(self, delta)
 			Phase.EXECUTE: modifier.at_execute(self, delta)
 			Phase.DISSOLVE: modifier.at_dissolve(self, delta)
-
-## While held, turns the front toward aim_point with the shortest rotation,
-## leaving angular_velocity untouched so the spin is kept.
-func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	if phase != Phase.BUILD:
-		return
-	var forward := -state.transform.basis.z
-	var desired := state.transform.origin.direction_to(aim_point)
-	if desired == Vector3.ZERO or forward.is_equal_approx(desired):
-		return
-	var turn := Quaternion(forward, desired)
-	state.transform.basis = Basis(turn) * state.transform.basis
 
 func set_shape(shape_name: String):
 	var shape_index := _shape.find_blend_shape_by_name(shape_name)
