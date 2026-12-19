@@ -12,11 +12,11 @@ class_name ToAnchor extends SpellModifier
 
 ## Parameters
 ## Target speed along the front, in units per second.
-var speed: float
+var speed: float = 10.0
 ## Fastest speed-up, in units per second squared.
-var acceleration: float
+var acceleration: float = 20.0
 ## Fastest turn, in radians per second.
-var turn_speed: float
+var turn_speed: float = 10.0
 
 ## Approach cap on velocity toward the front: APPROACH_SPEED at
 ## APPROACH_DISTANCE, scaled by (distance / APPROACH_DISTANCE) ^ APPROACH_EXPONENT.
@@ -30,11 +30,6 @@ const APPROACH_EXPONENT := 1.3219281  # log(0.4) / log(0.5): the cap is 4 at 0.5
 ## The turning angular velocity this behavior added on the last tick.
 var _last_turn := Vector3.ZERO
 var _reached := false
-
-func _init(p_speed: float, p_acceleration: float, p_turn_speed: float) -> void:
-	speed = p_speed
-	acceleration = p_acceleration
-	turn_speed = p_turn_speed
 
 func at_active(spell: Spell, delta: float) -> void:
 	if _reached:

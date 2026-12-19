@@ -79,12 +79,12 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: adds its behavior to every held spell. |
 | Needs | A held spell. |
-| Behaviors | Adds [ToAnchor](#behaviors), with this rune's `speed`, `acceleration` and `turn_speed`. While active and away from the anchor: turns the spell's front toward the anchor and speeds it up along its front, leaving other movement alone. On reaching the anchor: sets the spell's velocity to zero and stops acting. |
+| Behaviors | Adds [ToAnchor](#behaviors) with its default parameters. While active and away from the anchor: turns the spell's front toward the anchor and speeds it up along its front, leaving other movement alone. On reaching the anchor: sets the spell's velocity to zero and stops acting. |
 | Cost | None. |
-| Stacking | Each use adds another ToAnchor. They turn and speed up the spell together, toward the highest `speed` and at their combined turn. |
+| Stacking | Each use adds another ToAnchor. They turn and speed up the spell together, at their combined turn. |
 | On a group | Each spell. |
 | Counter | None. |
-| Parameters | `speed` = 10, `acceleration` = 20, `turn_speed` = 10 radians per second |
+| Parameters | None. |
 
 ## Behaviors
 
@@ -95,7 +95,7 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | Impulse | Every tick in active | Speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. | `speed`, `acceleration` |
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
-| ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed`, `acceleration`, `turn_speed` |
+| ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Its speed toward the front is also held under an approach cap of 10 × (distance to the anchor in meters)^1.32 (4 at 0.5 m, 10 at 1 m, 25 at 2 m, 84 at 5 m), and any part above the cap is taken off. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed` = 10, `acceleration` = 20, `turn_speed` = 10 radians per second |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
 | FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
 
