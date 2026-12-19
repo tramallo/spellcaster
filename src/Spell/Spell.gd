@@ -23,16 +23,20 @@ var size: float = INITIAL_SIZE:
 		collider.shape.radius = size
 		_shape.scale = Vector3.ONE * size
 var mana: float = 0
-## A point in the world, stored on the spell.
-@onready var target: Vector3 = global_position
-## A second point in the world, stored on the spell, apart from target.
-@onready var anchor: Vector3 = global_position
+## A 0.5 m sphere in the world, stored on the spell. It does not move with the spell.
+@onready var target: Area3D = $Target
+## A second 0.5 m sphere in the world, stored on the spell, apart from target. It does not move with the spell.
+@onready var anchor: Area3D = $Anchor
 var phase: Phase = Phase.BUILD
 
 ## Auxiliars
 @onready var collider: CollisionShape3D = $CollisionShape3D
 @onready var _shape: MeshInstance3D = $MeshInstance3D
 var _shape_change_tween: Tween
+
+func _ready() -> void:
+	target.global_position = global_position
+	anchor.global_position = global_position
 
 func get_modifiers() -> Array[SpellModifier]:
 	var modifiers: Array[SpellModifier] = []

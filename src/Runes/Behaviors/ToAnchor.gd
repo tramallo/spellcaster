@@ -4,13 +4,9 @@ class_name ToAnchor extends SpellModifier
 ## toward the anchor by the shortest rotation, at up to turn_speed, and speeds
 ## the spell up along its front, at up to acceleration, while its velocity
 ## toward the front is below speed. Velocity in other directions and any other
-## spin are left as they are. Once the spell is within ANCHOR_MATCH_TOLERANCE of
-## the anchor, it sets the spell's velocity to zero, removes its own turning
-## speed from the spell's spin, and does nothing more.
-
-## Constants
-## Distance from the anchor at which the anchor counts as reached.
-const ANCHOR_MATCH_TOLERANCE := 0.25
+## spin are left as they are. Once the spell touches the anchor, it sets the
+## spell's velocity to zero, removes its own turning speed from the spell's
+## spin, and does nothing more.
 
 ## Parameters
 ## Target speed along the front, in units per second.
@@ -34,7 +30,7 @@ func at_active(spell: Spell, delta: float) -> void:
 	if _reached:
 		return
 	
-	if spell.global_position.distance_to(spell.anchor) <= ANCHOR_MATCH_TOLERANCE:
+	if spell.anchor.overlaps_body(spell):
 		spell.linear_velocity = Vector3.ZERO
 		spell.angular_velocity -= _last_turn
 		_last_turn = Vector3.ZERO
@@ -44,7 +40,7 @@ func at_active(spell: Spell, delta: float) -> void:
 	# Turn toward the anchor, swapping only this behavior's own turn.
 	var turn := Vector3.ZERO
 	var forward := -spell.global_basis.z
-	var desired := spell.global_position.direction_to(spell.anchor)
+	var desired := spell.global_position.direction_to(spell.anchor.global_position)
 	var angle := forward.angle_to(desired)
 	var axis := forward.cross(desired)
 	if axis.is_zero_approx():

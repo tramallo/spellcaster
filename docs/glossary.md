@@ -6,7 +6,7 @@ Terms used in the game and the codebase, in alphabetical order.
 | --- | --- |
 | Action bar | The first five slots of a character's inventory. |
 | Aim point | The point the crosshair is aiming at. |
-| Anchor | A second point in the world, stored on a spell, apart from its target. |
+| Anchor | A second 0.5 m diameter sphere in the world, stored on a spell, apart from its target. |
 | Behavior | One thing a spell does, run in one of the spell's phases. Property changes are behaviors too. In code, a `SpellModifier`. |
 | Character | A body in the world that can move, animate and cast. |
 | Controller | What drives a character. |
@@ -30,4 +30,4 @@ Terms used in the game and the codebase, in alphabetical order.
 | Spell modifier | A `SpellModifier` node: one behavior on a spell, a child of the spell. |
 | Spin | A spell's rotation speed, read from its physics body. |
 | Tap | Pressing an action key. |
-| Target | A point in the world, stored on a spell. |
+| Target | A 0.5 m diameter sphere in the world, stored on a spell. |

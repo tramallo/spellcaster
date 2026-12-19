@@ -24,4 +24,4 @@ func release_spells() -> void:
 func _process(_delta: float):
 	var target_point: Vector3 = aim_ray.to_global(aim_ray.target_position)
 	for spell in get_spells():
-		spell.target = target_point  # the spell turns itself, keeping its spin
+		spell.target.global_position = target_point  # the spell turns itself, keeping its spin

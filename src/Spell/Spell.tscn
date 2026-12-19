@@ -12,6 +12,9 @@ friction = 0.0
 resource_local_to_scene = true
 radius = 0.005
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_point"]
+radius = 0.25
+
 [node name="Spell" type="RigidBody3D" unique_id=628921231]
 physics_material_override = SubResource("PhysicsMaterial_6g8wv")
 gravity_scale = 0.0
@@ -37,3 +40,19 @@ script = ExtResource("4_onrel")
 
 [node name="FaceTarget" type="Node" parent="."]
 script = ExtResource("5_facet")
+
+[node name="Target" type="Area3D" parent="."]
+top_level = true
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Anchor" type="Area3D" parent="."]
+top_level = true
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Anchor"]
+shape = SubResource("SphereShape3D_point")

@@ -95,7 +95,7 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | Impulse | Every tick in active | Speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Movement in other directions is left as it is. | `speed`, `acceleration` |
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
-| ToAnchor | Every tick in active, until the anchor is reached | While farther than `ANCHOR_MATCH_TOLERANCE` from the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Velocity in other directions and any other spin are left as they are. On coming within `ANCHOR_MATCH_TOLERANCE`: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed`, `acceleration`, `turn_speed`; constant `ANCHOR_MATCH_TOLERANCE` = 0.25 |
+| ToAnchor | Every tick in active, until the anchor is reached | While the spell does not touch the anchor: turns the spell's front toward the anchor by the shortest rotation, at up to `turn_speed`, and speeds the spell up along its current front, at up to `acceleration`, while its speed toward the front is below `speed`. Velocity in other directions and any other spin are left as they are. On touching the anchor: sets the spell's velocity to zero, removes its own turning speed from the spell's spin, and does nothing more. | `speed`, `acceleration`, `turn_speed` |
 | OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
 | FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
 
@@ -109,8 +109,8 @@ Every spell starts with these default behaviors, in this order, before any rune'
 | Mana | 0 | Energy stored in the spell. |
 | Density | – | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
 | Spin | 0 | Rotation speed. Not stored: read from the physics body's `angular_velocity`. |
-| Target | The spell's global position when it enters the scene tree | A point in the world, stored on the spell. |
-| Anchor | The spell's global position when it enters the scene tree | A second point in the world, stored on the spell, apart from target. |
+| Target | Centered on the spell's global position when it enters the scene tree | A 0.5 m diameter sphere in the world, stored on the spell. It does not move with the spell. |
+| Anchor | Centered on the spell's global position when it enters the scene tree | A second 0.5 m diameter sphere in the world, stored on the spell, apart from target. It does not move with the spell. |
 | Gravity | 0 | How strongly the spell falls, the physics body's `gravity_scale`. |
 | Shape | Orb | The mesh's active blend shape. |
 

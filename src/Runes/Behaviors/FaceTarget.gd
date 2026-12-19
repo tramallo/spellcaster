@@ -16,7 +16,7 @@ var _last_turn := Vector3.ZERO
 func at_build(spell: Spell, delta: float) -> void:
 	var turn := Vector3.ZERO
 	var forward := -spell.global_basis.z
-	var desired := spell.global_position.direction_to(spell.target)
+	var desired := spell.global_position.direction_to(spell.target.global_position)
 	if desired != Vector3.ZERO:
 		var angle := forward.angle_to(desired)
 		var axis := forward.cross(desired)
