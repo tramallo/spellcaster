@@ -30,16 +30,6 @@ func on_hold(_spellcaster: Spellcaster, delta: float):
 func on_release(spellcaster: Spellcaster):
 	if _counting:
 		for spell in spellcaster.get_spells():  # Needs: a held spell
-			spell.add_child(DriveModifier.new(_speed))
+			spell.add_child(Impulse.new(_speed))
 	_counting = false
 	_progress_bar.value = 0
-
-## On release (entering active): pushes the spell forward, toward its target, at the speed counted.
-class DriveModifier extends SpellModifier:
-	var _speed: float
-
-	func _init(speed: float) -> void:
-		_speed = speed
-
-	func on_active(spell: Spell) -> void:
-		spell.linear_velocity += -spell.global_transform.basis.z * _speed

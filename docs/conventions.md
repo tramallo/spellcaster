@@ -37,6 +37,8 @@ Common or preferred patterns. The agent must apply them whenever possible, but m
 
 4. **A definition describes only the thing it defines.** Whenever something is defined, in the docs or in code comments (a property, a rune, a behavior, a phase, a term or anything else), the definition says what that thing is and nothing about the other things that use it, change it or are combined with it. It does not name who changes it or how, does not describe another element's behavior, does not list the options or instances that happen to exist, and does not claim guarantees that another element could break. How things relate to each other is written in the definition of whatever connects them (for example, a rune's card describes what that rune does to a property, and the property's definition does not mention the rune). This keeps every definition true no matter how many other elements are added later.
 
+5. **Spell behaviors live in `src/Runes/Behaviors/`.** Every `SpellModifier` script is saved as its own file in that folder.
+
 ## Automations
 
 Actions the agent performs without asking or informing the user, unless the automation itself specifies that a report must be made.

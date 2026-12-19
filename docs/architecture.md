@@ -20,9 +20,9 @@ src/
   Inventory/           Slot and Item base classes
   NpcController/       AI controller (placeholder)
   PlayerController/    Player camera, input and inventory UI
-  Runes/               Rune items (scenes, Scripts/, Assets/)
+  Runes/               Rune items (scenes, Scripts/, Assets/) and spell behaviors (Behaviors/)
   SourceContent/       Original editable source files (FBX, glTF)
-  Spell/               Spell, Spellcaster, SpellModifier and the default behaviors (Behaviors/)
+  Spell/               Spell, Spellcaster and SpellModifier
   World/               Main scene and global autoloads
 ```
 
@@ -54,16 +54,16 @@ Controllers drive a `Character` and are separate from it, so the same character 
 
 ### Runes (`src/Runes/`)
 
-Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on the spells from `spellcaster.get_spells()`. The callbacks cover the rune's Input. Everything a rune does to a spell is a `SpellModifier` it adds as a child of each spell, defined as an inner class in the rune's own script. Runes that still act on spells without a modifier say so on their cards in [content.md](content.md#runes). Rune scenes are at the folder root, their scripts are in `Scripts/` (except `Spike.gd`, which is at the root), and icons and models are in `Assets/`.
+Each rune is an `Item` scene (an icon, plus extra UI if needed) whose script overrides the callbacks to act on the spells from `spellcaster.get_spells()`. The callbacks cover the rune's Input. Everything a rune does to a spell is a `SpellModifier` it adds as a child of each spell. Each modifier is its own script with a `class_name` in `Behaviors/`, so any rune can create it by name: Drive adds `Impulse`, Sword adds `SwordShape` and Spike adds `SpikeShape`. Runes that still act on spells without a modifier say so on their cards in [content.md](content.md#runes). Rune scenes are at the folder root, their scripts are in `Scripts/`, behaviors are in `Behaviors/`, and icons and models are in `Assets/`.
 
 ### Spell (`src/Spell/`)
 
 - `Spell` (a `RigidBody3D`) holds the spell's state: `size`, `mana`, `target`, `anchor` and `phase`, which also tells whether it has been released. Density and spin have no property: a consumer computes density from `mana` and `size`, and reads spin from the body's `angular_velocity`. Setting `size` scales both the mesh and the collision sphere. The mesh has blend shapes, and `set_shape(name)` tweens to the named one over 0.25 s. The orb look comes from the `mana_orb.gdshader` shader.
   - **Phases.** `phase` is one of `Phase.BUILD`, `ACTIVE`, `EXECUTE` or `DISSOLVE`. A spell starts in build, the phase it stands in while held. `release()` changes it from build to active and calls `on_active` on every modifier, so `on_active` is what behaviors use to act on release. Release is a change, not a phase. While active, behaviors decide when the spell ends: one calls `execute(body)`, which enters execute, calls `on_execute` and frees the spell, or `dissolve()`, which enters dissolve, calls `on_dissolve` and frees it. The spell itself never calls either. Every physics tick, the spell calls the current phase's `at_` method on every modifier, in order, and stops for that tick if a behavior changes the phase or ends the spell. Because execute and dissolve free the spell in the same call, `at_execute` and `at_dissolve` don't run yet.
-  - **Default behaviors.** A spell's default behaviors are modifier nodes in `Spell.tscn`, as its first children, so they run before any behavior added later. Their scripts are in `src/Spell/Behaviors/`.
+  - **Default behaviors.** A spell's default behaviors are modifier nodes in `Spell.tscn`, as its first children, so they run before any behavior added later. Their scripts are in `src/Runes/Behaviors/`.
   - **Spin.** The scene starts with gravity scale 0 and a disabled collider, and has no friction, angular damp mode Replace with 0 damp, and Can Sleep off, so the body itself does not slow its spin.
-- `OnRelease` (`src/Spell/Behaviors/OnRelease.gd`) is a default behavior. On entering active, it reparents the spell to the world returned by `World.get_world()`, sets its gravity scale to 1 and enables its collider.
-- `FaceTarget` (`src/Spell/Behaviors/FaceTarget.gd`) is a default behavior, after `OnRelease`. Each `at_build` tick it works out the shortest turn from the spell's front to `target` and sets a turning angular velocity of at most `turn_speed` (an export, 10 rad/s), lower as the front gets close so it does not overshoot. It swaps only its own turn from the previous tick (`angular_velocity - last_turn + new_turn`), so spin from other behaviors is kept. On entering active it removes its last turn. Spin around any axis other than the front makes the front wobble while it pulls it back.
+- `OnRelease` (`src/Runes/Behaviors/OnRelease.gd`) is a default behavior. On entering active, it reparents the spell to the world returned by `World.get_world()`, sets its gravity scale to 1 and enables its collider.
+- `FaceTarget` (`src/Runes/Behaviors/FaceTarget.gd`) is a default behavior, after `OnRelease`. Each `at_build` tick it works out the shortest turn from the spell's front to `target` and sets a turning angular velocity of at most `turn_speed` (an export, 10 rad/s), lower as the front gets close so it does not overshoot. It swaps only its own turn from the previous tick (`angular_velocity - last_turn + new_turn`), so spin from other behaviors is kept. On entering active it removes its last turn. Spin around any axis other than the front makes the front wobble while it pulls it back.
 - `SpellModifier` (a `Node`) is one behavior on a spell. Its methods are empty by default. `on_build`, `on_active`, `on_execute` and `on_dissolve` run once when the spell enters that phase. `at_build`, `at_active`, `at_execute` and `at_dissolve` run every physics tick while the spell is in that phase. `on_build` runs from `_ready`, as soon as the modifier is added to a spell. The spell's modifier children, in tree order, are its behaviors in the order they were added.
 - `Spellcaster` (a `Node3D` attached to the character) is a helper that manages spells and has no mana. The spells being built are its own children: `get_spells()` lists them, `add_spell(spell)` adds one and `release_spells()` releases them all. Every frame it sets each held spell's `target` to its `AimRay` target.
 
