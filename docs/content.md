@@ -40,7 +40,7 @@ Spell Release and Mana stand in for the two basic actions the standard keeps off
 | --- | --- |
 | Input | Tap: starts counting a speed. Hold: the speed rises toward the maximum, and the bar shows it. Release: adds its behavior, with the speed counted, to every held spell and resets the bar. |
 | Needs | A held spell. |
-| Behaviors | On release (entering active): pushes the spell forward, toward the aim point, at the speed counted while the key was held. |
+| Behaviors | On release (entering active): pushes the spell forward, toward its target, at the speed counted while the key was held. |
 | Cost | Time spent holding. |
 | Stacking | Adds up: each use pushes the spell again on release. |
 | On a group | Each spell. |
@@ -88,6 +88,8 @@ Every spell starts with one default behavior, before any rune's:
 | Mana | 0 | Energy stored in the spell. |
 | Density | – | Mana per unit of size. Not stored: computed from mana and size where it is needed. |
 | Spin | 0 | Rotation speed. Not stored: read from the physics body's `angular_velocity`. |
+| Target | (0, 0, 0) | A point in the world, stored on the spell. |
+| Anchor | (0, 0, 0) | A second point in the world, stored on the spell, apart from target. |
 | Gravity | 0 | How strongly the spell falls, the physics body's `gravity_scale`. |
 | Shape | Orb | The mesh's active blend shape. |
 

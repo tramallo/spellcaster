@@ -34,7 +34,7 @@ func on_release(spellcaster: Spellcaster):
 	_counting = false
 	_progress_bar.value = 0
 
-## On release (entering active): pushes the spell forward, toward the aim point, at the speed counted.
+## On release (entering active): pushes the spell forward, toward its target, at the speed counted.
 class DriveModifier extends SpellModifier:
 	var _speed: float
 
