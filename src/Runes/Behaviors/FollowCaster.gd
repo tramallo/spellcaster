@@ -11,7 +11,7 @@ class_name FollowCaster extends SpellModifier
 ## The spellcaster the spell follows.
 var spellcaster: Spellcaster
 ## Wanted speed per metre of distance to the spellcaster, per second.
-var speed_gain: float = 50.0
+var speed_gain: float = 100.0
 ## How fast the velocity is pushed toward the wanted velocity, per second.
 ## Never more than what would reach it in one tick.
 var steer: float = 20.0
