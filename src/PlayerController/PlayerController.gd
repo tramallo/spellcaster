@@ -88,15 +88,10 @@ func _capture_mouse_on_click(event):
 		get_viewport().set_input_as_handled()
 
 func _turn_character_to_camera_direction(delta):
-	var ray_aim_point: Vector3
-	if _aim_ray.is_colliding():
-		ray_aim_point = _aim_ray.get_collision_point()
-	else:
-		ray_aim_point = _aim_ray.to_global(_aim_ray.target_position)
-	
+	var ray_aim_point: Vector3 = _aim_ray.to_global(_aim_ray.target_position)
 	character.turn_towards(ray_aim_point, delta)
 
-func _move_character(delta: float):
+func _move_character(_delta: float):
 	character.crouching = Keyboard.actions["crouch"]
 	character.running = Keyboard.actions["run"]
 	character.jumping = Keyboard.actions["jump"]

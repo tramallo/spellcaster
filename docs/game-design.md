@@ -25,7 +25,7 @@ The core loop is managed by godot.
 
 ### Movement and camera
 
-The character is seen from an over-the-shoulder camera with a crosshair in the center of the screen. The character always turns to face the point the crosshair is aiming at, so movement keys are relative to where the player is looking. Running and crouching change movement speed. Movement can only be changed while on the ground, so the character keeps its momentum in the air. The camera's vertical angle is limited to 60° up or down.
+The character is seen from an over-the-shoulder camera with a crosshair in the center of the screen. The character always turns to face the direction the crosshair is pointing (a point far along the camera ray, not whatever the ray hits), so movement keys are relative to where the player is looking. Running and crouching change movement speed. Movement can only be changed while on the ground, so the character keeps its momentum in the air. The camera's vertical angle is limited to 60° up or down.
 
 ### Hotbar and inventory
 
