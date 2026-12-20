@@ -77,7 +77,7 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
 | ToAnchor | Every tick in active | Pushes the spell straight toward the anchor with `force` (speed-up `force` / mass). The spell is not turned. | `force` = 20 |
-| FaceTarget | Every tick in build | While held, spins the spell's front up toward its target, around the axis of the shortest rotation, at the same rate for every spell whatever its mass or size. | `turn_acceleration` = 50 radians per second squared |
+| FaceTarget | Every tick in build | While held, turns the spell's front toward its target around the axis of the shortest rotation, with a wanted spin of `turn_gain` × the angle, so it slows down as it lines up and stops on the target. It pushes only the spin that tips the front toward that wanted spin, at `steer` per second, scaled by inertia so every spell turns the same way whatever its mass or size. Spin around the front is left as it is. | `turn_gain` = 10 per second, `steer` = 40 per second |
 | FollowCaster | Every tick in build | While held, steers the spell toward its spellcaster: it pushes the spell's velocity toward a wanted velocity straight at the spellcaster, of `speed_gain` × the distance to it, at `steer` per second, scaled by mass so every spell follows the same way. The spell slows down as it arrives and stops on the spellcaster. The spell is not turned. | `spellcaster`, `speed_gain` = 50 per second, `steer` = 20 per second |
 
 ## Spells
