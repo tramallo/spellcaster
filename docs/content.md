@@ -2,37 +2,18 @@
 
 The game's content and its stats: runes, behaviors, spells, characters, enemies and levels. How these work in play is described in [game-design.md](game-design.md).
 
+## Basic actions
+
+Basic actions are what every spellcaster can do. They take no slot and add no behaviors.
+
+| Action | Input | Effect |
+| --- | --- | --- |
+| Cast | Hold the left mouse button | Creates a spell at the spellcaster if none is held. While held, each physics frame adds `mana_draw_rate × delta` mass (mana) to every held spell and sets its size with `size = standard_spell_size × (1 - e^(-mana_draw_rate × mass))`. The size grows fast at first and approaches `standard_spell_size` without ever reaching it: with the default parameters, about 0.38 m after 1 s of casting, 0.47 m after 2 s and 0.49 m after 3 s. Parameters: `mana_draw_rate` = 1.2 per second, `standard_spell_size` = 0.5. No cost yet: casting will draw from the character's mana reserve once ether exists. |
+| Release | Hold the right mouse button | Releases every held spell, changing it from build to active. What happens then is up to the spell's behaviors. |
+
 ## Runes
 
 Every rune is written as a card with the seven fields of the rune standard, described in [game-design.md](game-design.md#rune-standard). A field that does not apply says "none".
-
-Spell Release and Mana stand in for the two basic actions the standard keeps off the action bar (releasing and charging). Until those become basic actions, these two act on spells directly instead of adding behaviors.
-
-### Spell Release (Gebo)
-
-| Field | Value |
-| --- | --- |
-| Input | Tap: releases every held spell, changing it from build to active. What happens then is up to the spell's behaviors. |
-| Needs | A held spell. |
-| Behaviors | None. Stands in for the basic release action. |
-| Cost | None. |
-| Stacking | None. |
-| On a group | Each spell. |
-| Counter | None. |
-| Parameters | None. |
-
-### Mana (Fehu)
-
-| Field | Value |
-| --- | --- |
-| Input | Tap: creates a spell if none is held. Hold: adds mass (mana) to every held spell and sets its size from that mass with `size = max_size × (1 - e^(-mana_draw_rate × mass))`. The size grows fast at first and approaches `max_size` without ever reaching it: with the default parameters, about 0.38 m after 1 s of charging, 0.47 m after 2 s and 0.49 m after 3 s. |
-| Needs | Nothing to create a spell. A held spell to charge it. |
-| Behaviors | None. Stands in for the basic charge action and writes `mass` and `size` directly. |
-| Cost | None yet. Charging will draw from the character's mana reserve once ether exists. |
-| Stacking | Adds up. |
-| On a group | Each spell. |
-| Counter | None. |
-| Parameters | `mana_draw_rate` = 1.2 per second, `max_size` = 0.5 |
 
 ### Drive (Isa)
 
@@ -96,12 +77,12 @@ Every behavior a spell can have. Each row describes what the behavior does in th
 | SwordShape | On entering build | Morphs the spell's mesh into a sword. | None. |
 | SpikeShape | On entering build | Morphs the spell's mesh into a spike. | None. |
 | ToAnchor | Every tick in active | Pushes the spell straight toward the anchor with `force` (speed-up `force` / mass). The spell is not turned. | `force` = 20 |
-| OnRelease | On entering active (on release) | Moves the spell from the caster's hands to the world, sets its gravity scale to 1 and enables its collider. | None. |
-| FaceTarget | Every tick in build; on entering active | While held, swings the spell's front toward its target by the shortest rotation, at up to `turn_speed`, keeping any other spin. On release, removes its own turning speed from the spell's spin, leaving any other spin. | `turn_speed` = 10 radians per second |
+| FaceTarget | Every tick in build | While held, spins the spell's front up toward its target, around the axis of the shortest rotation, at the same rate for every spell whatever its mass or size. | `turn_acceleration` = 50 radians per second squared |
+| FollowCaster | Every tick in build | While held, steers the spell toward its spellcaster: it pushes the spell's velocity toward a wanted velocity straight at the spellcaster, of `speed_gain` × the distance to it, at `steer` per second, scaled by mass so every spell follows the same way. The spell slows down as it arrives and stops on the spellcaster. The spell is not turned. | `spellcaster`, `speed_gain` = 50 per second, `steer` = 20 per second |
 
 ## Spells
 
-Every spell starts with these default behaviors, in this order, before any rune's: [OnRelease](#behaviors) and [FaceTarget](#behaviors).
+Every spell starts with these default behaviors, in this order, before any rune's: [FaceTarget](#behaviors) and [FollowCaster](#behaviors).
 
 | Property | Starts at | Definition |
 | --- | --- | --- |
@@ -111,7 +92,7 @@ Every spell starts with these default behaviors, in this order, before any rune'
 | Spin | 0 | Rotation speed. Not stored: read from the physics body's `angular_velocity`. |
 | Target | Centered on the spell's global position when it enters the scene tree | A 0.5 m diameter sphere in the world, stored on the spell. It does not move with the spell. |
 | Anchor | Centered on the spell's global position when it enters the scene tree | A second 0.5 m diameter sphere in the world, stored on the spell, apart from target. It does not move with the spell. |
-| Gravity | 0 | How strongly the spell falls, the physics body's `gravity_scale`. |
+| Gravity | 0.01 | How strongly the spell falls, the physics body's `gravity_scale`. |
 | Shape | Orb | The mesh's active blend shape. |
 
 ## Characters
@@ -120,9 +101,9 @@ Every spell starts with these default behaviors, in this order, before any rune'
 | --- | --- | --- | --- | --- | --- | --- |
 | Character (player) | Y Bot | 6 | 10 | 5 | 8 | 10 |
 
-The player character carries five slots, and the player controller adds a storage grid of six slots.
+The player controller carries a hotbar of six slots, bound to keys 1 to 6, and a storage grid of six slots.
 
-> **Testing setup (temporary):** for testing only, the character's slots currently start with Spell Release, Mana, Drive, Sword and Spike, in that order, and the storage grid starts with Plunk in its first cell. This placement is not part of any rune's definition. Runes can be moved between slots at any time.
+> **Testing setup (temporary):** for testing only, the hotbar currently starts with Drive, Sword and Plunk in its first three slots, its other three slots and the storage grid start empty, and Spike is not placed in any slot. This placement is not part of any rune's definition. Runes can be moved between slots at any time.
 
 ## Enemies
 

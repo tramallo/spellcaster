@@ -15,9 +15,11 @@ The core loop is managed by godot.
 | Ctrl (hold) | Crouch |
 | Space | Jump |
 | Mouse | Turn the camera |
-| 1 to 5 | Use action slot 1 to 5 (tap, hold or release) |
+| 1 to 6 | Use hotbar slot 1 to 6 (tap, hold or release) |
+| Left click (hold) | Cast: create a spell, then charge it with mana while held |
+| Right click | Release every held spell |
 | Escape | Toggle between gameplay and the inventory |
-| Left click | Capture the mouse when it is free and the inventory is closed |
+| Left click (mouse free) | Capture the mouse when it is free and the inventory is closed |
 
 ## Mechanics
 
@@ -25,9 +27,9 @@ The core loop is managed by godot.
 
 The character is seen from an over-the-shoulder camera with a crosshair in the center of the screen. The character always turns to face the point the crosshair is aiming at, so movement keys are relative to where the player is looking. Running and crouching change movement speed. Movement can only be changed while on the ground, so the character keeps its momentum in the air. The camera's vertical angle is limited to 60° up or down.
 
-### Inventory and action bar
+### Hotbar and inventory
 
-Characters carries slots that each hold one item. For the player, the 5 slots of the characters are bound to keys 1 to 5. The player controller also has its own slots that acts as the inventory.
+Slots each hold one item. The player controller carries a hotbar of six slots, bound to keys 1 to 6, and a storage grid of six slots that acts as the inventory.
 
 Pressing Escape frees the mouse and opens the inventory. Clicking a slot selects it, and clicking a second slot swaps the two items.
 
@@ -49,7 +51,14 @@ Every rune is unique: runes are not grouped into types or categories. Some runes
 
 The runes that exist today, and what each one does, are listed in [content.md](content.md).
 
-The spellcaster can hold several spells, but today the Mana rune only creates a spell when none is held, so one spell is held at a time.
+### Basic actions
+
+Casting and releasing are basic actions that every spellcaster can do. They take no slot.
+
+- **Cast** (hold the left mouse button): creates a spell when none is held, then charges every held spell with mana while the button stays down.
+- **Release** (right mouse button): releases every held spell, moving it from build to active.
+
+The spellcaster can hold several spells, but today Cast only creates a spell when none is held, so one spell is held at a time.
 
 ### Rune standard
 

@@ -12,7 +12,8 @@ var actions := {
 	"action_1": false,
 	"action_2": false,
 	"action_3": false,
-	"action_4": false
+	"action_4": false,
+	"action_5": false,
 }
 
 func _input(event: InputEvent):
@@ -48,6 +49,8 @@ func _input(event: InputEvent):
 			actions["action_3"] = event.pressed
 		if event.physical_keycode == KEY_5 and not event.echo:
 			actions["action_4"] = event.pressed
+		if event.physical_keycode == KEY_6 and not event.echo:
+			actions["action_5"] = event.pressed
 
 func _notification(event):
 	if event == NOTIFICATION_APPLICATION_FOCUS_OUT:

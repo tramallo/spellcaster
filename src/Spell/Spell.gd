@@ -59,7 +59,6 @@ func execute(body: Node) -> void:
 	phase = Phase.EXECUTE
 	for modifier in get_modifiers():
 		modifier.on_execute(self, body)
-	queue_free()
 
 ## The spell ends without executing.
 func dissolve() -> void:
@@ -68,7 +67,6 @@ func dissolve() -> void:
 	phase = Phase.DISSOLVE
 	for modifier in get_modifiers():
 		modifier.on_dissolve(self)
-	queue_free()
 
 func _physics_process(delta: float) -> void:
 	if is_queued_for_deletion():

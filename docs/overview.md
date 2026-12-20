@@ -8,7 +8,7 @@ Spellcasting is the center of the game. Spells are not picked from a fixed list:
 
 ## Current state
 
-The project is an early prototype. It has one test level and one playable character that can move, run, crouch, jump and aim from an over-the-shoulder camera. A five-slot action bar holds five of the six runes that exist so far, and the sixth, Plunk, starts in the player inventory. Released spells fly and collide with physics, but don't end or have gameplay effects yet. Runes follow a shared standard: everything a rune does to a spell is a behavior that runs in one of the spell's phases. There are no enemies or progression yet.
+The project is an early prototype. It has one test level and one playable character that can move, run, crouch, jump and aim from an over-the-shoulder camera. Casting and releasing spells are basic actions on the mouse buttons, and a six-slot hotbar holds three of the four runes that exist so far. Released spells fly and collide with physics, but don't end or have gameplay effects yet. Runes follow a shared standard: everything a rune does to a spell is a behavior that runs in one of the spell's phases. There are no enemies or progression yet.
 
 ## Technology
 

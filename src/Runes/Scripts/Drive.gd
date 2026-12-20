@@ -30,7 +30,7 @@ func on_hold(_spellcaster: Spellcaster, delta: float):
 
 func on_release(spellcaster: Spellcaster):
 	if _counting:
-		for spell in spellcaster.get_spells():  # Needs: a held spell
+		for spell in spellcaster.held_spells:  # Needs: a held spell
 			spell.add_child(Impulse.new(_speed, force))
 	_counting = false
 	_progress_bar.value = 0

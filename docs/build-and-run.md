@@ -18,7 +18,7 @@ How to set up the project, run it, export it and test it.
 - Press **F5** (Run Project) to start the main scene, `src/World/main.tscn`.
 - Press **F6** (Run Current Scene) to run only the scene open in the editor.
 
-The game starts with the inventory open. Press Escape to close it, and click the game view to capture the mouse ("Click to play" shows while the mouse is free). Press Escape again to free the mouse and open the inventory. In the browser, Escape can't capture the mouse (browsers only lock the pointer from a click), and the browser frees the mouse itself on Escape, so the game opens the inventory when it sees the mouse freed.
+The game starts with the inventory open. Press Escape to close it, and click the game view to capture the mouse ("Click to play" shows while the mouse is free). With the mouse captured, hold the left mouse button to cast and charge a spell, and press the right mouse button to release it. Press Escape again to free the mouse and open the inventory. In the browser, Escape can't capture the mouse (browsers only lock the pointer from a click), and the browser frees the mouse itself on Escape, so the game opens the inventory when it sees the mouse freed.
 
 ## Export
 

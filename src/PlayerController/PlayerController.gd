@@ -12,9 +12,11 @@ const SLOT_SCENE := preload("res://src/Inventory/Slot.tscn")
 ## Auxiliars
 @onready var _aim_ray: RayCast3D = $SpringArm3D/Camera3D/RayCast3D
 @onready var _inventory: GridContainer = $CanvasLayer/Control/Inventory
+@onready var _hotbar: HBoxContainer = $CanvasLayer/Control/Hotbar
 @onready var _capture_hint: Label = $CanvasLayer/Control/CaptureHint
 
 ## State
+var _active_actions: Dictionary = {}
 var _camera_yaw: float = 0.0
 var _camera_pitch: float = 0.0
 var _selected_slot: Slot = null
@@ -28,8 +30,7 @@ func _ready():
 	for slot in _inventory.get_children():
 		if slot is Slot:
 			slot.pressed.connect(_on_slot_pressed.bind(slot))
-	
-	for slot in character.inventory.get_children():
+	for slot in _hotbar.get_children():
 		if slot is Slot:
 			slot.pressed.connect(_on_slot_pressed.bind(slot))
 
@@ -142,13 +143,115 @@ func _on_slot_pressed(slot: Slot):
 
 func _refresh_character_actions(delta):
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		character.clear_actions()
+		_clear_actions()
 		return
 	
-	for action_index in range(5):
-		var action_name := "action_%d" % (action_index)
-		var is_pressed: bool = Keyboard.actions[action_name]
-		character.set_action(action_index, is_pressed, delta)
+	var slot1 := _hotbar.get_node_or_null(NodePath("Slot1")) as Slot
+	var slot2 := _hotbar.get_node_or_null(NodePath("Slot2")) as Slot
+	var slot3 := _hotbar.get_node_or_null(NodePath("Slot3")) as Slot
+	var slot4 := _hotbar.get_node_or_null(NodePath("Slot4")) as Slot
+	var slot5 := _hotbar.get_node_or_null(NodePath("Slot5")) as Slot
+	var slot6 := _hotbar.get_node_or_null(NodePath("Slot6")) as Slot
+	assert(slot1 != null, "Error: Slot is not defined for action 'action_0'")
+	assert(slot2 != null, "Error: Slot is not defined for action 'action_1'")
+	assert(slot3 != null, "Error: Slot is not defined for action 'action_2'")
+	assert(slot4 != null, "Error: Slot is not defined for action 'action_3'")
+	assert(slot5 != null, "Error: Slot is not defined for action 'action_4'")
+	assert(slot6 != null, "Error: Slot is not defined for action 'action_5'")
+	
+	if Keyboard.actions.get("action_0", false):
+		if _active_actions.get("Slot1", null) != null and slot1.get_item() == _active_actions.get("Slot1", null):
+			_active_actions.get("Slot1", null).on_hold(character.spellcaster, delta)
+		else:
+			if _active_actions.get("Slot1", null) != null:
+				_active_actions.get("Slot1", null).on_release(character.spellcaster)
+				_active_actions.erase("Slot1")
+			if slot1.get_item() != null:
+				_active_actions["Slot1"] = slot1.get_item()
+				slot1.get_item().on_tap(character.spellcaster)
+	elif _active_actions.get("Slot1", null) != null:
+		_active_actions.get("Slot1", null).on_release(character.spellcaster)
+		_active_actions.erase("Slot1")
+	
+	if Keyboard.actions.get("action_1", false):
+		if _active_actions.get("Slot2", null) != null and slot2.get_item() == _active_actions.get("Slot2", null):
+			_active_actions.get("Slot2", null).on_hold(character.spellcaster, delta)
+		else:
+			if _active_actions.get("Slot2", null) != null:
+				_active_actions.get("Slot2", null).on_release(character.spellcaster)
+				_active_actions.erase("Slot2")
+			if slot2.get_item() != null:
+				_active_actions["Slot2"] = slot2.get_item()
+				slot2.get_item().on_tap(character.spellcaster)
+	elif _active_actions.get("Slot2", null) != null:
+		_active_actions.get("Slot2", null).on_release(character.spellcaster)
+		_active_actions.erase("Slot2")
+	
+	if Keyboard.actions.get("action_2", false):
+		if _active_actions.get("Slot3", null) != null and slot3.get_item() == _active_actions.get("Slot3", null):
+			_active_actions.get("Slot3", null).on_hold(character.spellcaster, delta)
+		else:
+			if _active_actions.get("Slot3", null) != null:
+				_active_actions.get("Slot3", null).on_release(character.spellcaster)
+				_active_actions.erase("Slot3")
+			if slot3.get_item() != null:
+				_active_actions["Slot3"] = slot3.get_item()
+				slot3.get_item().on_tap(character.spellcaster)
+	elif _active_actions.get("Slot3", null) != null:
+		_active_actions.get("Slot3", null).on_release(character.spellcaster)
+		_active_actions.erase("Slot3")
+	
+	if Keyboard.actions.get("action_3", false):
+		if _active_actions.get("Slot4", null) != null and slot4.get_item() == _active_actions.get("Slot4", null):
+			_active_actions.get("Slot4", null).on_hold(character.spellcaster, delta)
+		else:
+			if _active_actions.get("Slot4", null) != null:
+				_active_actions.get("Slot4", null).on_release(character.spellcaster)
+				_active_actions.erase("Slot4")
+			if slot4.get_item() != null:
+				_active_actions["Slot4"] = slot4.get_item()
+				slot4.get_item().on_tap(character.spellcaster)
+	elif _active_actions.get("Slot4", null) != null:
+		_active_actions.get("Slot4", null).on_release(character.spellcaster)
+		_active_actions.erase("Slot4")
+	
+	if Keyboard.actions.get("action_4", false):
+		if _active_actions.get("Slot5", null) != null and slot5.get_item() == _active_actions.get("Slot5", null):
+			_active_actions.get("Slot5", null).on_hold(character.spellcaster, delta)
+		else:
+			if _active_actions.get("Slot5", null) != null:
+				_active_actions.get("Slot5", null).on_release(character.spellcaster)
+				_active_actions.erase("Slot5")
+			if slot5.get_item() != null:
+				_active_actions["Slot5"] = slot5.get_item()
+				slot5.get_item().on_tap(character.spellcaster)
+	elif _active_actions.get("Slot5", null) != null:
+		_active_actions.get("Slot5", null).on_release(character.spellcaster)
+		_active_actions.erase("Slot5")
+	
+	if Keyboard.actions.get("action_5", false):
+		if _active_actions.get("Slot6", null) != null and slot6.get_item() == _active_actions.get("Slot6", null):
+			_active_actions.get("Slot6", null).on_hold(character.spellcaster, delta)
+		else:
+			if _active_actions.get("Slot6", null) != null:
+				_active_actions.get("Slot6", null).on_release(character.spellcaster)
+				_active_actions.erase("Slot6")
+			if slot6.get_item() != null:
+				_active_actions["Slot6"] = slot6.get_item()
+				slot6.get_item().on_tap(character.spellcaster)
+	elif _active_actions.get("Slot6", null) != null:
+		_active_actions.get("Slot6", null).on_release(character.spellcaster)
+		_active_actions.erase("Slot6")
+	
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) == true:
+		character.spellcaster.cast(delta)
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) == true:
+		character.spellcaster.release_spells()
+
+func _clear_actions():
+	for action in _active_actions.keys():
+		_active_actions[action].on_release(character.spellcaster)
+	_active_actions.clear()
 
 func _aim_spell():
 	var aim_point: Vector3

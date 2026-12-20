@@ -24,8 +24,7 @@ Parts of the game that are confirmed but still under construction.
 - Spell mana is the spell's mass. It sets the orb's size and how fast force-based behaviors speed the spell up.
 - A launched spell never ends: nothing executes or dissolves it yet, so it stays in the world. Spells have no sound, damage or explosion visual yet.
 - The character's mana reserve, ether and focus are designed in the rune standard but not built yet. Their presentation and balance values are still open.
-- Charging mana and releasing a spell are meant to be basic actions that take no slot, but Mana and Spell Release are still runes in action bar slots.
-- Only five of the 24 rune icons are used.
+- Only four of the 24 rune icons are used.
 - No opponents, no progression and no tests.
 
 ## Ideas to explore
